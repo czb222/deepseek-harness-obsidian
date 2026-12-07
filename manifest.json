@@ -1,10 +1,10 @@
 {
   "id": "deepseekharness",
   "name": "DeepSeek Harness Agent",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "minAppVersion": "1.13.0",
-  "description": "DeepSeek Harness Agent for desktop vaults, with file editing, search, commands, and multi-step workflows.",
+  "description": "AI agent for desktop vaults, with file editing, search, commands, and multi-step workflows.",
   "author": "caozhibo",
-  "authorUrl": "https://github.com/czb222/deepseek-harness-obsidian",
+  "authorUrl": "https://github.com/czb222",
   "isDesktopOnly": true
 }
