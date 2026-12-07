@@ -57,7 +57,7 @@ export class DshSettingTab extends PluginSettingTab {
 
   getSettingDefinitions(): SettingDefinitionItem[] {
     return [{
-      name: 'DeepSeek Harness',
+      name: 'DeepSeek Harness agent',
       searchable: false,
       render: setting => this.renderSettings(setting.settingEl),
     }];

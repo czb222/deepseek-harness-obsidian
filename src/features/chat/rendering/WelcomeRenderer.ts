@@ -1,4 +1,4 @@
-const WELCOME_BRAND_NAME = 'DeepSeek Harness';
+const WELCOME_BRAND_NAME = 'DeepSeek Harness agent';
 
 export function renderWelcomeContent(
   welcomeEl: HTMLElement,

@@ -153,7 +153,7 @@ export class DshChatView extends ItemView implements ZenModeSource {
   }
 
   getDisplayText(): string {
-    return 'DeepSeek Harness';
+    return 'DeepSeek Harness agent';
   }
 
   getIcon(): string {

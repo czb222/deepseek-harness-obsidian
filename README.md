@@ -1,8 +1,8 @@
-# DeepSeek Harness for Obsidian
+# DeepSeek Harness Agent for Obsidian
 
 An unofficial Obsidian desktop plugin that embeds DeepSeek Harness in your vault. The vault becomes the agent's working directory, so it can read and write notes, search files, run commands, and work through multi-step tasks.
 
-> This project is under active development and is not yet available in the Obsidian Community Plugins catalog.
+> The Obsidian Community Plugins submission for this project is pending review.
 
 ## Features
 
@@ -37,7 +37,7 @@ An unofficial Obsidian desktop plugin that embeds DeepSeek Harness in your vault
    npm run build
    ```
 
-3. Enable **DeepSeek Harness** in Obsidian's Community Plugins settings.
+3. Enable **DeepSeek Harness Agent** in Obsidian's Community Plugins settings.
 
 For development, run:
 
@@ -49,7 +49,7 @@ To copy development builds into a vault automatically, create `.env.local` from 
 
 ## Configuration
 
-Open **Settings → DeepSeek Harness** and configure:
+Open **Settings → DeepSeek Harness Agent** and configure:
 
 - the DeepSeek Harness installation or executable path;
 - whether to use a native Windows, Web, Desktop, or WSL installation;

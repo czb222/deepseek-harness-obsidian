@@ -1,6 +1,6 @@
 {
     "name":  "deepseek-harness-obsidian",
-    "version":  "3.0.0",
+    "version":  "3.0.1",
     "description":  "DeepSeek Harness AI assistant embedded in your Obsidian vault",
     "main":  "main.js",
     "engines":  {
