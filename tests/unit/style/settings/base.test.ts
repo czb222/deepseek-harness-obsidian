@@ -16,10 +16,10 @@ describe('Settings styles', () => {
       .filter(rule => rule.style.getPropertyValue('--no-tooltip').trim() === 'true')
       .flatMap(rule => rule.selectorText.split(',').map(selector => selector.trim()));
     expect(suppressed).toEqual(expect.arrayContaining([
-      '.claudian-settings',
-      '.claudian-skill-sync-modal',
-      '.claudian-agent-skill-modal',
-      '.claudian-env-snippet-modal',
+      '.dsh-settings',
+      '.dsh-skill-sync-modal',
+      '.dsh-agent-skill-modal',
+      '.dsh-env-snippet-modal',
     ]));
   });
 });

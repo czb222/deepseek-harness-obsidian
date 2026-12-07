@@ -1,14 +1,14 @@
 /* AskUserQuestion - inline widget rendered in chat panel */
 
-.claudian-ask-question-inline {
-  --claudian-ask-accent: var(--interactive-accent);
+.dsh-ask-question-inline {
+  --dsh-ask-accent: var(--interactive-accent);
   /* Inherited by question and permission controls; Obsidian then skips their aria-label hover tooltips. */
   --no-tooltip: true;
 
   display: flex;
   flex-direction: column;
   font-family: var(--font-interface);
-  font-size: calc(13 * var(--claudian-font-px));
+  font-size: calc(13 * var(--dsh-font-px));
   line-height: 1.45;
   color: var(--text-normal);
   border: 1px solid var(--background-modifier-border);
@@ -17,18 +17,18 @@
 }
 
 /* The flex display above would otherwise defeat the widget's hidden attribute. */
-.claudian-ask-question-inline[hidden] {
+.dsh-ask-question-inline[hidden] {
   display: none;
 }
 
-.claudian-ask-inline-title {
+.dsh-ask-inline-title {
   padding: 10px 12px 0;
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--dsh-font-px));
   color: var(--text-faint);
 }
 
-:is(button.claudian-ask-tab, button.claudian-ask-item, button.claudian-ask-review-pair),
-:is(button.claudian-ask-tab, button.claudian-ask-item, button.claudian-ask-review-pair):is(:hover, :focus, :active, :disabled) {
+:is(button.dsh-ask-tab, button.dsh-ask-item, button.dsh-ask-review-pair),
+:is(button.dsh-ask-tab, button.dsh-ask-item, button.dsh-ask-review-pair):is(:hover, :focus, :active, :disabled) {
   background: transparent;
   border: 0;
   box-shadow: none;
@@ -42,18 +42,18 @@
   text-align: start;
 }
 
-:is(button.claudian-ask-tab, button.claudian-ask-item, button.claudian-ask-review-pair):focus-visible {
-  outline: 1px solid var(--claudian-ask-accent);
+:is(button.dsh-ask-tab, button.dsh-ask-item, button.dsh-ask-review-pair):focus-visible {
+  outline: 1px solid var(--dsh-ask-accent);
   outline-offset: 1px;
 }
 
-button.claudian-ask-review-pair .claudian-ask-review-body > span {
+button.dsh-ask-review-pair .dsh-ask-review-body > span {
   display: block;
 }
 
 /* ── Tabs ────────────────────────────────────── */
 
-.claudian-ask-tab-bar {
+.dsh-ask-tab-bar {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -61,7 +61,7 @@ button.claudian-ask-review-pair .claudian-ask-review-body > span {
   padding: 8px 12px 0;
 }
 
-button.claudian-ask-tab {
+button.dsh-ask-tab {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -75,30 +75,30 @@ button.claudian-ask-tab {
     color 0.15s ease;
 }
 
-button.claudian-ask-tab:hover {
+button.dsh-ask-tab:hover {
   color: var(--text-normal);
 }
 
-button.claudian-ask-tab.is-active,
-button.claudian-ask-tab.is-active:is(:hover, :focus, :active) {
+button.dsh-ask-tab.is-active,
+button.dsh-ask-tab.is-active:is(:hover, :focus, :active) {
   background: var(--background-modifier-hover);
   color: var(--text-normal);
 }
 
-button.claudian-ask-tab--submit.is-ready {
-  color: var(--claudian-ask-accent);
+button.dsh-ask-tab--submit.is-ready {
+  color: var(--dsh-ask-accent);
 }
 
-.claudian-ask-tab-step {
-  font-size: calc(10 * var(--claudian-font-px));
+.dsh-ask-tab-step {
+  font-size: calc(10 * var(--dsh-font-px));
   color: var(--color-green);
 }
 
-.claudian-ask-tab-step:empty {
+.dsh-ask-tab-step:empty {
   display: none;
 }
 
-.claudian-ask-tab-label {
+.dsh-ask-tab-label {
   max-width: 14ch;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -107,30 +107,30 @@ button.claudian-ask-tab--submit.is-ready {
 
 /* ── Content area ────────────────────────────── */
 
-.claudian-ask-content {
+.dsh-ask-content {
   padding: 10px 12px;
 }
 
-.claudian-ask-question-text,
-.claudian-ask-review-title {
+.dsh-ask-question-text,
+.dsh-ask-review-title {
   font-weight: 600;
   margin-bottom: 8px;
 }
 
 /* ── Options ─────────────────────────────────── */
 
-.claudian-ask-list {
+.dsh-ask-list {
   display: flex;
   flex-direction: column;
   gap: 2px;
   margin: 0 -8px 8px;
 }
 
-.claudian-ask-list:last-child {
+.dsh-ask-list:last-child {
   margin-bottom: 0;
 }
 
-.claudian-ask-item {
+.dsh-ask-item {
   display: flex;
   align-items: flex-start;
   gap: 10px;
@@ -138,57 +138,57 @@ button.claudian-ask-tab--submit.is-ready {
   width: 100%;
   padding: 6px 8px;
   border-radius: 6px;
-  line-height: calc(20 * var(--claudian-font-px));
+  line-height: calc(20 * var(--dsh-font-px));
   white-space: normal;
   cursor: pointer;
   color: var(--text-normal);
 }
 
-.claudian-ask-item:hover,
-.claudian-ask-item.is-focused,
-button.claudian-ask-item:is(:hover, .is-focused) {
+.dsh-ask-item:hover,
+.dsh-ask-item.is-focused,
+button.dsh-ask-item:is(:hover, .is-focused) {
   background: var(--background-modifier-hover);
 }
 
-.claudian-ask-item.is-disabled {
+.dsh-ask-item.is-disabled {
   cursor: default;
 }
 
-.claudian-ask-item.is-disabled .claudian-ask-item-label {
+.dsh-ask-item.is-disabled .dsh-ask-item-label {
   color: var(--text-faint);
 }
 
-.claudian-ask-item-content {
+.dsh-ask-item-content {
   display: flex;
   flex-direction: column;
   flex: 1;
   min-width: 0;
 }
 
-.claudian-ask-label-row {
+.dsh-ask-label-row {
   display: flex;
   align-items: center;
   min-height: 20px;
 }
 
-.claudian-ask-item-label {
+.dsh-ask-item-label {
   overflow-wrap: anywhere;
 }
 
-.claudian-ask-item.is-selected .claudian-ask-item-label {
-  color: var(--claudian-ask-accent);
+.dsh-ask-item.is-selected .dsh-ask-item-label {
+  color: var(--dsh-ask-accent);
 }
 
-.claudian-ask-item-desc {
+.dsh-ask-item-desc {
   color: var(--text-muted);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--dsh-font-px));
   overflow-wrap: anywhere;
 }
 
 /* ── Leading indicators ──────────────────────── */
 
-.claudian-ask-radio,
-.claudian-ask-check {
+.dsh-ask-radio,
+.dsh-ask-check {
   position: relative;
   width: 14px;
   height: 14px;
@@ -199,38 +199,38 @@ button.claudian-ask-item:is(:hover, .is-focused) {
 }
 
 /* Single-select: radio. */
-.claudian-ask-radio {
+.dsh-ask-radio {
   border-radius: 50%;
   transition: border-color 0.15s ease;
 }
 
-.claudian-ask-radio.is-checked {
-  border-color: var(--claudian-ask-accent);
+.dsh-ask-radio.is-checked {
+  border-color: var(--dsh-ask-accent);
 }
 
-.claudian-ask-radio.is-checked::after {
+.dsh-ask-radio.is-checked::after {
   content: "";
   position: absolute;
   inset: 3px;
   border-radius: 50%;
-  background: var(--claudian-ask-accent);
+  background: var(--dsh-ask-accent);
 }
 
 /* Multi-select: hairline checkbox. */
-.claudian-ask-check {
+.dsh-ask-check {
   border-radius: 3px;
   transition:
     background 0.15s ease,
     border-color 0.15s ease;
 }
 
-.claudian-ask-check.is-checked {
-  background: var(--claudian-ask-accent);
-  border-color: var(--claudian-ask-accent);
+.dsh-ask-check.is-checked {
+  background: var(--dsh-ask-accent);
+  border-color: var(--dsh-ask-accent);
 }
 
 /* Drawn tick: a glyph's side bearings would sit it off-center. */
-.claudian-ask-check.is-checked::after {
+.dsh-ask-check.is-checked::after {
   content: "";
   position: absolute;
   top: 0.5px;
@@ -242,20 +242,20 @@ button.claudian-ask-item:is(:hover, .is-focused) {
   transform: rotate(45deg);
 }
 
-.claudian-ask-custom-item :is(.claudian-ask-check, .claudian-ask-radio) {
+.dsh-ask-custom-item :is(.dsh-ask-check, .dsh-ask-radio) {
   margin-top: 0;
 }
 
 /* ── Custom input ────────────────────────────── */
 
-.claudian-ask-custom-item {
+.dsh-ask-custom-item {
   align-items: center;
   cursor: text;
 }
 
-.claudian-ask-item input.claudian-ask-custom-text,
-.claudian-ask-item input.claudian-ask-custom-text:hover,
-.claudian-ask-item input.claudian-ask-custom-text:focus {
+.dsh-ask-item input.dsh-ask-custom-text,
+.dsh-ask-item input.dsh-ask-custom-text:hover,
+.dsh-ask-item input.dsh-ask-custom-text:focus {
   border: none;
   border-bottom: 1px solid var(--background-modifier-border);
   border-radius: 0;
@@ -274,36 +274,36 @@ button.claudian-ask-item:is(:hover, .is-focused) {
   min-width: 0;
 }
 
-.claudian-ask-item input.claudian-ask-custom-text:focus {
-  border-bottom-color: var(--claudian-ask-accent);
+.dsh-ask-item input.dsh-ask-custom-text:focus {
+  border-bottom-color: var(--dsh-ask-accent);
 }
 
-.claudian-ask-custom-text::placeholder {
+.dsh-ask-custom-text::placeholder {
   color: var(--text-faint);
 }
 
 /* ── Review & submit ─────────────────────────── */
 
-.claudian-ask-review {
+.dsh-ask-review {
   display: flex;
   flex-direction: column;
   gap: 1px;
   margin-bottom: 10px;
 }
 
-.claudian-ask-question-inline .claudian-ask-review {
+.dsh-ask-question-inline .dsh-ask-review {
   margin-inline: -8px;
 }
 
-.claudian-tool-content .claudian-ask-review {
-  font-size: calc(13 * var(--claudian-font-px));
+.dsh-tool-content .dsh-ask-review {
+  font-size: calc(13 * var(--dsh-font-px));
 }
 
-.claudian-ask-review:last-child {
+.dsh-ask-review:last-child {
   margin-bottom: 0;
 }
 
-.claudian-ask-review-pair {
+.dsh-ask-review-pair {
   display: flex;
   align-items: flex-start;
   gap: 10px;
@@ -311,53 +311,53 @@ button.claudian-ask-item:is(:hover, .is-focused) {
   border-radius: 6px;
 }
 
-button.claudian-ask-review-pair {
+button.dsh-ask-review-pair {
   box-sizing: border-box;
   width: 100%;
   cursor: pointer;
 }
 
-button.claudian-ask-review-pair:hover {
+button.dsh-ask-review-pair:hover {
   background: var(--background-modifier-hover);
 }
 
-.claudian-ask-review-body {
+.dsh-ask-review-body {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
-.claudian-ask-review-body .claudian-ask-list {
+.dsh-ask-review-body .dsh-ask-list {
   margin: 4px 0 0;
 }
 
-.claudian-ask-review-q-text {
+.dsh-ask-review-q-text {
   color: var(--text-muted);
 }
 
-.claudian-ask-review-a-text {
+.dsh-ask-review-a-text {
   color: var(--text-normal);
   overflow-wrap: anywhere;
 }
 
-.claudian-ask-review-empty {
+.dsh-ask-review-empty {
   color: var(--text-faint);
   font-style: italic;
 }
 
-.claudian-ask-review-prompt {
+.dsh-ask-review-prompt {
   color: var(--text-muted);
   margin-bottom: 8px;
 }
 
-.claudian-ask-actions {
+.dsh-ask-actions {
   display: flex;
   justify-content: flex-end;
   gap: 6px;
 }
 
-button.claudian-ask-item.claudian-ask-action,
-button.claudian-ask-item.claudian-ask-action:is(:hover, :focus, :active, .is-focused) {
+button.dsh-ask-item.dsh-ask-action,
+button.dsh-ask-item.dsh-ask-action:is(:hover, :focus, :active, .is-focused) {
   width: auto;
   align-items: center;
   padding: 4px 14px;
@@ -368,44 +368,44 @@ button.claudian-ask-item.claudian-ask-action:is(:hover, :focus, :active, .is-foc
 }
 
 /* Filled primary surface: explicit modifier per the control-reset rule. */
-button.claudian-ask-action.claudian-ask-action--primary,
-button.claudian-ask-action.claudian-ask-action--primary:is(:hover, :focus, :active, .is-focused) {
+button.dsh-ask-action.dsh-ask-action--primary,
+button.dsh-ask-action.dsh-ask-action--primary:is(:hover, :focus, :active, .is-focused) {
   order: 2;
   border-color: var(--interactive-accent);
   background: var(--interactive-accent);
   color: var(--text-on-accent);
 }
 
-button.claudian-ask-action.claudian-ask-action--primary:hover {
+button.dsh-ask-action.dsh-ask-action--primary:hover {
   background: var(--interactive-accent-hover);
 }
 
-button.claudian-ask-item.claudian-ask-action.is-focused {
-  outline: 1px solid var(--claudian-ask-accent);
+button.dsh-ask-item.dsh-ask-action.is-focused {
+  outline: 1px solid var(--dsh-ask-accent);
   outline-offset: 2px;
 }
 
-button.claudian-ask-action.claudian-ask-action--primary:is(.is-disabled, :disabled) {
+button.dsh-ask-action.dsh-ask-action--primary:is(.is-disabled, :disabled) {
   opacity: 0.4;
   cursor: default;
 }
 
-button.claudian-ask-action.claudian-ask-action--primary .claudian-ask-item-label {
+button.dsh-ask-action.dsh-ask-action--primary .dsh-ask-item-label {
   color: inherit;
 }
 
-.claudian-ask-error {
+.dsh-ask-error {
   margin-top: 8px;
   color: var(--text-error);
 }
 
 /* ── Approval header (inline permission request) ── */
 
-.claudian-ask-approval-info {
+.dsh-ask-approval-info {
   padding: 10px 12px 0;
 }
 
-.claudian-ask-approval-tool {
+.dsh-ask-approval-tool {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -415,23 +415,23 @@ button.claudian-ask-action.claudian-ask-action--primary .claudian-ask-item-label
   margin-bottom: 8px;
 }
 
-.claudian-ask-approval-icon {
-  color: var(--claudian-brand);
+.dsh-ask-approval-icon {
+  color: var(--dsh-brand);
 }
 
-.claudian-ask-approval-tool-name {
+.dsh-ask-approval-tool-name {
   font-weight: 600;
 }
 
-.claudian-ask-approval-reason {
+.dsh-ask-approval-reason {
   color: var(--text-muted);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--dsh-font-px));
   margin-bottom: 6px;
 }
 
-.claudian-ask-approval-blocked-path {
+.dsh-ask-approval-blocked-path {
   font-family: var(--font-monospace);
-  font-size: calc(11 * var(--claudian-font-px));
+  font-size: calc(11 * var(--dsh-font-px));
   color: var(--text-muted);
   padding: 3px 6px;
   background: var(--background-primary-alt);
@@ -440,13 +440,13 @@ button.claudian-ask-action.claudian-ask-action--primary .claudian-ask-item-label
   word-break: break-all;
 }
 
-.claudian-ask-approval-agent {
+.dsh-ask-approval-agent {
   color: var(--text-muted);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--dsh-font-px));
   margin-bottom: 6px;
 }
 
-.claudian-ask-approval-desc {
+.dsh-ask-approval-desc {
   max-height: min(30vh, 240px);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -454,11 +454,11 @@ button.claudian-ask-action.claudian-ask-action--primary .claudian-ask-item-label
   background: var(--background-primary-alt);
   border-radius: 6px;
   font-family: var(--font-monospace);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--dsh-font-px));
   word-break: break-all;
 }
 
-.claudian-ask-approval-desc:focus-visible {
+.dsh-ask-approval-desc:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: -2px;
 }

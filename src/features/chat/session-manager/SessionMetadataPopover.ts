@@ -119,7 +119,7 @@ export class SessionMetadataPopover {
     this.popoverEl = hoverEl;
     this.target = item;
 
-    const popoverId = `claudian-session-metadata-${++this.sequence}`;
+    const popoverId = `dsh-session-metadata-${++this.sequence}`;
     hoverEl.setAttribute('id', popoverId);
     descriptionTarget.setAttribute('aria-describedby', popoverId);
 
@@ -131,7 +131,7 @@ export class SessionMetadataPopover {
         contentIsNote: options.contentIsNote,
         language,
       });
-    view.linkedContent.parentElement!.classList.toggle('claudian-hidden', !hasLinkedContent);
+    view.linkedContent.parentElement!.classList.toggle('dsh-hidden', !hasLinkedContent);
     view.linkedContent.textContent = hasLinkedContent ? getLinkedContentTitle(linkedContentPath) : '';
     view.linkedContent.title = hasLinkedContent ? linkedContentPath : '';
     view.provider.textContent = options.getModelLabel?.(conversation) ?? conversation.selectedModel ?? '';
@@ -143,15 +143,15 @@ export class SessionMetadataPopover {
     if (view.providerIconKey !== iconKey) {
       view.providerIcon?.remove();
       const row = view.provider.parentElement!;
-      row.classList.toggle('claudian-session-metadata-row--provider-no-icon', !icon);
+      row.classList.toggle('dsh-session-metadata-row--provider-no-icon', !icon);
       view.providerIcon = icon ? createProviderIconSvg(icon, {
-        className: 'claudian-session-metadata-provider-icon', dataProvider: conversation.providerId,
+        className: 'dsh-session-metadata-provider-icon', dataProvider: conversation.providerId,
         height: 14, width: 14, parent: row,
       }) : null;
       if (view.providerIcon) row.prepend(view.providerIcon);
       view.providerIconKey = iconKey;
     }
-    hoverEl.removeClass('claudian-hidden');
+    hoverEl.removeClass('dsh-hidden');
     document.body.appendChild(hoverEl);
     this.#position(targetRect, hoverEl);
     const cancelClose = (): void => this.#cancelClose();
@@ -248,18 +248,18 @@ export class SessionMetadataPopover {
   ): HTMLElement {
     const row = parent.createDiv({
       cls: [
-        'claudian-session-metadata-row',
-        label ? '' : 'claudian-session-metadata-row--unlabeled',
+        'dsh-session-metadata-row',
+        label ? '' : 'dsh-session-metadata-row--unlabeled',
       ].filter(Boolean).join(' '),
     });
-    const iconEl = row.createSpan({ cls: 'claudian-session-metadata-icon' });
+    const iconEl = row.createSpan({ cls: 'dsh-session-metadata-icon' });
     setIcon(iconEl, icon);
     if (label) {
-      row.createSpan({ cls: 'claudian-session-metadata-label', text: label });
+      row.createSpan({ cls: 'dsh-session-metadata-label', text: label });
     }
     const valueEl = row.createSpan({
       cls: [
-        'claudian-session-metadata-value',
+        'dsh-session-metadata-value',
         options.className ?? '',
       ].filter(Boolean).join(' '),
       text: value,
@@ -270,13 +270,13 @@ export class SessionMetadataPopover {
 
   #getView(document: Document) {
     if (this.view?.el.ownerDocument === document) return this.view;
-    const el = document.body.createDiv({ cls: 'claudian-session-metadata-popover' });
+    const el = document.body.createDiv({ cls: 'dsh-session-metadata-popover' });
     el.setAttribute('role', 'tooltip');
     const linkedContent = this.#renderRow(el, 'file-text', null, '', {
-      className: 'claudian-session-metadata-value--content',
+      className: 'dsh-session-metadata-value--content',
     });
-    const providerRow = el.createDiv({ cls: 'claudian-session-metadata-row claudian-session-metadata-row--provider' });
-    const provider = providerRow.createSpan({ cls: 'claudian-session-metadata-value claudian-session-metadata-value--provider' });
+    const providerRow = el.createDiv({ cls: 'dsh-session-metadata-row dsh-session-metadata-row--provider' });
+    const provider = providerRow.createSpan({ cls: 'dsh-session-metadata-value dsh-session-metadata-value--provider' });
     this.view = {
       el, linkedContent, provider,
       created: this.#renderRow(el, 'calendar-days', 'Created', ''),
@@ -293,7 +293,7 @@ export class SessionMetadataPopover {
     this.cleanup = null;
     this.popoverEl = null;
     this.target = null;
-    popover?.addClass('claudian-hidden');
+    popover?.addClass('dsh-hidden');
     popover?.remove();
   }
 }

@@ -28,9 +28,9 @@ export class ProjectIconPicker {
 
   constructor(parent: HTMLElement, private readonly options: ProjectIconPickerOptions) {
     this.#value = options.value;
-    this.el = parent.createDiv({ cls: 'claudian-project-icon-picker' });
+    this.el = parent.createDiv({ cls: 'dsh-project-icon-picker' });
     this.#trigger = this.el.createEl('button', {
-      cls: 'claudian-project-icon-trigger clickable-icon',
+      cls: 'dsh-project-icon-trigger clickable-icon',
       attr: { type: 'button', 'aria-haspopup': 'dialog', 'aria-expanded': 'false' },
     });
     this.#trigger.addEventListener('click', () => {
@@ -77,19 +77,19 @@ export class ProjectIconPicker {
 
   #open(): void {
     const panel = this.#panel = this.el.createDiv({
-      cls: 'claudian-project-icon-panel',
+      cls: 'dsh-project-icon-panel',
       attr: { role: 'dialog', 'aria-label': t('chat.projects.editor.iconPicker') },
     });
     const search = panel.createEl('input', {
-      cls: 'claudian-project-icon-search',
+      cls: 'dsh-project-icon-search',
       attr: {
         type: 'search',
         'aria-label': t('chat.projects.editor.iconSearch'),
         placeholder: t('chat.projects.editor.iconSearch'),
       },
     });
-    this.#grid = panel.createDiv({ cls: 'claudian-project-icon-grid' });
-    this.#status = panel.createDiv({ cls: 'claudian-project-icon-status', attr: { 'aria-live': 'polite' } });
+    this.#grid = panel.createDiv({ cls: 'dsh-project-icon-grid' });
+    this.#status = panel.createDiv({ cls: 'dsh-project-icon-status', attr: { 'aria-live': 'polite' } });
     search.addEventListener('input', () => this.#renderGrid(search.value));
     search.addEventListener('keydown', (event) => {
       if (event.isComposing) return;
@@ -129,7 +129,7 @@ export class ProjectIconPicker {
     const selected = choices.includes(this.#value) ? this.#value : choices[0];
     for (const iconId of choices) {
       const cell = grid.createEl('button', {
-        cls: 'claudian-project-icon-cell clickable-icon',
+        cls: 'dsh-project-icon-cell clickable-icon',
         attr: {
           type: 'button',
           'aria-label': iconId ? projectIconLabel(iconId) : t('chat.projects.editor.iconDefault'),
@@ -145,7 +145,7 @@ export class ProjectIconPicker {
   }
 
   #cells(): HTMLButtonElement[] {
-    return Array.from(this.#grid?.querySelectorAll<HTMLButtonElement>('.claudian-project-icon-cell') ?? []);
+    return Array.from(this.#grid?.querySelectorAll<HTMLButtonElement>('.dsh-project-icon-cell') ?? []);
   }
 
   #moveFocus(event: KeyboardEvent): void {
@@ -161,7 +161,7 @@ export class ProjectIconPicker {
     event.preventDefault();
     const next = cells[Math.min(Math.max(index + step, 0), cells.length - 1)];
     if (event.key === 'ArrowUp' && index < COLUMNS) {
-      this.#panel?.querySelector<HTMLInputElement>('.claudian-project-icon-search')?.focus();
+      this.#panel?.querySelector<HTMLInputElement>('.dsh-project-icon-search')?.focus();
       return;
     }
     if (!next) return;

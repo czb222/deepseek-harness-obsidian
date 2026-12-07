@@ -32,32 +32,32 @@ export function getCurrentTaskText(input: Record<string, unknown>): string {
 export function setTodoWriteStatus(statusEl: HTMLElement, input: Record<string, unknown>): void {
   const isComplete = getTodos(input)?.every(t => t.status === 'completed') ?? false;
   if (isComplete) {
-    setToolStatus(statusEl, 'completed', 'claudian-tool-status');
+    setToolStatus(statusEl, 'completed', 'dsh-tool-status');
   } else {
-    setToolStatus(statusEl, 'running', 'claudian-tool-status', t('chat.tools.inProgress'));
+    setToolStatus(statusEl, 'running', 'dsh-tool-status', t('chat.tools.inProgress'));
   }
 }
 
 export function renderTodoWriteContent(container: HTMLElement, input: Record<string, unknown>): void {
   container.empty();
-  container.addClass('claudian-tool-content-todo');
-  container.addClass('claudian-todo-list-container');
+  container.addClass('dsh-tool-content-todo');
+  container.addClass('dsh-todo-list-container');
 
   const todos = getTodos(input);
   if (!todos) {
-    const item = container.createSpan({ cls: 'claudian-tool-result-item' });
+    const item = container.createSpan({ cls: 'dsh-tool-result-item' });
     item.setText(t('chat.tools.tasksUpdated'));
     return;
   }
 
   for (const todo of todos) {
-    const item = container.createDiv({ cls: `claudian-todo-item claudian-todo-${todo.status}` });
+    const item = container.createDiv({ cls: `dsh-todo-item dsh-todo-${todo.status}` });
 
-    const icon = item.createSpan({ cls: 'claudian-todo-status-icon' });
+    const icon = item.createSpan({ cls: 'dsh-todo-status-icon' });
     icon.setAttribute('aria-hidden', 'true');
     setIcon(icon, todo.status === 'completed' ? 'check' : 'dot');
 
-    const text = item.createSpan({ cls: 'claudian-todo-text' });
+    const text = item.createSpan({ cls: 'dsh-todo-text' });
     text.setText(todo.status === 'in_progress' ? todo.activeForm : todo.content);
   }
 }

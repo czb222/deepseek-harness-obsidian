@@ -8,7 +8,7 @@ import { ContextUsageMeter } from '@/features/chat/composer/toolbar/ContextUsage
 
 // The visibility utility from styles, so role queries skip a hidden meter.
 const hiddenStyle = document.head.appendChild(document.createElement('style'));
-hiddenStyle.textContent = '.claudian-hidden { display: none; }';
+hiddenStyle.textContent = '.dsh-hidden { display: none; }';
 
 afterEach(() => {
   document.body.replaceChildren();

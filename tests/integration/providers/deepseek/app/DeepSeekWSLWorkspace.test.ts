@@ -15,14 +15,13 @@ import { ProviderSettingsCoordinator } from '@/core/providers/ProviderSettingsCo
 import { ProviderWorkspaceRegistry } from '@/core/providers/ProviderWorkspaceRegistry';
 import { registerProviderModules } from '@/core/providers/registerProviderModules';
 import type { ChatFeatureHost } from '@/features/chat/ChatFeatureHost';
-import { createClaudianAPI } from '@/features/chat/session-messaging/ClaudianAPI';
+import { createDshAPI } from '@/features/chat/session-messaging/DshAPI';
 import { SessionMessagingService } from '@/features/chat/session-messaging/SessionMessagingService';
-import { claudeProviderRegistration } from '@/providers/claude/registration';
 import { createDeepSeekWorkspaceServices } from '@/providers/deepseek/app/DeepSeekWorkspaceServices';
 import { deepseekProviderRegistration } from '@/providers/deepseek/registration';
 import { updateDeepSeekProviderSettings } from '@/providers/deepseek/settings';
 
-registerProviderModules([claudeProviderRegistration, deepseekProviderRegistration]);
+registerProviderModules([deepseekProviderRegistration]);
 
 vi.mock('cross-spawn', () => ({ default: vi.fn() }));
 
@@ -64,10 +63,10 @@ async function createWSLWorkspace(vaultPath: string, linuxEnvironment: Record<st
   });
   const service = new SessionMessagingService({ getHost: () => host, getActiveConversationId: () => null, refreshModelControls: () => undefined });
   onTestFinished(() => service.dispose());
-  return { wsl, peer, fixture, workspace, lifecycle, repository, api: createClaudianAPI(service) };
+  return { wsl, peer, fixture, workspace, lifecycle, repository, api: createDshAPI(service) };
 }
 
-const state = (home: string) => ({ schemaVersion: 1, home, profile: 'web', preset: 'claudian' });
+const state = (home: string) => ({ schemaVersion: 1, home, profile: 'web', preset: 'dsh-chat' });
 
 it.each([
   ['C:\\Vault', '/mnt/c/Vault', undefined, '\\\\wsl$\\Ubuntu\\home\\alice\\.dsh'],
@@ -94,7 +93,7 @@ it.each([
     if (method === 'session/list') return { items: [] };
     const request = nativeRequest(args);
     const child = request.sessionId === 'child' || request.address?.childSessionId === 'child';
-    if (method === 'session/projections') return child ? { asOfSeq: 2, values: {} } : { asOfSeq: 9, values: { agentPreset: 'claudian' } };
+    if (method === 'session/projections') return child ? { asOfSeq: 2, values: {} } : { asOfSeq: 9, values: { agentPreset: 'dsh-chat' } };
     if (method === 'session/page') return { records: child ? childRecords : records, hasMore: false };
     throw new Error(`History activated ${method}`);
   });
@@ -136,7 +135,7 @@ it('treats a drive-mounted Linux store case-sensitively for history, the skill c
       { sessionId: 'host-cwd', agentAvailable: true, running: false, cwd: 'C:\\Vault', updatedAt: 3 },
       { sessionId: 'linux-cwd', agentAvailable: true, running: false, cwd: '/mnt/c/Vault', updatedAt: 2 },
     ] };
-    if (method === 'session/projections') return { asOfSeq: 0, values: { agentPreset: 'claudian' } };
+    if (method === 'session/projections') return { asOfSeq: 0, values: { agentPreset: 'dsh-chat' } };
     if (method === 'skills/list') return { skills: [{ name: 'review', description: 'Review changes', modelInvocable: true }] };
     return { archivedSessionIds: [] };
   });
@@ -156,5 +155,5 @@ it('treats a drive-mounted Linux store case-sensitively for history, the skill c
   await workspace.deepseek.beginTransition();
   updateDeepSeekProviderSettings(fixture.settings, { presetPlugins: '- id: tool-bash\n  name: custom-shell' });
   workspace.deepseek.endTransition();
-  await expect(workspace.deepseek.read(async () => 'read')).rejects.toThrow(/already part of Claudian/);
+  await expect(workspace.deepseek.read(async () => 'read')).rejects.toThrow(/already part of DeepSeek Harness/);
 });

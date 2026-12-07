@@ -17,7 +17,7 @@ export async function checkHost(cdp, { vault, artifactDir, signal, check }) {
   };
   await evaluate(`(() => {
     const state = { events: [], ids: new WeakMap(), next: 1, original: {} };
-    window.__claudianSmokeScopes = state;
+    window.__dshSmokeScopes = state;
     for (const method of ['pushScope','popScope']) {
       state.original[method] = app.keymap[method];
       app.keymap[method] = function(scope) {
@@ -30,7 +30,7 @@ export async function checkHost(cdp, { vault, artifactDir, signal, check }) {
 
   async function modal(label, open, name, { field, menu = false, ready } = {}) {
     return check(label, async () => {
-      const start = await evaluate('__claudianSmokeScopes.events.length');
+      const start = await evaluate('__dshSmokeScopes.events.length');
       await open();
       const dialog = await cdp.waitFor('dialog', name);
       assert.equal(await cdp.onNode(dialog, 'function(){return this.getAttribute("aria-modal");}'), 'true');
@@ -38,17 +38,17 @@ export async function checkHost(cdp, { vault, artifactDir, signal, check }) {
       if (field) {
         await cdp.onNode(await cdp.waitFor('textbox', field), `function(){
           const win=this.ownerDocument.defaultView;
-          win.__claudianSmokeFieldEvents=[];this.focus();
-          this.addEventListener('keydown',event=>win.__claudianSmokeFieldEvents.push({key:event.key,prevented:event.defaultPrevented,connected:this.isConnected,targetSame:event.target===this}));
+          win.__dshSmokeFieldEvents=[];this.focus();
+          this.addEventListener('keydown',event=>win.__dshSmokeFieldEvents.push({key:event.key,prevented:event.defaultPrevented,connected:this.isConnected,targetSame:event.target===this}));
         }`);
       }
       if (ready) await ready();
       await cdp.escape(dialog.page);
       await until(async () => !await cdp.locate('dialog', name, false), `${name} closes on Escape`, signal);
-      const events = await evaluate(`__claudianSmokeScopes.events.slice(${start})`);
+      const events = await evaluate(`__dshSmokeScopes.events.slice(${start})`);
       assert.deepEqual(events.map(event => event.method), menu ? ['popScope', 'pushScope', 'popScope'] : ['pushScope', 'popScope'], 'One modal scope acquisition/release per Escape, after closing any launch menu');
       assert.equal(events.at(-2).id, events.at(-1).id, 'Escape releases the acquired scope');
-      const fieldEvents = field ? await cdp.evaluate(dialog.page, 'window.__claudianSmokeFieldEvents') : undefined;
+      const fieldEvents = field ? await cdp.evaluate(dialog.page, 'window.__dshSmokeFieldEvents') : undefined;
       if (field) assert.deepEqual(fieldEvents, [{ key: 'Escape', prevented: true, connected: false, targetSame: true }], 'Host capture must close once before the original event reaches the detached field');
       return { name, events, ...(fieldEvents ? { fieldEvents } : {}) };
     });
@@ -57,13 +57,13 @@ export async function checkHost(cdp, { vault, artifactDir, signal, check }) {
   await check('plugin-load', async () => {
     // Bootstrap already seeded restricted-mode trust before enabling either plugin.
     assert.equal(await evaluate('app.plugins.isEnabled()'), true);
-    await until(() => evaluate('!!app.plugins.plugins.realclaudian && !!window.__claudianSmokeProbe'), 'plugins enabled', signal);
-    return evaluate('({hostVersion:__claudianSmokeProbe.hostVersion,pluginVersion:app.plugins.plugins.realclaudian.manifest.version})');
+    await until(() => evaluate('!!app.plugins.plugins.deepseekharness && !!window.__dshSmokeProbe'), 'plugins enabled', signal);
+    return evaluate('({hostVersion:__dshSmokeProbe.hostVersion,pluginVersion:app.plugins.plugins.deepseekharness.manifest.version})');
   });
-  await check('claudian-view', async () => {
-    await evaluate(`app.commands.executeCommandById('realclaudian:open-view')`);
+  await check('dsh-view', async () => {
+    await evaluate(`app.commands.executeCommandById('deepseekharness:open-view')`);
     await cdp.waitFor('textbox', 'Message');
-    assert.equal(await evaluate('app.workspace.getLeavesOfType("claudian-view").length'), 1);
+    assert.equal(await evaluate('app.workspace.getLeavesOfType("dsh-view").length'), 1);
   });
   await modal('project-modal', async () => {
     await cdp.click('button', 'Chat history');
@@ -82,7 +82,7 @@ export async function checkHost(cdp, { vault, artifactDir, signal, check }) {
   await modal('confirm-delete-project', () => cdp.click('menuitem', 'Delete project'), 'Confirm', { menu: true });
 
   await check('settings-accessibility', async () => {
-    await evaluate(`app.setting.open();app.setting.openTabById('realclaudian');true`);
+    await evaluate(`app.setting.open();app.setting.openTabById('deepseekharness');true`);
     const toggle = await cdp.waitFor('switch', 'Enable zen mode');
     const nodes = await cdp.tree(toggle.page);
     const switches = nodes.filter(node => !node.ignored && node.role?.value === 'switch');
@@ -118,35 +118,35 @@ export async function checkHost(cdp, { vault, artifactDir, signal, check }) {
   }, 'Image preview: smoke.png');
 
   // These use the exported production modules in the actual host. They do not test provider execution.
-  await modal('fork-module', () => evaluate('__claudianSmokeProbe.fork();true'), 'Fork conversation');
-  assert.equal(await evaluate('__claudianSmokeProbe.pending.then(()=>__claudianSmokeProbe.result)'), null);
+  await modal('fork-module', () => evaluate('__dshSmokeProbe.fork();true'), 'Fork conversation');
+  assert.equal(await evaluate('__dshSmokeProbe.pending.then(()=>__dshSmokeProbe.result)'), null);
   for (const method of ['select', 'confirm', 'input', 'editor']) {
-    await modal(`pi-${method}-module`, () => evaluate(`__claudianSmokeProbe.pi(${JSON.stringify(method)});true`), `Pi smoke ${method}`);
-    assert.deepEqual(await evaluate('__claudianSmokeProbe.pending.then(()=>__claudianSmokeProbe.result)'), { cancelled: true });
+    await modal(`pi-${method}-module`, () => evaluate(`__dshSmokeProbe.pi(${JSON.stringify(method)});true`), `Pi smoke ${method}`);
+    assert.deepEqual(await evaluate('__dshSmokeProbe.pending.then(()=>__dshSmokeProbe.result)'), { cancelled: true });
   }
   await check('host-component-lifecycle', async () => {
-    const results = await evaluate('__claudianSmokeProbe.lifecycle()');
+    const results = await evaluate('__dshSmokeProbe.lifecycle()');
     for (const [contract, passed] of Object.entries(results)) assert.equal(passed, true, contract);
     return results;
   });
   await check('view-close-reopen', async () => {
-    await evaluate(`window.__claudianSmokeOldView=app.workspace.getLeavesOfType('claudian-view')[0].view;app.workspace.getLeavesOfType('claudian-view')[0].detach();`);
+    await evaluate(`window.__dshSmokeOldView=app.workspace.getLeavesOfType('dsh-view')[0].view;app.workspace.getLeavesOfType('dsh-view')[0].detach();`);
     await until(async () => !await cdp.locate('textbox', 'Message', false), 'view closes', signal);
-    assert.equal(await evaluate('app.workspace.getLeavesOfType("claudian-view").length'), 0);
-    await evaluate(`app.commands.executeCommandById('realclaudian:open-view')`);
+    assert.equal(await evaluate('app.workspace.getLeavesOfType("dsh-view").length'), 0);
+    await evaluate(`app.commands.executeCommandById('deepseekharness:open-view')`);
     await cdp.waitFor('textbox', 'Message');
-    assert.equal(await evaluate('app.workspace.getLeavesOfType("claudian-view").length'), 1);
-    assert.equal(await evaluate('app.workspace.getLeavesOfType("claudian-view")[0].view !== __claudianSmokeOldView'), true);
+    assert.equal(await evaluate('app.workspace.getLeavesOfType("dsh-view").length'), 1);
+    assert.equal(await evaluate('app.workspace.getLeavesOfType("dsh-view")[0].view !== __dshSmokeOldView'), true);
   });
   await check('inline-editor', async () => {
-    await evaluate(`(async()=>{const leaf=app.workspace.getLeaf('tab');await leaf.openFile(app.vault.getAbstractFileByPath('Smoke.md'));app.workspace.setActiveLeaf(leaf,{focus:true});app.commands.executeCommandById('realclaudian:inline-edit');})()`);
+    await evaluate(`(async()=>{const leaf=app.workspace.getLeaf('tab');await leaf.openFile(app.vault.getAbstractFileByPath('Smoke.md'));app.workspace.setActiveLeaf(leaf,{focus:true});app.commands.executeCommandById('deepseekharness:inline-edit');})()`);
     const input = await cdp.waitFor('textbox', 'Insert instructions');
     await cdp.escape(input.page);
     await until(async () => !await cdp.locate('textbox', 'Insert instructions', false), 'inline editor closes', signal);
   });
   await check('plugin-unload', async () => {
-    await evaluate(`(async()=>{await app.plugins.disablePlugin('claudian-smoke-probe');await app.plugins.disablePlugin('realclaudian');for(const [method,original] of Object.entries(__claudianSmokeScopes.original))app.keymap[method]=original;})()`);
-    assert.equal(await evaluate('!!app.plugins.plugins.realclaudian'), false);
+    await evaluate(`(async()=>{await app.plugins.disablePlugin('dsh-smoke-probe');await app.plugins.disablePlugin('deepseekharness');for(const [method,original] of Object.entries(__dshSmokeScopes.original))app.keymap[method]=original;})()`);
+    assert.equal(await evaluate('!!app.plugins.plugins.deepseekharness'), false);
   });
   await check('renderer-errors', () => {
     writeFileSync(path.join(artifactDir, 'renderer-errors.json'), JSON.stringify(cdp.errors, null, 2));

@@ -79,8 +79,8 @@ export class DeepSeekHostProcess {
       // the plugin adds URL/route credentials from the existing private endpoint file to its per-call descriptor env.
       if (options.sessionToolRelay) {
         const relay = options.sessionToolRelay;
-        env.CLAUDIAN_DEEPSEEK_SESSION_RELAY = JSON.stringify({ command: relay.command, args: relay.args, env: {
-          WSLENV: relay.env.WSLENV, CLAUDIAN_SESSION_TOOL_MODE: relay.env.CLAUDIAN_SESSION_TOOL_MODE,
+        env.DSH_DEEPSEEK_SESSION_RELAY = JSON.stringify({ command: relay.command, args: relay.args, env: {
+          WSLENV: relay.env.WSLENV, DSH_OBSIDIAN_SESSION_TOOL_MODE: relay.env.DSH_OBSIDIAN_SESSION_TOOL_MODE,
         } });
       }
       spec = { command: installation.nodePath, args: [installation.entryPath], env, cwd: options.cwd, directSpawn: true, killProcessTree: true };
@@ -94,7 +94,7 @@ export class DeepSeekHostProcess {
     if (wsl) {
       const launch = buildTargetLaunchSpec({
         target: execution.target, hostCwd: options.cwd, command: spec.command, args,
-        env: Object.fromEntries(Object.entries(spec.env).filter((entry): entry is [string, string] => entry[1] !== undefined)), forwardEnvironment: [...execution.forwardEnvironment, { key: 'CLAUDIAN_DEEPSEEK_SESSION_RELAY' }],
+        env: Object.fromEntries(Object.entries(spec.env).filter((entry): entry is [string, string] => entry[1] !== undefined)), forwardEnvironment: [...execution.forwardEnvironment, { key: 'DSH_DEEPSEEK_SESSION_RELAY' }],
       });
       spec = { ...spec, ...launch, cwd: launch.spawnCwd };
     } else spec = { ...spec, args };
@@ -192,7 +192,7 @@ function readLaunchURL(child: ManagedStdioProcess, signal: AbortSignal): Promise
     offExit = child.onExit(() => finish(new Error('DeepSeek exited before becoming ready. Check the selected native profile and MCP configuration.')));
     signal.addEventListener('abort', abort, { once: true });
     if (signal.aborted) { abort(); return; }
-    // stdin stays open: the bundled lifecycle plugin exits the Host when Claudian's end of the pipe closes.
+    // stdin stays open: the bundled lifecycle plugin exits the Host when DeepSeek Harness's end of the pipe closes.
     // A synchronous spawn failure reaches onError before start() throws, so that rejection is already settled.
     child.start();
     // Removing these listeners leaves the streams flowing, draining later output without retaining tokens or diagnostics.

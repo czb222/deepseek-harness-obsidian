@@ -102,7 +102,7 @@ const patchSdkImportMeta = {
 };
 
 // The Claude SDK `/core` entry imports its zod and MCP peers only for
-// `createSdkMcpServer()`, which Claudian does not use. Marking those
+// `createSdkMcpServer()`, which DeepSeek Harness does not use. Marking those
 // SDK-issued imports side-effect-free lets esbuild drop them when unused
 // instead of evaluating their module graphs for their top-level effects.
 const omitUnusedClaudeSdkPeers = {
@@ -162,7 +162,7 @@ function createPatchRendererUnsafeUnref(outputPaths) {
 // Obsidian plugin folder path (set via OBSIDIAN_VAULT env var or .env.local)
 const OBSIDIAN_VAULT = process.env.OBSIDIAN_VAULT;
 const OBSIDIAN_PLUGIN_PATH = OBSIDIAN_VAULT && existsSync(OBSIDIAN_VAULT)
-  ? path.join(OBSIDIAN_VAULT, '.obsidian', 'plugins', 'claudian')
+  ? path.join(OBSIDIAN_VAULT, '.obsidian', 'plugins', 'deepseekharness')
   : null;
 
 // Plugin to copy built files to Obsidian plugin folder

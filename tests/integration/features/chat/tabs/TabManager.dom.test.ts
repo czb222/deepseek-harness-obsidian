@@ -13,7 +13,7 @@ import { App, Component } from 'obsidian';
 
 import { ProviderRegistry } from '@/core/providers/ProviderRegistry';
 import { ProviderWorkspaceRegistry } from '@/core/providers/ProviderWorkspaceRegistry';
-import type { ClaudianSettings, Conversation } from '@/core/types';
+import type { Conversation,DshSettings } from '@/core/types';
 import type { ChatViewHost } from '@/features/chat/ChatFeatureHost';
 import { ConversationLifecycle } from '@/features/chat/conversation/ConversationLifecycle';
 import { SessionManagerSurface } from '@/features/chat/session-manager/SessionManagerSurface';
@@ -37,7 +37,7 @@ async function setup() {
   vi.spyOn(ProviderRegistry, 'createExecutionBackend').mockReturnValue(backend);
   vi.spyOn(ProviderRegistry.getConversationHistoryService('claude'), 'buildForkProviderState').mockResolvedValue({});
   ProviderWorkspaceRegistry.setServices('claude', {});
-  const settings: Partial<ClaudianSettings> = {
+  const settings: Partial<DshSettings> = {
     model: 'claude-sonnet-4-5', permissionMode: 'normal', effortLevel: 'high', excludedTags: [],
     providerConfigs: { claude: claudeCatalogFixture(['claude-sonnet-4-5'], ['low', 'high']) },
   };
@@ -176,7 +176,7 @@ it('restores cold identities with only the active runtime and hydrates another o
     await manager.restoreState(saved);
     expect(manager.getTabCount()).toBe(20);
     expect(manager.getAllTabs()).toHaveLength(1);
-    expect(root.querySelectorAll('.claudian-tab-content')).toHaveLength(1);
+    expect(root.querySelectorAll('.dsh-tab-content')).toHaveLength(1);
     expect(pool.getAll()).toHaveLength(1);
     expect(createTitle).toHaveBeenCalledTimes(1);
     expect(onActiveTabChanged).toHaveBeenCalledTimes(1);
@@ -188,7 +188,7 @@ it('restores cold identities with only the active runtime and hydrates another o
     expect(manager.getActiveTab()?.draftModel).toBe('claude-sonnet-4-5');
     expect(pool.getAll()).toHaveLength(2);
     expect(createTitle).toHaveBeenCalledTimes(2);
-    expect(root.querySelectorAll('.claudian-tab-content')).toHaveLength(2);
+    expect(root.querySelectorAll('.dsh-tab-content')).toHaveLength(2);
     expect(backend.sessions).toHaveLength(0);
     const disposed = pool.getAll().map(runtime => vi.spyOn(runtime.executionCoordinator, 'dispose'));
     await manager.destroy();
@@ -301,7 +301,7 @@ it('keeps an unread result during background work and acknowledges it only when 
   await request;
   const native = backend.latest;
   vi.spyOn(first.dom.messagesEl, 'getClientRects').mockImplementation(() => {
-    const rects = first.dom.contentEl.classList.contains('claudian-hidden') ? [] : [new DOMRect(0, 0, 100, 100)];
+    const rects = first.dom.contentEl.classList.contains('dsh-hidden') ? [] : [new DOMRect(0, 0, 100, 100)];
     return Object.assign(rects, { item: (index: number) => rects[index] ?? null });
   });
   try {
@@ -392,7 +392,7 @@ it.each(['running', 'idle'] as const)('uses the target session runtime to guard 
     surface.invalidate();
     fireEvent.click(ui.getByRole('button', { name: (name, element) => name === 'Archive' && element.textContent === 'Archive' }));
     const rowTitle = target === 'running' ? 'Conversation' : 'third';
-    const row = ui.getByText(rowTitle, { exact: true }).closest<HTMLElement>('.claudian-history-item')!;
+    const row = ui.getByText(rowTitle, { exact: true }).closest<HTMLElement>('.dsh-history-item')!;
     const deleting = vi.spyOn(lifecycle, 'delete');
     fireEvent.click(within(row).getByRole('button', { name: 'Delete' }));
     expect(deleting).toHaveBeenCalledWith([target === 'running' ? 'conversation' : 'third']);

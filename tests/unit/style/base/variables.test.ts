@@ -33,7 +33,7 @@ describe('Chat type scale', () => {
     document.head.appendChild(style);
 
     try {
-      expect(window.getComputedStyle(document.body).getPropertyValue('--claudian-font-px').trim())
+      expect(window.getComputedStyle(document.body).getPropertyValue('--dsh-font-px').trim())
         .toBe('calc(var(--font-text-size) / 16)');
     } finally {
       style.remove();

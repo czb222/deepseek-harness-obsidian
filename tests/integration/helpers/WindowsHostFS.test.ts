@@ -53,8 +53,8 @@ describe.skipIf(path.sep === '\\')('WindowsHostFS on a POSIX host', () => {
   it('creates, writes and removes a temporary directory at its Windows path', async () => {
     const host = createWindowsHostFS(modules);
     await fsPromises.mkdir(String.raw`C:\Temp`, { recursive: true });
-    const directory = fs.mkdtempSync(String.raw`C:\Temp\claudian-`);
-    expect(directory).toMatch(/^C:\\Temp\\claudian-\w+$/u);
+    const directory = fs.mkdtempSync(String.raw`C:\Temp\dsh-`);
+    expect(directory).toMatch(/^C:\\Temp\\dsh-\w+$/u);
     fs.writeFileSync(`${directory}\\prompt.txt`, String.raw`D:\literal`, { encoding: 'utf8' });
     expect(await host.read(`${directory}\\prompt.txt`)).toBe(String.raw`D:\literal`);
     fs.rmSync(directory, { recursive: true, force: true });
@@ -105,14 +105,14 @@ describe.skipIf(path.sep === '\\')('WindowsHostFS on a POSIX host', () => {
   });
 
   it('leaves native paths, its own root and the host temp directory unredirected', async () => {
-    const native = await fsPromises.mkdtemp(path.join(tmpdir(), 'claudian-windows-native-'));
+    const native = await fsPromises.mkdtemp(path.join(tmpdir(), 'dsh-windows-native-'));
     onTestFinished(() => fsPromises.rm(native, { recursive: true, force: true }));
     const host = createWindowsHostFS(modules, { hostTmpDir: String.raw`C:\Users\me\AppData\Local\Temp` });
     await fsPromises.writeFile(path.join(native, 'note.txt'), 'native');
     expect(fs.readFileSync(path.join(native, 'note.txt'), 'utf8')).toBe('native');
     expect(fs.realpathSync(native)).toBe(fs.realpathSync.native(native));
     // A Windows host's temp directory is Windows-shaped; it stays native rather than being shadowed.
-    expect(() => host.local(String.raw`c:\users\me\appdata\local\temp\claudian\x`)).toThrow('Not a modeled Windows host path');
+    expect(() => host.local(String.raw`c:\users\me\appdata\local\temp\dsh\x`)).toThrow('Not a modeled Windows host path');
     const local = host.local(String.raw`C:\Vault\note.md`);
     expect(fs.existsSync(local)).toBe(false);
     expect(host.local(String.raw`C:\Vault\note.md`)).toBe(local);
@@ -152,7 +152,7 @@ describe.skipIf(path.sep === '\\')('WindowsHostFS on a POSIX host', () => {
   });
 
   it('throws when production reaches an unredirected fs function with a Windows path', async () => {
-    const native = await fsPromises.mkdtemp(path.join(tmpdir(), 'claudian-windows-native-'));
+    const native = await fsPromises.mkdtemp(path.join(tmpdir(), 'dsh-windows-native-'));
     onTestFinished(() => fsPromises.rm(native, { recursive: true, force: true }));
     createWindowsHostFS(modules);
     expect(() => fs.appendFileSync(String.raw`C:\Vault\log.txt`, 'line')).toThrow('does not model fs.appendFileSync');

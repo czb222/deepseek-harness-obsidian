@@ -14,7 +14,7 @@ export interface TabHydrationDeps {
     providerId: ProviderId | null,
     reason: string,
   ): Promise<boolean>;
-  /** Resets the tab's hydration when its native history changed outside Claudian; null when nothing to check. */
+  /** Resets the tab's hydration when its native history changed outside DeepSeek Harness; null when nothing to check. */
   revalidateSession(tab: AssembledTabRuntime): Promise<void> | null;
   /** Invoked by the rendered retry control; the caller owns re-activation. */
   readonly onRetry: (tab: AssembledTabRuntime) => void;
@@ -101,21 +101,21 @@ function renderTabHydrationState(
   const messagesEl = tab.dom.messagesEl;
   messagesEl.empty();
 
-  const statusEl = messagesEl.createDiv({ cls: 'claudian-tab-hydration' });
+  const statusEl = messagesEl.createDiv({ cls: 'dsh-tab-hydration' });
   if (!error) {
     statusEl.createDiv({
-      cls: 'claudian-tab-hydration-loading',
+      cls: 'dsh-tab-hydration-loading',
       text: t('chat.sessions.loading'),
     });
     return;
   }
 
   statusEl.createDiv({
-    cls: 'claudian-tab-hydration-error',
+    cls: 'dsh-tab-hydration-error',
     text: error instanceof Error ? error.message : t('chat.sessions.loadFailed'),
   });
   const retryButton = statusEl.createEl('button', {
-    cls: 'mod-cta claudian-tab-hydration-retry',
+    cls: 'mod-cta dsh-tab-hydration-retry',
     text: t('common.retry'),
   });
   retryButton.addEventListener('click', () => {

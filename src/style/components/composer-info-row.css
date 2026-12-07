@@ -2,7 +2,7 @@
  * Composer info row: read-only conversation facts attached under the input box.
  * The toolbar inside the box holds only what the user can change.
  */
-.claudian-input-info-row {
+.dsh-input-info-row {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -10,10 +10,10 @@
   height: 24px;
   padding: 2px 8px 0 12px;
   color: var(--text-muted);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--dsh-font-px));
 }
 
-.claudian-input-info-linked {
+.dsh-input-info-linked {
   display: inline-flex;
   align-items: center;
   flex: 0 1 auto;
@@ -24,13 +24,13 @@
   --no-tooltip: true;
 }
 
-.claudian-input-info-linked:empty {
+.dsh-input-info-linked:empty {
   display: none;
 }
 
 /* Obsidian restores native button chrome on these states. */
-.claudian-input-info-linked > button.claudian-input-info-linked-main,
-.claudian-input-info-linked > button.claudian-input-info-linked-main:is(:hover, :focus, :focus-visible, :active, :disabled) {
+.dsh-input-info-linked > button.dsh-input-info-linked-main,
+.dsh-input-info-linked > button.dsh-input-info-linked-main:is(:hover, :focus, :focus-visible, :active, :disabled) {
   appearance: none;
   display: inline-flex;
   align-items: center;
@@ -44,22 +44,22 @@
   box-shadow: none;
   color: var(--text-muted);
   font-family: inherit;
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--dsh-font-px));
   line-height: 1;
   cursor: pointer;
 }
 
-.claudian-input-info-linked > button.claudian-input-info-linked-main:not(:disabled):is(:hover, :focus-visible) {
+.dsh-input-info-linked > button.dsh-input-info-linked-main:not(:disabled):is(:hover, :focus-visible) {
   color: var(--text-normal);
 }
 
 /* A chip that cannot change: a started session's project, or a draft's seed while its first turn creates the session. */
-.claudian-input-info-linked > button.claudian-input-info-linked-main:disabled {
+.dsh-input-info-linked > button.dsh-input-info-linked-main:disabled {
   opacity: 1;
   cursor: default;
 }
 
-.claudian-input-info-linked-icon {
+.dsh-input-info-linked-icon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -68,24 +68,24 @@
   height: 13px;
 }
 
-.claudian-input-info-linked-icon svg {
+.dsh-input-info-linked-icon svg {
   width: 13px;
   height: 13px;
 }
 
-.claudian-input-info-linked--missing .claudian-input-info-linked-icon {
+.dsh-input-info-linked--missing .dsh-input-info-linked-icon {
   color: var(--text-error);
 }
 
-.claudian-input-info-linked-label {
+.dsh-input-info-linked-label {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.claudian-input-info-linked > button.claudian-input-info-linked-remove,
-.claudian-input-info-linked > button.claudian-input-info-linked-remove:is(:hover, :focus, :focus-visible, :active) {
+.dsh-input-info-linked > button.dsh-input-info-linked-remove,
+.dsh-input-info-linked > button.dsh-input-info-linked-remove:is(:hover, :focus, :focus-visible, :active) {
   appearance: none;
   display: flex;
   align-items: center;
@@ -101,16 +101,16 @@
   box-shadow: none;
   color: var(--text-faint);
   font-family: inherit;
-  font-size: calc(14 * var(--claudian-font-px));
+  font-size: calc(14 * var(--dsh-font-px));
   line-height: 1;
   cursor: pointer;
 }
 
-.claudian-input-info-linked > button.claudian-input-info-linked-remove:is(:hover, :focus-visible) {
+.dsh-input-info-linked > button.dsh-input-info-linked-remove:is(:hover, :focus-visible) {
   color: var(--text-normal);
 }
 
-.claudian-input-info-linked > button:focus-visible {
+.dsh-input-info-linked > button:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: 2px;
   border-radius: 4px;

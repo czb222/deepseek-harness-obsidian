@@ -594,10 +594,10 @@ describe('MainTurnExecution', () => {
     expect(fixture.input.value).toBe('');
     expect(fixture.state.messages).toHaveLength(2);
     expect(fixture.state.isStreaming).toBe(false);
-    expect(fixture.deps.getMessagesEl()?.querySelectorAll('.claudian-message')).toHaveLength(2);
+    expect(fixture.deps.getMessagesEl()?.querySelectorAll('.dsh-message')).toHaveLength(2);
     expect(fixture.plugin.updateConversation).not.toHaveBeenCalled();
     expect(Notice).toHaveBeenCalledWith(
-      'The provider session no longer exists. Claudian preserved the recoverable history; send again to rebuild the session.',
+      'The provider session no longer exists. DeepSeek Harness preserved the recoverable history; send again to rebuild the session.',
     );
   });
 
@@ -613,10 +613,10 @@ describe('MainTurnExecution', () => {
     await fixture.controller.sendMessage();
 
     expect(fixture.input.value).toBe('');
-    expect(fixture.deps.getMessagesEl()?.querySelectorAll('.claudian-message')).toHaveLength(2);
+    expect(fixture.deps.getMessagesEl()?.querySelectorAll('.dsh-message')).toHaveLength(2);
     expect(fixture.plugin.updateConversation).not.toHaveBeenCalled();
     expect(Notice).toHaveBeenCalledWith(
-      'The provider session no longer exists. Its Claudian record was removed; send again to start a new session.',
+      'The provider session no longer exists. Its DeepSeek Harness record was removed; send again to start a new session.',
     );
   });
 

@@ -32,28 +32,28 @@ it('gives every preset the session prompt directory and its tool policy while ke
   try {
     const patch: LaunchPatchEntry[] = JSON.parse(await readFile(artifacts.patchPath, 'utf8'));
     const inserted = patch.find((entry) => entry.insert)!.insert!;
-    expect(inserted[0]).toMatchObject({ id: 'claudian-lifecycle' });
-    const presets = Object.fromEntries(inserted.slice(1).map((entry) => [entry.config.id, entry.config.plugins.find((plugin) => plugin.id === 'claudian-compatibility')!]));
-    expect(Object.keys(presets)).toEqual(['claudian', 'claudian-code', 'claudian-passive', 'claudian-read-only']);
+    expect(inserted[0]).toMatchObject({ id: 'dsh-lifecycle' });
+    const presets = Object.fromEntries(inserted.slice(1).map((entry) => [entry.config.id, entry.config.plugins.find((plugin) => plugin.id === 'dsh-compatibility')!]));
+    expect(Object.keys(presets)).toEqual(['dsh-chat', 'dsh-chat-code', 'dsh-chat-passive', 'dsh-chat-read-only']);
     expect(new Set(Object.values(presets).map((plugin) => plugin.config.promptDirectory)).size).toBe(1);
-    expect(presets['claudian-passive'].config.allow).toEqual([]);
-    expect(presets['claudian-read-only'].config.allow).toEqual(['read', 'read_image', 'glob', 'grep']);
-    expect(presets.claudian.config.allow).toBeUndefined();
+    expect(presets['dsh-chat-passive'].config.allow).toEqual([]);
+    expect(presets['dsh-chat-read-only'].config.allow).toEqual(['read', 'read_image', 'glob', 'grep']);
+    expect(presets['dsh-chat'].config.allow).toBeUndefined();
     // One chat preset: the legacy code-mode id stays declared for saved conversations with identical content, and code
     // mode is a live per-agent presentation rather than a preset row. Auxiliary presets keep their fixed native policy.
     const plugins = Object.fromEntries(inserted.slice(1).map((entry) => [entry.config.id, entry.config.plugins]));
-    expect(plugins['claudian-code']).toEqual(plugins.claudian);
-    expect(presets.claudian.config.codeModeFile).toEqual(expect.any(String));
-    expect(presets['claudian-code'].config.codeModeFile).toBe(presets.claudian.config.codeModeFile);
+    expect(plugins['dsh-chat-code']).toEqual(plugins['dsh-chat']);
+    expect(presets['dsh-chat'].config.codeModeFile).toEqual(expect.any(String));
+    expect(presets['dsh-chat-code'].config.codeModeFile).toBe(presets['dsh-chat'].config.codeModeFile);
     // The compatibility plugin alone selects every agent's presentation; no preset-wide presentation row competes with it.
     for (const preset of Object.values(plugins)) expect(preset.some((row) => row.id === 'agent-tool-presentation')).toBe(false);
-    for (const auxiliary of ['claudian-passive', 'claudian-read-only']) expect(presets[auxiliary].config.codeModeFile).toBeUndefined();
+    for (const auxiliary of ['dsh-chat-passive', 'dsh-chat-read-only']) expect(presets[auxiliary].config.codeModeFile).toBeUndefined();
 
     const first = 'Literal {{title}} ${process.exit(99)} `quotes`\\n Unicode 笔记';
     // Native session ids need not be valid file names.
     const sessionId = 'C:\\session/../# 文档';
     await artifacts.writePrompt(sessionId, first);
-    const pluginPath = presets.claudian.name;
+    const pluginPath = presets['dsh-chat'].name;
     // Native imports preset plugin names literally, so the test must not repair Windows paths or URL fragments.
     const { stdout } = await promisify(execFile)(process.execPath, ['--input-type=module', '-e', `
       const plugin = await import(process.argv[1]);
@@ -74,13 +74,13 @@ it('gives every preset the session prompt directory and its tool policy while ke
       const { session } = native.agent(process.argv[3]);
       native.setTurn(session.id, 1);
       process.stdout.write(JSON.stringify({ persona, text: persona.text({ agent: { id: session.id, session } }), agentless: persona.text({}), webSurface: native.sections.find(section => section.name === 'app:web-surface').text }));
-    `, pluginPath, JSON.stringify(presets.claudian.config), sessionId, NATIVE_PLUGIN_HOST], { cwd: root });
+    `, pluginPath, JSON.stringify(presets['dsh-chat'].config), sessionId, NATIVE_PLUGIN_HOST], { cwd: root });
     const result = JSON.parse(stdout);
     expect(result).toMatchObject({ persona: { interpolate: false, complete: false }, text: first, agentless: '', webSurface: '' });
     expect(await readFile(new URL(pluginPath), 'utf8')).not.toContain(first);
 
-    const [promptFile] = await readdir(presets.claudian.config.promptDirectory);
-    const modes = await Promise.all([artifacts.patchPath, new URL(pluginPath), inserted[0].name, join(presets.claudian.config.promptDirectory, promptFile)].map(path => stat(path)));
+    const [promptFile] = await readdir(presets['dsh-chat'].config.promptDirectory);
+    const modes = await Promise.all([artifacts.patchPath, new URL(pluginPath), inserted[0].name, join(presets['dsh-chat'].config.promptDirectory, promptFile)].map(path => stat(path)));
     expect(process.platform === 'win32' || modes.every(mode => (mode.mode & 0o777) === 0o600)).toBe(true);
     await artifacts.dispose();
     await expect(access(artifacts.patchPath)).rejects.toThrow();
@@ -94,7 +94,7 @@ it('gives every preset the session prompt directory and its tool policy while ke
 async function sessionPromptFile(artifacts: Awaited<ReturnType<typeof prepareDeepSeekLaunchArtifacts>>): Promise<string> {
   const patch: LaunchPatchEntry[] = JSON.parse(await readFile(artifacts.patchPath, 'utf8'));
   const directory = patch.find((entry) => entry.insert)!.insert!
-    .find((entry) => entry.config?.id === 'claudian')!.config.plugins[0].config.promptDirectory;
+    .find((entry) => entry.config?.id === 'dsh-chat')!.config.plugins[0].config.promptDirectory;
   const files = await readdir(directory);
   expect(files).toHaveLength(1);
   return join(directory, files[0]);
@@ -152,9 +152,9 @@ it('switches each chat agent between direct tools and code mode at its next turn
   try {
     const patch: LaunchPatchEntry[] = JSON.parse(await readFile(artifacts.patchPath, 'utf8'));
     const compatibility = patch.find((entry) => entry.insert)!.insert!
-      .find((entry) => entry.config?.id === 'claudian')!.config.plugins.find((row) => row.id === 'claudian-compatibility')!;
+      .find((entry) => entry.config?.id === 'dsh-chat')!.config.plugins.find((row) => row.id === 'dsh-compatibility')!;
     const auxiliary = patch.find((entry) => entry.insert)!.insert!
-      .find((entry) => entry.config?.id === 'claudian-read-only')!.config.plugins.find((row) => row.id === 'claudian-compatibility')!;
+      .find((entry) => entry.config?.id === 'dsh-chat-read-only')!.config.plugins.find((row) => row.id === 'dsh-compatibility')!;
     // Drive the bundled plugin as native does: agent creation, then turn status changes, with code mode edited in between.
     const script = `
       import { writeFileSync } from 'node:fs';
@@ -183,7 +183,7 @@ it('switches each chat agent between direct tools and code mode at its next turn
       await artifacts.writeCodeMode(true);
       expect((await drive([{ created: 'first' }], auxiliary)).log).toEqual([`first present ${direct}`, 'first allow read,read_image,glob,grep']);
 
-      // A fresh Host starts in direct-tool mode until Claudian writes the preference.
+      // A fresh Host starts in direct-tool mode until DeepSeek Harness writes the preference.
       await artifacts.writeCodeMode(false);
       expect(await run([{ created: 'first' }])).toEqual([`first present ${direct}`]);
       await artifacts.writeCodeMode(true);
@@ -215,7 +215,7 @@ it('reports ready only once every durable store an ephemeral session could reach
   const artifacts = await prepareDeepSeekLaunchArtifacts(root);
   try {
     const patch: LaunchPatchEntry[] = JSON.parse(await readFile(artifacts.patchPath, 'utf8'));
-    const row = patch.flatMap((entry) => entry.insert ?? []).find((entry) => entry.id === 'claudian-ephemeral')!;
+    const row = patch.flatMap((entry) => entry.insert ?? []).find((entry) => entry.id === 'dsh-ephemeral')!;
     // Native without workspaces open: persistence, projections and spill are guarded, workspace membership is not.
     // The first readiness replacement meets a transient Windows file lock.
     await promisify(execFile)(process.execPath, ['--input-type=module', '-e', `
@@ -248,7 +248,7 @@ it('never republishes a fork token whose publication failed', async () => {
   const artifacts = await prepareDeepSeekLaunchArtifacts(root);
   try {
     const patch: LaunchPatchEntry[] = JSON.parse(await readFile(artifacts.patchPath, 'utf8'));
-    const { stateFile } = patch.flatMap((entry) => entry.insert ?? []).find((entry) => entry.id === 'claudian-ephemeral')!.config;
+    const { stateFile } = patch.flatMap((entry) => entry.insert ?? []).find((entry) => entry.id === 'dsh-ephemeral')!.config;
     // A non-empty directory cannot be replaced on any platform, so the offer fails and its caller never receives a withdrawal.
     await rm(stateFile, { force: true });
     await mkdir(join(stateFile, 'blocker'), { recursive: true });
@@ -265,7 +265,7 @@ it('never republishes a fork token whose publication failed', async () => {
   }
 });
 
-it('appends user plugin rows to the chat presets after Claudian\'s own rows, never to auxiliary presets', async () => {
+it('appends user plugin rows to the chat presets after DeepSeek Harness\'s own rows, never to auxiliary presets', async () => {
   const root = await mkdtemp(join(tmpdir(), 'deepseek extra plugins # '));
   const local = join(root, 'local #1.mjs');
   const extra = [
@@ -282,11 +282,11 @@ it('appends user plugin rows to the chat presets after Claudian\'s own rows, nev
       .find((entry) => entry.insert)!.insert!.slice(1).map((entry) => [entry.config.id, entry.config.plugins]));
     const [ownRows, extendedRows] = await Promise.all([presetRows(own.patchPath), presetRows(extended.patchPath)]);
     const ids = (rows: LaunchPlugin[]) => rows.map(row => row.id);
-    for (const chat of ['claudian', 'claudian-code']) {
+    for (const chat of ['dsh-chat', 'dsh-chat-code']) {
       expect(extendedRows[chat].slice(-extra.length)).toEqual(launched);
       expect(ids(extendedRows[chat].slice(0, -extra.length))).toEqual(ids(ownRows[chat]));
     }
-    for (const auxiliary of ['claudian-passive', 'claudian-read-only']) expect(ids(extendedRows[auxiliary])).toEqual(ids(ownRows[auxiliary]));
+    for (const auxiliary of ['dsh-chat-passive', 'dsh-chat-read-only']) expect(ids(extendedRows[auxiliary])).toEqual(ids(ownRows[auxiliary]));
   } finally {
     await Promise.all([own.dispose(), extended.dispose()]);
     await rm(root, { recursive: true, force: true });
@@ -299,7 +299,7 @@ it.each([['0.2.1', true], ['0.2.2', false]])('keeps ephemeral sessions in proces
   const artifacts = await prepareDeepSeekLaunchArtifacts(root);
   try {
     const patch: LaunchPatchEntry[] = JSON.parse(await readFile(artifacts.patchPath, 'utf8'));
-    const row = patch.flatMap((entry) => entry.insert ?? []).find((entry) => entry.id === 'claudian-ephemeral')!;
+    const row = patch.flatMap((entry) => entry.insert ?? []).find((entry) => entry.id === 'dsh-ephemeral')!;
     expect(row).toMatchObject({ config: { stateFile: expect.any(String), readyFile: expect.any(String), spillRoot: expect.any(String) } });
     // Native's own JSONL backend stays mounted; the plugin only decorates it.
     expect(patch.some((entry) => entry.id === 'session-persistence-jsonl')).toBe(false);
@@ -406,26 +406,26 @@ it.each([['0.2.1', true], ['0.2.2', false]])('keeps ephemeral sessions in proces
       const attempt = async (name, run) => { try { await run(); out.errors[name] = false; } catch { out.errors[name] = true; } };
 
       // An ephemeral root: handle appends and live events overlap, the log stays contiguous by seq.
-      const aux = await backend.create(header('claudian-ephemeral-aux'));
+      const aux = await backend.create(header('dsh-ephemeral-aux'));
       await aux.append([event(0), event(1)]);
-      emit('session/event', { id: 'claudian-ephemeral-aux' }, event(1));
-      emit('session/event', { id: 'claudian-ephemeral-aux' }, event(2));
+      emit('session/event', { id: 'dsh-ephemeral-aux' }, event(1));
+      emit('session/event', { id: 'dsh-ephemeral-aux' }, event(2));
       await attempt('gap', () => aux.append([event(5)]));
-      await attempt('second writer', () => backend.open('claudian-ephemeral-aux', 'write'));
-      out.auxRead = (await (await backend.open('claudian-ephemeral-aux', 'read')).read()).events.map(e => e.seq);
-      out.auxStat = await backend.stat('claudian-ephemeral-aux');
+      await attempt('second writer', () => backend.open('dsh-ephemeral-aux', 'write'));
+      out.auxRead = (await (await backend.open('dsh-ephemeral-aux', 'read')).read()).events.map(e => e.seq);
+      out.auxStat = await backend.stat('dsh-ephemeral-aux');
       await aux.close();
       // A closed handle releases ownership but not the log: dsh may reopen it within this process.
-      out.auxReopened = (await (await backend.open('claudian-ephemeral-aux', 'write')).read(1, 1)).events.map(e => e.seq);
+      out.auxReopened = (await (await backend.open('dsh-ephemeral-aux', 'write')).read(1, 1)).events.map(e => e.seq);
 
       // Ordinary sessions, forks and subagents stay with the mounted backend.
       await backend.create(header('saved'));
       await backend.open('saved', 'write');
       await backend.stat('saved');
       // Children of an ephemeral session (subagents, forks) are ephemeral too.
-      const child = await backend.create(header('child', { parentSession: 'claudian-ephemeral-aux', origin: 'subagent' }));
+      const child = await backend.create(header('child', { parentSession: 'dsh-ephemeral-aux', origin: 'subagent' }));
       out.childNative = !!child.native;
-      // Claudian's fork token makes exactly one fork of its parent at its checkpoint ephemeral.
+      // DeepSeek Harness's fork token makes exactly one fork of its parent at its checkpoint ephemeral.
       const forks = {};
       for (const [id, parent, inheritedEventCount] of JSON.parse(process.argv[3])) {
         forkIds.push(id);
@@ -446,7 +446,7 @@ it.each([['0.2.1', true], ['0.2.2', false]])('keeps ephemeral sessions in proces
       // Concurrent RPC admissions have no native initiator; tool/model work inherits the exact native Agent.
       const image = data => ({ data, mediaType: 'image/png' });
       const [temporary, saved] = await Promise.all([
-        sessionController.prompt({ sessionId: 'claudian-ephemeral-aux', images: [image('temporary-input')] }),
+        sessionController.prompt({ sessionId: 'dsh-ephemeral-aux', images: [image('temporary-input')] }),
         sessionController.prompt({ sessionId: 'saved', images: [image('durable-input')] }),
       ]);
       const derived = await initiators.run({ id: 'child' }, async () => {
@@ -456,7 +456,7 @@ it.each([['0.2.1', true], ['0.2.2', false]])('keeps ephemeral sessions in proces
         return { ref, path: attachments.imageHostPath(ref) };
       });
       out.inheritedImage = await initiators.run({ id: 'side' }, () => attachments.readImageRequest(saved[0]));
-      out.temporaryImage = await sessionController.attachment({ sessionId: 'claudian-ephemeral-aux', ref: temporary[0] });
+      out.temporaryImage = await sessionController.attachment({ sessionId: 'dsh-ephemeral-aux', ref: temporary[0] });
       out.savedImage = await sessionController.attachment({ sessionId: 'saved', ref: saved[0] });
       out.temporaryUpload = await initiators.run({ id: 'child' }, () => uploads.get());
       out.nativeUpload = await uploads.get() ?? null;
@@ -466,15 +466,15 @@ it.each([['0.2.1', true], ['0.2.2', false]])('keeps ephemeral sessions in proces
       out.nativeImages = await (await import('node:fs/promises')).readdir(attachments.root);
       out.nativeVariants = await (await import('node:fs/promises')).readdir(attachments.cacheRoot).catch(() => []);
 
-      // Oversized tool output of an ephemeral session stays in Claudian's launch directory, removed with the Host.
+      // Oversized tool output of an ephemeral session stays in DeepSeek Harness's launch directory, removed with the Host.
       const spill = name => ({ owner: { sessionId: name }, source: { kind: 'tool', toolName: 'bash' }, suggestedName: '../bash out.txt', content: 'big output ' + name });
-      out.auxSpill = await spillStore.saveText(spill('claudian-ephemeral-aux'));
+      out.auxSpill = await spillStore.saveText(spill('dsh-ephemeral-aux'));
       out.savedSpill = await spillStore.saveText(spill('saved'));
       // Durable dsh stores never record an ephemeral session.
-      await projcacheTable.put('claudian-ephemeral-aux', {}); await projcacheTable.put('side', {}); await projcacheTable.put('saved', {});
-      await workspaceTable.update('ws', record => ({ ...record, sessionIds: ['side', ...record.sessionIds, 'claudian-ephemeral-aux'] }));
+      await projcacheTable.put('dsh-ephemeral-aux', {}); await projcacheTable.put('side', {}); await projcacheTable.put('saved', {});
+      await workspaceTable.update('ws', record => ({ ...record, sessionIds: ['side', ...record.sessionIds, 'dsh-ephemeral-aux'] }));
       await workspaceTable.put('ws', { path: '/vault', sessionIds: ['child', 'saved'] });
-      await globalHandle.set({ archivedSessionIds: ['side', 'saved'], pinnedSessionIds: ['claudian-ephemeral-aux'], workspaceIds: ['ws'] });
+      await globalHandle.set({ archivedSessionIds: ['side', 'saved'], pinnedSessionIds: ['dsh-ephemeral-aux'], workspaceIds: ['ws'] });
 
       for (const dispose of disposers.reverse()) await dispose();
       out.restored = backend.create === original.create && backend.open === original.open && backend.stat === original.stat;
@@ -488,7 +488,7 @@ it.each([['0.2.1', true], ['0.2.2', false]])('keeps ephemeral sessions in proces
     expect(JSON.parse(await readFile(row.config.stateFile, 'utf8'))).toEqual({ forks: [] });
 
     expect(result.auxRead).toEqual([0, 1, 2]);
-    expect(result.auxStat).toMatchObject({ header: { id: 'claudian-ephemeral-aux' }, eventCount: 3 });
+    expect(result.auxStat).toMatchObject({ header: { id: 'dsh-ephemeral-aux' }, eventCount: 3 });
     expect(result.auxReopened).toEqual([1]);
     expect(result.errors).toEqual({ gap: true, 'second writer': true });
     expect(result.childNative).toBe(false);
@@ -512,10 +512,10 @@ it.each([['0.2.1', true], ['0.2.2', false]])('keeps ephemeral sessions in proces
     expect(result.spilled).toEqual(['saved']);
     expect(result.savedSpill.locator).toBe('/native/saved');
     expect(dirname(result.auxSpill.locator)).toBe(row.config.spillRoot);
-    expect(await readFile(result.auxSpill.locator, 'utf8')).toBe('big output claudian-ephemeral-aux');
-    expect(result.auxSpill).toMatchObject({ bytes: Buffer.byteLength('big output claudian-ephemeral-aux'), retrievalHint: expect.any(String) });
+    expect(await readFile(result.auxSpill.locator, 'utf8')).toBe('big output dsh-ephemeral-aux');
+    expect(result.auxSpill).toMatchObject({ bytes: Buffer.byteLength('big output dsh-ephemeral-aux'), retrievalHint: expect.any(String) });
     expect(process.platform === 'win32' || ((await stat(result.auxSpill.locator)).mode & 0o777) === 0o600).toBe(true);
-    // Every guard reported ready, so Claudian may rely on it, including attachment handling.
+    // Every guard reported ready, so DeepSeek Harness may rely on it, including attachment handling.
     expect(await artifacts.readEphemeralReady()).toBe(true);
     const ready = JSON.parse(await readFile(row.config.readyFile, 'utf8'));
     const { writeFile } = await import('node:fs/promises');
@@ -586,7 +586,7 @@ it.each(['http', 'relay'])('runs the sessions plugin over %s, forwarding caller 
       return { isError: false, text: 'first route' };
     });
     const patch: LaunchPatchEntry[] = JSON.parse(await readFile(artifacts.patchPath, 'utf8'));
-    const row = patch.find((entry) => entry.insert)!.insert!.find((entry) => entry.config?.id === 'claudian')!.config.plugins.find((entry) => entry.id === 'claudian-sessions')!;
+    const row = patch.find((entry) => entry.insert)!.insert!.find((entry) => entry.config?.id === 'dsh-chat')!.config.plugins.find((entry) => entry.id === 'dsh-sessions')!;
     expect(row).toBeDefined();
     await artifacts.writeSessionToolRoute(first);
     const file = row.config.endpointFile;
@@ -606,8 +606,8 @@ it.each(['http', 'relay'])('runs the sessions plugin over %s, forwarding caller 
           const body = JSON.parse(line);
           if (body.routeId || body.token) process.exit(3);
           try {
-            const response = await fetch(process.env.CLAUDIAN_SESSION_TOOL_URL, {
-              method: 'POST', headers: { 'Content-Type': 'application/json', 'x-claudian-route': process.env.CLAUDIAN_SESSION_TOOL_ROUTE },
+            const response = await fetch(process.env.DSH_OBSIDIAN_SESSION_TOOL_URL, {
+              method: 'POST', headers: { 'Content-Type': 'application/json', 'X-DSH-Obsidian-Route': process.env.DSH_OBSIDIAN_SESSION_TOOL_ROUTE },
               body: line, signal: abort.signal,
             });
             if (!response.ok) process.exit(4);
@@ -617,10 +617,10 @@ it.each(['http', 'relay'])('runs the sessions plugin over %s, forwarding caller 
           } catch { process.exit(abort.signal.aborted ? 0 : 6); }
         });
       `],
-      env: { CLAUDIAN_SESSION_TOOL_MODE: 'call' },
+      env: { DSH_OBSIDIAN_SESSION_TOOL_MODE: 'call' },
     };
     const child = promisify(execFile)(process.execPath, ['--input-type=module', '-e', `
-      if (process.env.CLAUDIAN_DEEPSEEK_SESSION_RELAY) globalThis.fetch = () => { throw new Error('WSL plugin must use its relay'); };
+      if (process.env.DSH_DEEPSEEK_SESSION_RELAY) globalThis.fetch = () => { throw new Error('WSL plugin must use its relay'); };
       const plugin = await import(process.argv[1]);
       const tools = [];
       await plugin.apply({ loader: { import: async name => {
@@ -643,7 +643,7 @@ it.each(['http', 'relay'])('runs the sessions plugin over %s, forwarding caller 
       let aborted = false;
       try { await pending; } catch { aborted = true; }
       process.stdout.write(JSON.stringify({ before, after, aborted, tools: tools.map(tool => ({ name: tool.name, timeoutMs: tool.timeoutMs, parameters: tool.parameters })) }));
-    `, row.name, JSON.stringify(row.config)], { timeout: 10_000, env: { ...process.env, ...(transport === 'relay' ? { CLAUDIAN_DEEPSEEK_SESSION_RELAY: JSON.stringify(relay) } : {}) } });
+    `, row.name, JSON.stringify(row.config)], { timeout: 10_000, env: { ...process.env, ...(transport === 'relay' ? { DSH_DEEPSEEK_SESSION_RELAY: JSON.stringify(relay) } : {}) } });
     // Stop only after the real endpoint has received the call and installed its disconnect listener.
     stopCall = () => { child.child.stdin!.end('abort'); };
     const { stdout } = await child;
@@ -657,9 +657,9 @@ it.each(['http', 'relay'])('runs the sessions plugin over %s, forwarding caller 
     expect(output.tools[1].parameters.text.required).not.toBe(true);
     await aborted;
     expect(calls).toEqual([
-      { name: 'claudian_list_destinations', args: {}, callerNativeId: 'child-native' },
-      { name: 'claudian_send_message', args: { sessionId: 'target', text: 'hello' }, callerNativeId: 'child-native' },
-      { name: 'claudian_send_message', args: { text: 'hold' }, callerNativeId: 'child-native' },
+      { name: 'dsh_list_destinations', args: {}, callerNativeId: 'child-native' },
+      { name: 'dsh_send_message', args: { sessionId: 'target', text: 'hello' }, callerNativeId: 'child-native' },
+      { name: 'dsh_send_message', args: { text: 'hold' }, callerNativeId: 'child-native' },
     ]);
   } finally { await endpoint.close(); await replacement.close(); await artifacts.dispose(); }
 });
@@ -673,12 +673,12 @@ it.skipIf(sep === '\\')('maps every nested launch path for Linux while retaining
   try {
     const patch: LaunchPatchEntry[] = JSON.parse(await readFile(artifacts.patchPath, 'utf8'));
     const rows = patch.flatMap(row => row.insert ?? []);
-    const ephemeral = rows.find(row => row.id === 'claudian-ephemeral')!;
-    const preset = rows.find(row => row.config?.id === 'claudian')!;
-    const compatibility = preset.config.plugins.find(row => row.id === 'claudian-compatibility')!;
-    const sessions = preset.config.plugins.find(row => row.id === 'claudian-sessions')!;
+    const ephemeral = rows.find(row => row.id === 'dsh-ephemeral')!;
+    const preset = rows.find(row => row.config?.id === 'dsh-chat')!;
+    const compatibility = preset.config.plugins.find(row => row.id === 'dsh-compatibility')!;
+    const sessions = preset.config.plugins.find(row => row.id === 'dsh-sessions')!;
     for (const path of [rows[0].name, ephemeral.name, ...Object.values(ephemeral.config), compatibility.config.promptDirectory, compatibility.config.codeModeFile, sessions.config.endpointFile]) {
-      expect(path).toMatch(/^\/mnt\/c\/Temp\/claudian-deepseek-/);
+      expect(path).toMatch(/^\/mnt\/c\/Temp\/dsh-deepseek-/);
     }
     for (const row of [compatibility, sessions]) expect(row.name).toMatch(/^file:\/\/\/mnt\/c\/Temp\//);
     expect(preset.config.plugins.map(row => row.id)).toContain('tool-bash');

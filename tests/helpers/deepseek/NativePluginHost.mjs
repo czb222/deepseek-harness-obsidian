@@ -1,5 +1,5 @@
 /**
- * The native dsh services Claudian's bundled compatibility plugin reaches, at each supported native version. Plugins run
+ * The native dsh services DeepSeek Harness's bundled compatibility plugin reaches, at each supported native version. Plugins run
  * in their own Node process, so this is plain ESM that test scripts and process fixtures import by file URL. Services the
  * plugin is not expected to use are not modeled and throw.
  *

@@ -1,37 +1,37 @@
-.claudian-tool-header,
-.claudian-write-edit-header {
+.dsh-tool-header,
+.dsh-write-edit-header {
   /* Suppress Obsidian hover tooltips while preserving accessible labels. */
   --no-tooltip: true;
 }
 
-.claudian-tool-header:hover {
+.dsh-tool-header:hover {
   opacity: 0.85;
 }
 
-.claudian-tool-icon {
+.dsh-tool-icon {
   display: flex;
   align-items: center;
   color: var(--text-accent);
   flex-shrink: 0;
 }
 
-.claudian-tool-icon svg {
+.dsh-tool-icon svg {
   width: 16px;
   height: 16px;
 }
 
-.claudian-tool-name {
+.dsh-tool-name {
   font-family: var(--font-monospace);
-  font-size: calc(13 * var(--claudian-font-px));
+  font-size: calc(13 * var(--dsh-font-px));
   font-weight: 400;
   color: var(--text-normal);
   white-space: nowrap;
   flex-shrink: 0;
 }
 
-.claudian-tool-summary {
+.dsh-tool-summary {
   font-family: var(--font-monospace);
-  font-size: calc(13 * var(--claudian-font-px));
+  font-size: calc(13 * var(--dsh-font-px));
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -40,17 +40,17 @@
   min-width: 0;
 }
 
-.claudian-tool-summary:empty {
+.dsh-tool-summary:empty {
   display: none;
 }
 
-.claudian-tool-call-bash.expanded .claudian-tool-summary {
+.dsh-tool-call-bash.expanded .dsh-tool-summary {
   display: none;
 }
 
-.claudian-tool-bash-command {
+.dsh-tool-bash-command {
   font-family: var(--font-monospace);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--dsh-font-px));
   line-height: 1.4;
   color: var(--text-normal);
   white-space: pre-wrap;
@@ -58,102 +58,102 @@
   padding: 2px 0 4px;
 }
 
-.claudian-tool-current {
+.dsh-tool-current {
   font-family: var(--font-monospace);
-  font-size: calc(13 * var(--claudian-font-px));
+  font-size: calc(13 * var(--dsh-font-px));
   color: var(--text-muted);
   white-space: nowrap;
 }
 
-.claudian-tool-current:empty {
+.dsh-tool-current:empty {
   display: none;
 }
 
-.claudian-tool-status {
+.dsh-tool-status {
   display: flex;
   align-items: center;
   flex-shrink: 0;
   margin-left: auto;
 }
 
-.claudian-tool-status svg {
+.dsh-tool-status svg {
   width: 14px;
   height: 14px;
 }
 
-.claudian-tool-status.status-running {
+.dsh-tool-status.status-running {
   color: var(--text-accent);
 }
 
-.claudian-tool-status.status-completed {
+.dsh-tool-status.status-completed {
   color: var(--color-green);
 }
 
-.claudian-tool-status.status-error {
+.dsh-tool-status.status-error {
   color: var(--color-red);
 }
 
-.claudian-tool-status.status-blocked {
+.dsh-tool-status.status-blocked {
   color: var(--color-orange);
 }
 
-.claudian-tool-status.status-cancelled {
+.dsh-tool-status.status-cancelled {
   color: var(--text-muted);
 }
 
 /* Tool content variants that render inline widgets instead of bordered results */
-.claudian-tool-content-todo,
-.claudian-tool-content-ask {
+.dsh-tool-content-todo,
+.dsh-tool-content-ask {
   border-inline-start: none;
   margin-inline-start: 0;
   padding-inline-start: 0;
 }
 
 /* Expanded content: per-line rendering */
-.claudian-tool-lines {
+.dsh-tool-lines {
   font-family: var(--font-monospace);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--dsh-font-px));
   line-height: 1.4;
   overflow-x: auto;
 }
 
-.claudian-tool-line {
+.dsh-tool-line {
   padding: 1px 0;
   color: var(--text-muted);
   white-space: pre;
 }
 
-.claudian-tool-line-wrap {
+.dsh-tool-line-wrap {
   white-space: pre-wrap;
   word-break: break-word;
 }
 
 /* Hover highlight for file search results */
-.claudian-tool-line.hoverable:hover {
+.dsh-tool-line.hoverable:hover {
   background: var(--background-modifier-hover);
 }
 
 /* Truncation indicator: "... N more lines" */
-.claudian-tool-truncated {
+.dsh-tool-truncated {
   color: var(--text-faint);
   font-style: italic;
   padding: 4px 0;
   font-family: var(--font-monospace);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--dsh-font-px));
 }
 
 /* ToolSearch expanded: icon + tool name rows */
-.claudian-tool-search-item {
+.dsh-tool-search-item {
   display: flex;
   align-items: center;
   gap: 4px;
   padding: 2px 0;
   font-family: var(--font-monospace);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--dsh-font-px));
   color: var(--text-muted);
 }
 
-.claudian-tool-search-icon {
+.dsh-tool-search-icon {
   display: flex;
   align-items: center;
   flex-shrink: 0;
@@ -162,13 +162,13 @@
   color: var(--text-faint);
 }
 
-.claudian-tool-search-icon svg {
+.dsh-tool-search-icon svg {
   width: 14px;
   height: 14px;
 }
 
 /* Web search links */
-.claudian-tool-link {
+.dsh-tool-link {
   display: flex;
   align-items: flex-start;
   gap: 6px;
@@ -177,15 +177,15 @@
   text-decoration: none;
   cursor: pointer;
   font-family: var(--font-monospace);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--dsh-font-px));
   line-height: 1.4;
 }
 
-.claudian-tool-link:hover {
+.dsh-tool-link:hover {
   color: var(--text-accent);
 }
 
-.claudian-tool-link-icon {
+.dsh-tool-link-icon {
   flex-shrink: 0;
   width: 12px;
   height: 12px;
@@ -193,26 +193,26 @@
   color: var(--text-faint);
 }
 
-.claudian-tool-link-icon svg {
+.dsh-tool-link-icon svg {
   width: 12px;
   height: 12px;
 }
 
-.claudian-tool-link-title {
+.dsh-tool-link-title {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 /* Images produced by a tool */
-.claudian-tool-result-images {
+.dsh-tool-result-images {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   padding-top: 6px;
 }
 
-.claudian-tool-result-image {
+.dsh-tool-result-image {
   display: block;
   max-width: 100%;
   max-height: 320px;
@@ -222,22 +222,22 @@
 }
 
 /* Empty state for file search */
-.claudian-tool-empty {
+.dsh-tool-empty {
   color: var(--text-faint);
   font-style: italic;
   font-family: var(--font-monospace);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--dsh-font-px));
   padding: 4px 0;
 }
 
-.claudian-tool-result-row {
+.dsh-tool-result-row {
   display: flex;
   align-items: flex-start;
 }
 
-.claudian-tool-result-text {
+.dsh-tool-result-text {
   font-family: var(--font-monospace);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--dsh-font-px));
   color: var(--text-muted);
   line-height: 1.4;
   white-space: pre-wrap;
@@ -245,24 +245,24 @@
   flex: 1;
 }
 
-.claudian-tool-result-item {
+.dsh-tool-result-item {
   display: block;
 }
 
-.claudian-tool-patch-section + .claudian-tool-patch-section {
+.dsh-tool-patch-section + .dsh-tool-patch-section {
   margin-top: 10px;
 }
 
-.claudian-tool-script-label {
+.dsh-tool-script-label {
   color: var(--text-faint);
-  font-size: calc(11 * var(--claudian-font-px));
+  font-size: calc(11 * var(--dsh-font-px));
   padding: 4px 0;
 }
 
-.claudian-tool-content .claudian-tool-script-code,
-.claudian-tool-content .claudian-tool-script-output {
+.dsh-tool-content .dsh-tool-script-code,
+.dsh-tool-content .dsh-tool-script-output {
   font-family: var(--font-monospace);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--dsh-font-px));
   line-height: 1.4;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -274,29 +274,29 @@
   border-radius: var(--radius-s);
 }
 
-.claudian-tool-content .claudian-tool-script-code code {
+.dsh-tool-content .dsh-tool-script-code code {
   font: inherit;
   white-space: inherit;
   background: none;
   padding: 0;
 }
 
-.claudian-tool-content .claudian-tool-script-calls {
+.dsh-tool-content .dsh-tool-script-calls {
   list-style: none;
   margin: 0 0 4px;
   padding: 0;
   font-family: var(--font-monospace);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--dsh-font-px));
   line-height: 1.4;
 }
 
 /* Keep the status icon in the padding so wrapped arguments align with the call name. */
-.claudian-tool-script-call {
+.dsh-tool-script-call {
   padding-left: 20px;
   overflow-wrap: anywhere;
 }
 
-.claudian-tool-script-call .claudian-tool-status {
+.dsh-tool-script-call .dsh-tool-status {
   display: inline-flex;
   vertical-align: middle;
   width: 14px;
@@ -304,28 +304,28 @@
   margin-right: 6px;
 }
 
-.claudian-tool-script-call-detail {
+.dsh-tool-script-call-detail {
   color: var(--text-muted);
 }
 
-.claudian-tool-script-call-error {
+.dsh-tool-script-call-error {
   color: var(--color-red);
   white-space: pre-wrap;
 }
 
 /* Session tool cards (list destinations, send message) */
-.claudian-session-tool {
-  font-size: calc(12 * var(--claudian-font-px));
+.dsh-session-tool {
+  font-size: calc(12 * var(--dsh-font-px));
   line-height: 1.5;
 }
 
-.claudian-session-tool-list {
+.dsh-session-tool-list {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.claudian-session-tool-row {
+.dsh-session-tool-row {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -333,45 +333,45 @@
   padding: 1px 0;
 }
 
-.claudian-session-tool-title {
+.dsh-session-tool-title {
   min-width: 0;
 }
 
-.claudian-session-tool-note {
+.dsh-session-tool-note {
   color: var(--text-muted);
 }
 
-.claudian-session-tool-note {
+.dsh-session-tool-note {
   font-style: italic;
   padding: 2px 0;
 }
 
-.claudian-session-tool-badge {
+.dsh-session-tool-badge {
   padding: 0 6px;
   border-radius: var(--radius-s);
   background-color: var(--background-modifier-hover);
   color: var(--text-muted);
-  font-size: calc(11 * var(--claudian-font-px));
+  font-size: calc(11 * var(--dsh-font-px));
 }
 
-.claudian-session-tool-heading {
+.dsh-session-tool-heading {
   margin-top: 6px;
   color: var(--text-muted);
   font-weight: var(--font-semibold);
 }
 
-.claudian-session-tool-fields {
+.dsh-session-tool-fields {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   gap: 2px 12px;
   margin: 0;
 }
 
-.claudian-session-tool-fields dt {
+.dsh-session-tool-fields dt {
   color: var(--text-muted);
 }
 
-.claudian-session-tool-fields dd {
+.dsh-session-tool-fields dd {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -381,7 +381,7 @@
 }
 
 /* The delivered text is plain text; keep its line breaks. */
-.claudian-session-tool-message {
+.dsh-session-tool-message {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   color: var(--text-normal);

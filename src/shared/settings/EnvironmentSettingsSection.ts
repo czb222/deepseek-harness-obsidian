@@ -38,37 +38,37 @@ export function renderEnvironmentSettingsSection(
   }
 
   const refreshInstallations = (): void => {
-    refreshCLIInstallations(container.closest('.claudian-settings') ?? container);
+    refreshCLIInstallations(container.closest('.dsh-settings') ?? container);
   };
 
   let envTextarea: HTMLTextAreaElement | null = null;
   const reviewEl = container.createDiv({
-    cls: 'claudian-env-review-warning claudian-setting-validation claudian-setting-validation-warning claudian-hidden',
+    cls: 'dsh-env-review-warning dsh-setting-validation dsh-setting-validation-warning dsh-hidden',
   });
 
   const updateReviewWarning = () => {
     const reviewKeys = getEnvironmentReviewKeysForScope(envTextarea?.value ?? '', scope);
     if (reviewKeys.length === 0) {
-      reviewEl.toggleClass('claudian-hidden', true);
+      reviewEl.toggleClass('dsh-hidden', true);
       reviewEl.empty();
       return;
     }
 
     reviewEl.setText(`Review environment ownership for: ${reviewKeys.join(', ')}`);
-    reviewEl.toggleClass('claudian-hidden', false);
+    reviewEl.toggleClass('dsh-hidden', false);
   };
 
   new AccessibleSetting(container)
     .setName(name)
     .setDesc(desc)
-    .setClass('claudian-settings-textarea')
+    .setClass('dsh-settings-textarea')
     .addTextArea((text) => {
       text
         .setPlaceholder(placeholder)
         .setValue(plugin.getEnvironmentVariablesForScope(scope));
       text.inputEl.rows = 6;
       text.inputEl.cols = 50;
-      text.inputEl.addClass('claudian-settings-env-textarea');
+      text.inputEl.addClass('dsh-settings-env-textarea');
       text.inputEl.setAttribute('aria-label', name);
       text.inputEl.dataset.envScope = scope;
       text.inputEl.addEventListener('input', () => updateReviewWarning());
@@ -89,10 +89,10 @@ export function renderEnvironmentSettingsSection(
 
   updateReviewWarning();
 
-  const contextLimitsContainer = container.createDiv({ cls: 'claudian-context-limits-container' });
+  const contextLimitsContainer = container.createDiv({ cls: 'dsh-context-limits-container' });
   renderCustomContextLimits?.(contextLimitsContainer);
 
-  const envSnippetsContainer = container.createDiv({ cls: 'claudian-env-snippets-container' });
+  const envSnippetsContainer = container.createDiv({ cls: 'dsh-env-snippets-container' });
   new EnvSnippetManager(envSnippetsContainer, plugin, scope, () => {
     refreshInstallations();
     renderCustomContextLimits?.(contextLimitsContainer);

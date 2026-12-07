@@ -136,14 +136,14 @@ export class ThinkingIndicator {
       this.#blockedGeneration = null;
 
       const cls = overrideCls
-        ? `claudian-thinking ${overrideCls}`
-        : 'claudian-thinking';
+        ? `dsh-thinking ${overrideCls}`
+        : 'dsh-thinking';
       state.thinkingEl = state.currentContentEl.createDiv({ cls });
       const text = overrideText || FLAVOR_TEXTS[Math.floor(Math.random() * FLAVOR_TEXTS.length)];
       state.thinkingEl.createSpan({ text });
       state.waitingStatus = text;
 
-      const timerSpan = state.thinkingEl.createSpan({ cls: 'claudian-thinking-hint' });
+      const timerSpan = state.thinkingEl.createSpan({ cls: 'dsh-thinking-hint' });
       const updateTimer = () => {
         if (!state.responseStartTime) return;
         // A disconnected span means the indicator was replaced; stop its orphaned interval.

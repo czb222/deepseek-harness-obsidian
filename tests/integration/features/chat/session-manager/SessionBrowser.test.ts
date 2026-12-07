@@ -50,7 +50,7 @@ function createBrowser(deps: Awaited<ReturnType<typeof createMockDeps>>): Sessio
   });
 }
 
-const sessionList = (container: HTMLElement): HTMLElement => container.querySelector<HTMLElement>('.claudian-session-list-items') ?? container.querySelector<HTMLElement>('.claudian-history-list')!;
+const sessionList = (container: HTMLElement): HTMLElement => container.querySelector<HTMLElement>('.dsh-session-list-items') ?? container.querySelector<HTMLElement>('.dsh-history-list')!;
 
 function renderDropdown(browser: SessionBrowser, deps: Awaited<ReturnType<typeof createMockDeps>>): void {
   browser.renderHistoryDropdown(deps.getHistoryDropdown(), {
@@ -87,7 +87,7 @@ describe('SessionBrowser', () => {
 
         expect(within(dropdown).getByText('Sessions')).toBeTruthy();
         const list = sessionList(dropdown);
-        expect(list.children[0].hasClass('claudian-history-empty')).toBe(true);
+        expect(list.children[0].hasClass('dsh-history-empty')).toBe(true);
         expect(list.children[0].textContent).toBe('No conversations');
       });
 
@@ -102,7 +102,7 @@ describe('SessionBrowser', () => {
 
         const list = sessionList(dropdown);
         expect(list.children.length).toBe(3);
-        expect([...list.querySelectorAll<HTMLElement>('.claudian-history-item-title')]
+        expect([...list.querySelectorAll<HTMLElement>('.dsh-history-item-title')]
           .map((title: Element) => title.textContent))
           .toEqual(['New', 'Mid', 'Old']);
       });
@@ -116,7 +116,7 @@ describe('SessionBrowser', () => {
 
         const list = sessionList(dropdown);
         const item = list.children[0];
-        const loadingEl = item.querySelector<HTMLElement>('.claudian-action-loading')!;
+        const loadingEl = item.querySelector<HTMLElement>('.dsh-action-loading')!;
         expect(loadingEl).toBeTruthy();
       });
 
@@ -138,16 +138,16 @@ describe('SessionBrowser', () => {
           sort: 'last-updated',
         });
 
-        const pinnedSection = container.querySelector<HTMLElement>('.claudian-history-section--pinned')!;
-        const sessionsSection = container.querySelector<HTMLElement>('.claudian-history-section--sessions')!;
-        expect(pinnedSection.querySelector<HTMLElement>('.claudian-history-section-label')?.textContent)
+        const pinnedSection = container.querySelector<HTMLElement>('.dsh-history-section--pinned')!;
+        const sessionsSection = container.querySelector<HTMLElement>('.dsh-history-section--sessions')!;
+        expect(pinnedSection.querySelector<HTMLElement>('.dsh-history-section-label')?.textContent)
           .toBe('Pinned');
-        expect(sessionsSection.querySelector<HTMLElement>('.claudian-history-section-label')?.textContent)
+        expect(sessionsSection.querySelector<HTMLElement>('.dsh-history-section-label')?.textContent)
           .toBe('Sessions');
-        expect([...pinnedSection.querySelectorAll<HTMLElement>('.claudian-history-item-title')]
+        expect([...pinnedSection.querySelectorAll<HTMLElement>('.dsh-history-item-title')]
           .map((el: { textContent: string }) => el.textContent))
           .toEqual(['Pinned new', 'Pinned old']);
-        expect([...sessionsSection.querySelectorAll<HTMLElement>('.claudian-history-item-title')]
+        expect([...sessionsSection.querySelectorAll<HTMLElement>('.dsh-history-item-title')]
           .map((el: { textContent: string }) => el.textContent))
           .toEqual(['Normal']);
       });
@@ -199,25 +199,25 @@ describe('SessionBrowser', () => {
           ]),
         });
 
-        const pinnedSection = container.querySelector<HTMLElement>('.claudian-history-section--pinned')!;
-        const pinnedHeaders = [...pinnedSection.querySelectorAll<HTMLElement>('.claudian-session-group-header')];
+        const pinnedSection = container.querySelector<HTMLElement>('.dsh-history-section--pinned')!;
+        const pinnedHeaders = [...pinnedSection.querySelectorAll<HTMLElement>('.dsh-session-group-header')];
         expect(pinnedHeaders.map((header) => header.getAttribute('data-content-path'))).toEqual([
           'Projects/Plan.md',
           'Projects/Empty.md',
         ]);
-        expect([...pinnedSection.querySelectorAll('.claudian-session-group-body')[0]
-          .querySelectorAll<HTMLElement>('.claudian-history-item-title')]
+        expect([...pinnedSection.querySelectorAll('.dsh-session-group-body')[0]
+          .querySelectorAll<HTMLElement>('.dsh-history-item-title')]
           .map((item) => item.textContent))
           .toEqual(['Note regular', 'Note pinned session']);
-        expect([...pinnedSection.querySelectorAll<HTMLElement>('.claudian-history-item-title')]
+        expect([...pinnedSection.querySelectorAll<HTMLElement>('.dsh-history-item-title')]
           .map((item) => item.textContent))
           .toEqual(['Note regular', 'Note pinned session', 'Standalone pinned']);
 
-        const sessionsSection = container.querySelector<HTMLElement>('.claudian-history-section--sessions')!;
-        expect([...sessionsSection.querySelectorAll<HTMLElement>('.claudian-history-item-title')]
+        const sessionsSection = container.querySelector<HTMLElement>('.dsh-history-section--sessions')!;
+        expect([...sessionsSection.querySelectorAll<HTMLElement>('.dsh-history-item-title')]
           .map((item) => item.textContent))
           .toEqual(['Regular']);
-        expect([...container.querySelectorAll<HTMLElement>('.claudian-history-item')].filter((item) => (
+        expect([...container.querySelectorAll<HTMLElement>('.dsh-history-item')].filter((item) => (
           item.getAttribute('data-conversation-id') === 'note-pinned-session'
         ))).toHaveLength(1);
       });
@@ -238,8 +238,8 @@ describe('SessionBrowser', () => {
           showMetadataPopover: true,
         });
 
-        const item = container.querySelector<HTMLElement>('.claudian-history-item')!;
-        const content = item.querySelector<HTMLElement>('.claudian-history-item-content')!;
+        const item = container.querySelector<HTMLElement>('.dsh-history-item')!;
+        const content = item.querySelector<HTMLElement>('.dsh-history-item-content')!;
         const event = createEvent.keyDown(content, { key });
         const preventDefault = vi.spyOn(event, 'preventDefault');
         const stopPropagation = vi.spyOn(event, 'stopPropagation');
@@ -266,8 +266,8 @@ describe('SessionBrowser', () => {
           showPinnedSection: true,
         });
 
-        expect(container.querySelector<HTMLElement>('.claudian-history-section--pinned')!).toBeNull();
-        expect(container.querySelector<HTMLElement>('.claudian-history-section--sessions')!).not.toBeNull();
+        expect(container.querySelector<HTMLElement>('.dsh-history-section--pinned')!).toBeNull();
+        expect(container.querySelector<HTMLElement>('.dsh-history-section--sessions')!).not.toBeNull();
       });
 
       it('pulses completed reviews and hides inline actions while a session waits or errored', () => {
@@ -303,18 +303,18 @@ describe('SessionBrowser', () => {
           showPinnedSection: true,
         });
 
-        expect(container.querySelector<HTMLElement>('.claudian-history-section--attention')!).toBeNull();
-        const items = [...container.querySelectorAll<HTMLElement>('.claudian-history-item')];
+        expect(container.querySelector<HTMLElement>('.dsh-history-section--attention')!).toBeNull();
+        const items = [...container.querySelectorAll<HTMLElement>('.dsh-history-item')];
         expect(items).toHaveLength(5);
         const findItem = (id: string) => items.find(
           (item: HTMLElement) => item.getAttribute('data-conversation-id') === id,
         )!;
-        const attentionIds = [...container.querySelectorAll<HTMLElement>('.claudian-history-item--attention')]
+        const attentionIds = [...container.querySelectorAll<HTMLElement>('.dsh-history-item--attention')]
           .map((item: HTMLElement) => item.getAttribute('data-conversation-id'));
         expect(attentionIds.sort()).toEqual(['review', 'review-pinned']);
-        expect(container.querySelector<HTMLElement>('.claudian-session-attention-indicator')!).toBeNull();
+        expect(container.querySelector<HTMLElement>('.dsh-session-attention-indicator')!).toBeNull();
 
-        const inlineActionLabels = (id: string) => ['claudian-pin-btn', 'claudian-archive-btn']
+        const inlineActionLabels = (id: string) => ['dsh-pin-btn', 'dsh-archive-btn']
           .flatMap(cls => [...findItem(id).querySelectorAll(`.${cls}`)])
           .map((button: Element) => button.getAttribute('aria-label'));
         expect(inlineActionLabels('normal')).toEqual(['Pin', 'Archive']);
@@ -342,8 +342,8 @@ describe('SessionBrowser', () => {
           showAttentionState: true,
         });
 
-        expect([...container.querySelectorAll<HTMLElement>('.claudian-history-item')]).toHaveLength(1);
-        expect(container.querySelector<HTMLElement>('.claudian-history-item--attention')!).toBeNull();
+        expect([...container.querySelectorAll<HTMLElement>('.dsh-history-item')]).toHaveLength(1);
+        expect(container.querySelector<HTMLElement>('.dsh-history-item--attention')!).toBeNull();
       });
 
       it('filters the current session scope by title and linked-content path', () => {
@@ -384,7 +384,7 @@ describe('SessionBrowser', () => {
           searchQuery: 'ROADMAP',
         });
 
-        expect([...container.querySelectorAll<HTMLElement>('.claudian-history-item-title')]
+        expect([...container.querySelectorAll<HTMLElement>('.dsh-history-item-title')]
           .map((el: { textContent: string }) => el.textContent))
           .toEqual(['Roadmap review', 'Planning notes']);
       });
@@ -402,7 +402,7 @@ describe('SessionBrowser', () => {
           searchQuery: 'missing',
         });
 
-        expect(container.querySelector<HTMLElement>('.claudian-history-empty')?.textContent)
+        expect(container.querySelector<HTMLElement>('.dsh-history-empty')?.textContent)
           .toBe('No matching sessions');
       });
 
@@ -438,7 +438,7 @@ describe('SessionBrowser', () => {
 
         });
 
-        expect([...container.querySelectorAll<HTMLElement>('.claudian-session-group-label')]
+        expect([...container.querySelectorAll<HTMLElement>('.dsh-session-group-label')]
           .map((el: { textContent: string }) => el.textContent))
           .toEqual(['B', 'A']);
       });
@@ -481,20 +481,20 @@ describe('SessionBrowser', () => {
         });
 
         const labels = [...container
-          .querySelectorAll<HTMLElement>('.claudian-session-group-label')]
+          .querySelectorAll<HTMLElement>('.dsh-session-group-label')]
           .map((label: { textContent: string }) => label.textContent);
         expect(labels).toEqual(['Plan', 'Plan', 'Unlinked']);
         expect(labels).not.toContain('Untitled 2');
-        const groupHeaders = [...container.querySelectorAll<HTMLElement>('.claudian-session-group-header')];
+        const groupHeaders = [...container.querySelectorAll<HTMLElement>('.dsh-session-group-header')];
         expect(groupHeaders[0].getAttribute('title')).toBe('Projects/A/Plan.md');
         expect(groupHeaders[1].getAttribute('title')).toBe('Projects/B/Plan.md');
-        const groupIcons = [...container.querySelectorAll<HTMLElement>('.claudian-session-group-icon')];
+        const groupIcons = [...container.querySelectorAll<HTMLElement>('.dsh-session-group-icon')];
         expect(groupIcons).toHaveLength(3);
         expect(setIcon).toHaveBeenCalledWith(groupIcons[0], 'link');
         expect(setIcon).toHaveBeenCalledWith(groupIcons[1], 'link');
         expect(setIcon).toHaveBeenCalledWith(groupIcons[2], 'inbox');
         const linkedContentActions = [...container.querySelectorAll<HTMLElement>(
-          '.claudian-session-group-new-action',
+          '.dsh-session-group-new-action',
         )];
         expect(linkedContentActions).toHaveLength(2);
         expect(linkedContentActions[0].tagName).toBe('SPAN');
@@ -518,18 +518,18 @@ describe('SessionBrowser', () => {
         ]);
         expect(groupHeaders[0].getAttribute('role')).toBe('button');
         expect(groupHeaders[0].getAttribute('aria-expanded')).toBe('true');
-        const groupBodies = [...container.querySelectorAll<HTMLElement>('.claudian-session-group-body')];
+        const groupBodies = [...container.querySelectorAll<HTMLElement>('.dsh-session-group-body')];
         expect(groupBodies).toHaveLength(3);
 
         groupHeaders[0].click();
 
         expect(groupHeaders[0].getAttribute('aria-expanded')).toBe('false');
-        expect(groupBodies[0].hasClass('claudian-session-group-body--collapsed')).toBe(true);
+        expect(groupBodies[0].hasClass('dsh-session-group-body--collapsed')).toBe(true);
         expect(onGroupCollapseChange).toHaveBeenCalledWith(
           'content:Projects/A/Plan.md',
           true,
         );
-        expect([...container.querySelectorAll<HTMLElement>('.claudian-history-item')]).toHaveLength(3);
+        expect([...container.querySelectorAll<HTMLElement>('.dsh-history-item')]).toHaveLength(3);
       });
 
       it('keeps missing groups visible without offering a new linked chat', () => {
@@ -550,9 +550,9 @@ describe('SessionBrowser', () => {
           onStartLinkedContentConversation: vi.fn(),
         });
 
-        expect(container.querySelector<HTMLElement>('.claudian-session-group-status')?.textContent)
+        expect(container.querySelector<HTMLElement>('.dsh-session-group-status')?.textContent)
           .toBe('Missing');
-        expect(container.querySelector<HTMLElement>('.claudian-session-group-new-action')!).toBeNull();
+        expect(container.querySelector<HTMLElement>('.dsh-session-group-new-action')!).toBeNull();
       });
 
       it('paginates large history lists and loads the next bounded page on demand', () => {
@@ -571,14 +571,14 @@ describe('SessionBrowser', () => {
         });
 
         let list = sessionList(container);
-        expect([...list.querySelectorAll<HTMLElement>('.claudian-history-item')]).toHaveLength(25);
-        const loadMore = list.querySelector<HTMLElement>('.claudian-history-load-more')!;
+        expect([...list.querySelectorAll<HTMLElement>('.dsh-history-item')]).toHaveLength(25);
+        const loadMore = list.querySelector<HTMLElement>('.dsh-history-load-more')!;
         expect(loadMore).not.toBeNull();
 
         loadMore!.click();
         list = sessionList(container);
-        expect([...list.querySelectorAll<HTMLElement>('.claudian-history-item')]).toHaveLength(50);
-        expect(list.querySelector<HTMLElement>('.claudian-history-load-more')!).not.toBeNull();
+        expect([...list.querySelectorAll<HTMLElement>('.dsh-history-item')]).toHaveLength(50);
+        expect(list.querySelector<HTMLElement>('.dsh-history-load-more')!).not.toBeNull();
       });
 
       it('keeps pagination bounded across pinned and regular dual-mode sessions', () => {
@@ -607,19 +607,19 @@ describe('SessionBrowser', () => {
         };
         controller.renderHistoryDropdown(container, options);
 
-        let list = container.querySelector<HTMLElement>('.claudian-history-list')!;
-        expect([...list.querySelectorAll<HTMLElement>('.claudian-history-item')]).toHaveLength(25);
-        expect(list.querySelector<HTMLElement>('.claudian-history-load-more')!).not.toBeNull();
+        let list = container.querySelector<HTMLElement>('.dsh-history-list')!;
+        expect([...list.querySelectorAll<HTMLElement>('.dsh-history-item')]).toHaveLength(25);
+        expect(list.querySelector<HTMLElement>('.dsh-history-load-more')!).not.toBeNull();
 
-        list.querySelector<HTMLElement>('.claudian-history-load-more')!.click();
+        list.querySelector<HTMLElement>('.dsh-history-load-more')!.click();
         expect(onRerender).toHaveBeenCalledTimes(1);
         expect(list.dataset.visibleCount).toBe('50');
-        expect([...list.querySelectorAll<HTMLElement>('.claudian-history-item')]).toHaveLength(25);
+        expect([...list.querySelectorAll<HTMLElement>('.dsh-history-item')]).toHaveLength(25);
 
         controller.renderHistoryDropdown(container, options);
-        list = container.querySelector<HTMLElement>('.claudian-history-list')!;
-        expect([...list.querySelectorAll<HTMLElement>('.claudian-history-item')]).toHaveLength(40);
-        expect(list.querySelector<HTMLElement>('.claudian-history-load-more')!).toBeNull();
+        list = container.querySelector<HTMLElement>('.dsh-history-list')!;
+        expect([...list.querySelectorAll<HTMLElement>('.dsh-history-item')]).toHaveLength(40);
+        expect(list.querySelector<HTMLElement>('.dsh-history-load-more')!).toBeNull();
       });
 
       it('does not let collapsed groups consume pagination or hide later headers', () => {
@@ -657,13 +657,13 @@ describe('SessionBrowser', () => {
           },
         });
 
-        const labels = [...container.querySelectorAll<HTMLElement>('.claudian-session-group-label')];
+        const labels = [...container.querySelectorAll<HTMLElement>('.dsh-session-group-label')];
         expect(labels.map((label: { textContent: string }) => label.textContent))
           .toEqual(['A', 'B']);
-        expect([...container.querySelectorAll<HTMLElement>('.claudian-history-item')]).toHaveLength(1);
-        expect(container.querySelector<HTMLElement>('.claudian-history-load-more')!).toBeNull();
+        expect([...container.querySelectorAll<HTMLElement>('.dsh-history-item')]).toHaveLength(1);
+        expect(container.querySelector<HTMLElement>('.dsh-history-load-more')!).toBeNull();
 
-        [...container.querySelectorAll<HTMLElement>('.claudian-session-group-header')][0].click();
+        [...container.querySelectorAll<HTMLElement>('.dsh-session-group-header')][0].click();
         expect(onRerender).toHaveBeenCalledTimes(1);
       });
 
@@ -697,7 +697,7 @@ describe('SessionBrowser', () => {
 
         const list = sessionList(container);
         const openItem = list.children[1];
-        const openItemDate = openItem.querySelector<HTMLElement>('.claudian-history-item-date')!;
+        const openItemDate = openItem.querySelector<HTMLElement>('.dsh-history-item-date')!;
 
         expect(openItem.hasClass('open')).toBe(true);
         expect(openItem.hasClass('active')).toBe(false);
@@ -725,7 +725,7 @@ describe('SessionBrowser', () => {
 
         const list = sessionList(container);
         const currentItem = list.children[0];
-        const currentItemDate = currentItem.querySelector<HTMLElement>('.claudian-history-item-date')!;
+        const currentItemDate = currentItem.querySelector<HTMLElement>('.dsh-history-item-date')!;
 
         expect(currentItem.getAttribute('data-tab-index')).toBe('1');
         expect(currentItem.getAttribute('data-tab-location')).toBe('current-view');
@@ -750,7 +750,7 @@ describe('SessionBrowser', () => {
 
         const list = sessionList(container);
         const openItem = list.children[1];
-        const openItemDate = openItem.querySelector<HTMLElement>('.claudian-history-item-date')!;
+        const openItemDate = openItem.querySelector<HTMLElement>('.dsh-history-item-date')!;
 
         expect(openItem.getAttribute('data-tab-index')).toBe('2');
         expect(openItem.getAttribute('data-tab-location')).toBe('current-view');
@@ -777,12 +777,12 @@ describe('SessionBrowser', () => {
         });
 
         const list = sessionList(container);
-        expect(list.children[0].querySelector<HTMLElement>('.claudian-history-item-date')?.textContent)
+        expect(list.children[0].querySelector<HTMLElement>('.dsh-history-item-date')?.textContent)
           .toBe(formatSessionDate(currentActivity));
-        expect(list.children[1].querySelector<HTMLElement>('.claudian-history-item-date')?.textContent)
+        expect(list.children[1].querySelector<HTMLElement>('.dsh-history-item-date')?.textContent)
           .toBe(formatSessionDate(openActivity));
         const runningIndicators = [...list.querySelectorAll<HTMLElement>(
-          '.claudian-session-running-indicator',
+          '.dsh-session-running-indicator',
         )];
         expect(runningIndicators).toHaveLength(1);
         expect(setIcon).toHaveBeenCalledWith(runningIndicators[0], 'loader-2');
@@ -815,51 +815,51 @@ describe('SessionBrowser', () => {
           }),
         });
 
-        const items = [...container.querySelectorAll<HTMLElement>('.claudian-history-item')];
+        const items = [...container.querySelectorAll<HTMLElement>('.dsh-history-item')];
         const findItem = (id: string) => items.find(
           (item: HTMLElement) => item.getAttribute('data-conversation-id') === id,
         )!;
         const waitingItem = findItem('waiting');
         const waitingBadge = waitingItem.querySelector<HTMLElement>(
-          '.claudian-session-status-indicator--action-required',
+          '.dsh-session-status-indicator--action-required',
         )!;
         const workingItem = findItem('working');
         const errorItem = findItem('error');
         const errorBadge = errorItem.querySelector<HTMLElement>(
-          '.claudian-session-status-indicator--error',
+          '.dsh-session-status-indicator--error',
         )!;
 
         expect(waitingBadge).not.toBeNull();
-        expect(waitingBadge.hasClass('claudian-session-status-indicator')).toBe(true);
+        expect(waitingBadge.hasClass('dsh-session-status-indicator')).toBe(true);
         expect(waitingBadge.getAttribute('aria-label')).toBe('Needs your input');
-        expect(waitingItem.querySelector<HTMLElement>('.claudian-session-running-indicator')!).toBeNull();
+        expect(waitingItem.querySelector<HTMLElement>('.dsh-session-running-indicator')!).toBeNull();
         expect(waitingItem.hasClass('running')).toBe(false);
         expect(waitingItem.getAttribute('data-running')).toBe('true');
         expect(setIcon).toHaveBeenCalledWith(
-          waitingItem.querySelector<HTMLElement>('.claudian-history-item-icon')!,
+          waitingItem.querySelector<HTMLElement>('.dsh-history-item-icon')!,
           'message-square',
         );
-        expect(waitingItem.hasClass('claudian-history-item--attention')).toBe(false);
+        expect(waitingItem.hasClass('dsh-history-item--attention')).toBe(false);
         expect(setIcon).toHaveBeenCalledWith(waitingBadge, 'alert-circle');
 
-        expect(workingItem.querySelector<HTMLElement>('.claudian-session-running-indicator')!).not.toBeNull();
-        expect(workingItem.querySelector<HTMLElement>('.claudian-session-status-indicator')!).toBeNull();
+        expect(workingItem.querySelector<HTMLElement>('.dsh-session-running-indicator')!).not.toBeNull();
+        expect(workingItem.querySelector<HTMLElement>('.dsh-session-status-indicator')!).toBeNull();
 
         expect(errorBadge).not.toBeNull();
-        expect(errorBadge.hasClass('claudian-session-status-indicator')).toBe(true);
+        expect(errorBadge.hasClass('dsh-session-status-indicator')).toBe(true);
         expect(errorBadge.getAttribute('aria-label')).toBe('Stopped with an error');
-        expect(errorItem.hasClass('claudian-history-item--attention')).toBe(false);
+        expect(errorItem.hasClass('dsh-history-item--attention')).toBe(false);
         expect(setIcon).toHaveBeenCalledWith(errorBadge, 'x-circle');
 
         const reviewItem = findItem('review');
-        const unreadBadges = [...reviewItem.querySelectorAll<HTMLElement>('.claudian-session-status-indicator')];
-        expect(reviewItem.hasClass('claudian-history-item--attention')).toBe(true);
+        const unreadBadges = [...reviewItem.querySelectorAll<HTMLElement>('.dsh-session-status-indicator')];
+        expect(reviewItem.hasClass('dsh-history-item--attention')).toBe(true);
         expect(unreadBadges).toHaveLength(1);
-        expect(unreadBadges[0].hasClass('claudian-session-status-indicator--unread')).toBe(true);
+        expect(unreadBadges[0].hasClass('dsh-session-status-indicator--unread')).toBe(true);
         expect(unreadBadges[0].getAttribute('aria-label')).toBe('Unread');
         expect(setIcon).not.toHaveBeenCalledWith(unreadBadges[0], expect.anything());
-        expect(errorItem.querySelector<HTMLElement>('.claudian-session-status-indicator--unread')!).toBeNull();
-        expect(findItem('idle').querySelector<HTMLElement>('.claudian-session-status-indicator')!).toBeNull();
+        expect(errorItem.querySelector<HTMLElement>('.dsh-session-status-indicator--unread')!).toBeNull();
+        expect(findItem('idle').querySelector<HTMLElement>('.dsh-session-status-indicator')!).toBeNull();
       });
 
       it('displays the timestamp selected by the session sort mode', () => {
@@ -881,7 +881,7 @@ describe('SessionBrowser', () => {
           showOpenStateLabels: false,
         });
 
-        expect(container.querySelector<HTMLElement>('.claudian-history-item-date')?.textContent)
+        expect(container.querySelector<HTMLElement>('.dsh-history-item-date')?.textContent)
           .toBe(formatSessionDate(lastActivityAt));
 
         controller.renderHistoryDropdown(container, {
@@ -890,7 +890,7 @@ describe('SessionBrowser', () => {
           showOpenStateLabels: false,
         });
 
-        expect(container.querySelector<HTMLElement>('.claudian-history-item-date')?.textContent)
+        expect(container.querySelector<HTMLElement>('.dsh-history-item-date')?.textContent)
           .toBe(formatSessionDate(createdAt));
       });
 
@@ -923,19 +923,19 @@ describe('SessionBrowser', () => {
           }),
         });
 
-        const header = container.querySelector<HTMLElement>('.claudian-session-group-header')!;
+        const header = container.querySelector<HTMLElement>('.dsh-session-group-header')!;
         const headerIndicator = header.querySelector<HTMLElement>(
-          '.claudian-session-group-running-indicator',
+          '.dsh-session-group-running-indicator',
         )!;
         expect(headerIndicator).not.toBeNull();
         expect(headerIndicator.hasClass(
-          'claudian-session-group-running-indicator--visible',
+          'dsh-session-group-running-indicator--visible',
         )).toBe(false);
 
         header.click();
 
         expect(headerIndicator.hasClass(
-          'claudian-session-group-running-indicator--visible',
+          'dsh-session-group-running-indicator--visible',
         )).toBe(true);
         expect(setIcon).toHaveBeenCalledWith(headerIndicator, 'loader-2');
       });
@@ -973,18 +973,18 @@ describe('SessionBrowser', () => {
           }),
         });
 
-        const header = container.querySelector<HTMLElement>('.claudian-session-group-header')!;
+        const header = container.querySelector<HTMLElement>('.dsh-session-group-header')!;
         const badge = header.querySelector<HTMLElement>(
-          '.claudian-session-group-status-indicator',
+          '.dsh-session-group-status-indicator',
         )!;
         expect(badge).not.toBeNull();
-        expect(badge.hasClass('claudian-session-status-indicator--action-required')).toBe(true);
-        expect(badge.hasClass('claudian-session-group-status-indicator--visible')).toBe(false);
-        expect(header.querySelector<HTMLElement>('.claudian-session-group-running-indicator')!).toBeNull();
+        expect(badge.hasClass('dsh-session-status-indicator--action-required')).toBe(true);
+        expect(badge.hasClass('dsh-session-group-status-indicator--visible')).toBe(false);
+        expect(header.querySelector<HTMLElement>('.dsh-session-group-running-indicator')!).toBeNull();
 
         header.click();
 
-        expect(badge.hasClass('claudian-session-group-status-indicator--visible')).toBe(true);
+        expect(badge.hasClass('dsh-session-group-status-indicator--visible')).toBe(true);
         expect(badge.getAttribute('aria-label')).toBe('Needs your input');
         expect(setIcon).toHaveBeenCalledWith(badge, 'alert-circle');
       });
@@ -1014,14 +1014,14 @@ describe('SessionBrowser', () => {
           }),
         });
 
-        const header = container.querySelector<HTMLElement>('.claudian-session-group-header')!;
+        const header = container.querySelector<HTMLElement>('.dsh-session-group-header')!;
         const badge = header.querySelector<HTMLElement>(
-          '.claudian-session-group-status-indicator',
+          '.dsh-session-group-status-indicator',
         )!;
         header.click();
 
-        expect(badge.hasClass('claudian-session-status-indicator--error')).toBe(true);
-        expect(badge.hasClass('claudian-session-group-status-indicator--visible')).toBe(true);
+        expect(badge.hasClass('dsh-session-status-indicator--error')).toBe(true);
+        expect(badge.hasClass('dsh-session-group-status-indicator--visible')).toBe(true);
         expect(badge.getAttribute('aria-label')).toBe('Stopped with an error');
         expect(setIcon).toHaveBeenCalledWith(badge, 'x-circle');
       });
@@ -1059,18 +1059,18 @@ describe('SessionBrowser', () => {
           }),
         });
 
-        const header = container.querySelector<HTMLElement>('.claudian-session-group-header')!;
-        expect(header.hasClass('claudian-session-group-header--attention')).toBe(false);
-        expect(header.querySelector<HTMLElement>('.claudian-session-group-attention-indicator')!).toBeNull();
+        const header = container.querySelector<HTMLElement>('.dsh-session-group-header')!;
+        expect(header.hasClass('dsh-session-group-header--attention')).toBe(false);
+        expect(header.querySelector<HTMLElement>('.dsh-session-group-attention-indicator')!).toBeNull();
 
-        const badge = header.querySelector<HTMLElement>('.claudian-session-group-status-indicator')!;
-        expect(badge.hasClass('claudian-session-status-indicator--unread')).toBe(true);
-        expect(badge.hasClass('claudian-session-group-status-indicator--visible')).toBe(false);
+        const badge = header.querySelector<HTMLElement>('.dsh-session-group-status-indicator')!;
+        expect(badge.hasClass('dsh-session-status-indicator--unread')).toBe(true);
+        expect(badge.hasClass('dsh-session-group-status-indicator--visible')).toBe(false);
 
         header.click();
 
-        expect(header.hasClass('claudian-session-group-header--attention')).toBe(true);
-        expect(badge.hasClass('claudian-session-group-status-indicator--visible')).toBe(true);
+        expect(header.hasClass('dsh-session-group-header--attention')).toBe(true);
+        expect(badge.hasClass('dsh-session-group-status-indicator--visible')).toBe(true);
       });
 
       it('should display running status for the current conversation', () => {
@@ -1091,7 +1091,7 @@ describe('SessionBrowser', () => {
 
         const list = sessionList(container);
         const currentItem = list.children[0];
-        const currentItemDate = currentItem.querySelector<HTMLElement>('.claudian-history-item-date')!;
+        const currentItemDate = currentItem.querySelector<HTMLElement>('.dsh-history-item-date')!;
 
         expect(currentItem.hasClass('active')).toBe(true);
         expect(currentItem.hasClass('running')).toBe(true);
@@ -1117,7 +1117,7 @@ describe('SessionBrowser', () => {
 
         const list = sessionList(container);
         const runningItem = list.children[1];
-        const runningItemDate = runningItem.querySelector<HTMLElement>('.claudian-history-item-date')!;
+        const runningItemDate = runningItem.querySelector<HTMLElement>('.dsh-history-item-date')!;
 
         expect(runningItem.hasClass('open')).toBe(true);
         expect(runningItem.hasClass('running')).toBe(true);
@@ -1152,8 +1152,8 @@ describe('SessionBrowser', () => {
         const list = sessionList(container);
         const openOtherPaneItem = list.children[1];
         const runningOtherPaneItem = list.children[2];
-        const runningOtherPaneDate = runningOtherPaneItem.querySelector<HTMLElement>('.claudian-history-item-date')!;
-        const openOtherPaneDate = openOtherPaneItem.querySelector<HTMLElement>('.claudian-history-item-date')!;
+        const runningOtherPaneDate = runningOtherPaneItem.querySelector<HTMLElement>('.dsh-history-item-date')!;
+        const openOtherPaneDate = openOtherPaneItem.querySelector<HTMLElement>('.dsh-history-item-date')!;
 
         expect(runningOtherPaneItem.getAttribute('data-tab-location')).toBe('other-view');
         expect(runningOtherPaneItem.getAttribute('data-tab-index')).toBeNull();
@@ -1180,7 +1180,7 @@ describe('SessionBrowser', () => {
 
         const list = sessionList(container);
         const otherItem = list.children[1];
-        const content = otherItem.querySelector<HTMLElement>('.claudian-history-item-content')!;
+        const content = otherItem.querySelector<HTMLElement>('.dsh-history-item-content')!;
 
         fireEvent.click(content!, { metaKey: true });
         await Promise.resolve();
@@ -1208,7 +1208,7 @@ describe('SessionBrowser', () => {
 
         const list = sessionList(container);
         const otherItem = list.children[1];
-        const content = otherItem.querySelector<HTMLElement>('.claudian-history-item-content')!;
+        const content = otherItem.querySelector<HTMLElement>('.dsh-history-item-content')!;
 
         fireEvent(content!, new MouseEvent('auxclick', { bubbles: true, button: 1 }));
         await Promise.resolve();
@@ -1235,8 +1235,8 @@ describe('SessionBrowser', () => {
           showOpenStateActions: true,
         });
 
-        const item = container.querySelector<HTMLElement>('.claudian-history-item')!;
-        const title = item.querySelector<HTMLElement>('.claudian-history-item-title')!;
+        const item = container.querySelector<HTMLElement>('.dsh-history-item')!;
+        const title = item.querySelector<HTMLElement>('.dsh-history-item-title')!;
         vi.spyOn(title, 'replaceWith');
         fireEvent.contextMenu(item, {stopPropagation: vi.fn(), preventDefault: vi.fn()});
 
@@ -1248,14 +1248,14 @@ describe('SessionBrowser', () => {
         menu.items.find(menuItem => menuItem.title === 'Rename')?.clickHandler?.();
 
         expect(title.replaceWith).not.toHaveBeenCalled();
-        expect(item.querySelector<HTMLInputElement>('.claudian-rename-input')!).toBeNull();
+        expect(item.querySelector<HTMLInputElement>('.dsh-rename-input')!).toBeNull();
         expect(onRequestInlineRename).toHaveBeenCalledWith({
           beginRename: expect.any(Function),
           conversationId: 'active',
         });
 
         onRequestInlineRename.mock.calls[0][0].beginRename(item);
-        const input = item.querySelector<HTMLInputElement>('.claudian-rename-input')!;
+        const input = item.querySelector<HTMLInputElement>('.dsh-rename-input')!;
         expect(title.replaceWith).toHaveBeenCalledWith(input);
         input.value = 'Renamed title';
         fireEvent.blur(input);
@@ -1292,10 +1292,10 @@ describe('SessionBrowser', () => {
       const list = sessionList(dropdown);
       const currentItem = list.children[0];
       expect(currentItem.hasClass('active')).toBe(true);
-      fireEvent.click(currentItem.querySelector<HTMLElement>('.claudian-history-item-content')!);
+      fireEvent.click(currentItem.querySelector<HTMLElement>('.dsh-history-item-content')!);
       expect(deps.plugin.switchConversation).not.toHaveBeenCalled();
       const otherItem = list.children[1];
-      const content = otherItem.querySelector<HTMLElement>('.claudian-history-item-content')!;
+      const content = otherItem.querySelector<HTMLElement>('.dsh-history-item-content')!;
       expect(otherItem.hasClass('active')).toBe(false);
 
       fireEvent.click(content!);
@@ -1317,7 +1317,7 @@ describe('SessionBrowser', () => {
 
       const list = sessionList(dropdown);
       const item = list.children[0];
-      const actions = item.querySelector<HTMLElement>('.claudian-history-item-actions')!;
+      const actions = item.querySelector<HTMLElement>('.dsh-history-item-actions')!;
       expect(actions).toBeTruthy();
       expect(actions!.children).toHaveLength(3);
       // First child is the regenerate button
@@ -1353,11 +1353,11 @@ describe('SessionBrowser', () => {
         sort: 'created',
       });
 
-      const item = container.querySelector<HTMLElement>('.claudian-history-item')!;
-      const title = item.querySelector<HTMLElement>('.claudian-history-item-title')!;
+      const item = container.querySelector<HTMLElement>('.dsh-history-item')!;
+      const title = item.querySelector<HTMLElement>('.dsh-history-item-title')!;
       vi.spyOn(title, 'replaceWith');
       fireEvent.click(within(item).getByRole('button', { name: 'Rename' }));
-      const input = item.querySelector<HTMLInputElement>('.claudian-rename-input')!;
+      const input = item.querySelector<HTMLInputElement>('.dsh-rename-input')!;
       input.value = 'New title';
       fireEvent.blur(input);
       await Promise.resolve();
@@ -1379,11 +1379,11 @@ describe('SessionBrowser', () => {
         onRerender,
       });
 
-      const item = container.querySelector<HTMLElement>('.claudian-history-item')!;
-      const title = item.querySelector<HTMLElement>('.claudian-history-item-title')!;
+      const item = container.querySelector<HTMLElement>('.dsh-history-item')!;
+      const title = item.querySelector<HTMLElement>('.dsh-history-item-title')!;
       vi.spyOn(title, 'replaceWith');
       fireEvent.click(within(item).getByRole('button', { name: 'Rename' }));
-      const input = item.querySelector<HTMLInputElement>('.claudian-rename-input')!;
+      const input = item.querySelector<HTMLInputElement>('.dsh-rename-input')!;
       input.value = 'Unsaved title';
 
       expect(controller.cancelInlineRename()).toBe(true);
@@ -1406,11 +1406,11 @@ describe('SessionBrowser', () => {
       ]);
 
       controller.renderHistoryDropdown(container, options);
-      const item = container.querySelector<HTMLElement>('.claudian-history-item')!;
-      const title = item.querySelector<HTMLElement>('.claudian-history-item-title')!;
+      const item = container.querySelector<HTMLElement>('.dsh-history-item')!;
+      const title = item.querySelector<HTMLElement>('.dsh-history-item-title')!;
       vi.spyOn(title, 'replaceWith');
       fireEvent.click(within(item).getByRole('button', { name: 'Rename' }));
-      const input = item.querySelector<HTMLInputElement>('.claudian-rename-input')!;
+      const input = item.querySelector<HTMLInputElement>('.dsh-rename-input')!;
       input.value = 'Detached draft';
 
       controller.renderHistoryDropdown(container, options);
@@ -1431,7 +1431,7 @@ describe('SessionBrowser', () => {
 
       const list = sessionList(dropdown);
       const otherItem = list.children[1]; // conv-2
-      const deleteBtn = otherItem.querySelector<HTMLElement>('.claudian-delete-btn')!;
+      const deleteBtn = otherItem.querySelector<HTMLElement>('.dsh-delete-btn')!;
 
       fireEvent.click(deleteBtn!);
       await waitFor(() => expect(deps.plugin.conversationLifecycle.delete).toHaveBeenCalled());

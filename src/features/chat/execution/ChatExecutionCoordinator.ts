@@ -794,7 +794,7 @@ export class ChatExecutionCoordinator {
   }
 
   /**
-   * Native history changed outside Claudian, so the provider process's context predates it. Releases it
+   * Native history changed outside DeepSeek Harness, so the provider process's context predates it. Releases it
    * now when idle; otherwise (a native task still runs in it) it stays bound for that work, and the next
    * send replaces it once it can be released, or is refused while it cannot.
    */
@@ -815,7 +815,7 @@ export class ChatExecutionCoordinator {
     const stale = this.#sessionBinding;
     if (!stale?.nativeHistoryChanged || !this.#isBindingCurrent(stale)) return;
     if (stale.session.blocksIdleRelease?.() || this.hasBackgroundWork) {
-      throw new Error('This chat continued outside Claudian while a background task from its earlier session is still running. Stop the task or wait for it to finish, then send again.');
+      throw new Error('This chat continued outside DeepSeek Harness while a background task from its earlier session is still running. Stop the task or wait for it to finish, then send again.');
     }
     await this.#enqueuePreparation(async () => {
       if (this.#sessionBinding !== stale) return;

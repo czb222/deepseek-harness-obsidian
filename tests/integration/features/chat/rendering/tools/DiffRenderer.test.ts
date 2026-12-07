@@ -22,8 +22,8 @@ function makeInsertLines(n: number): DiffLine[] {
       renderDiffContent(container, lines);
 
       // All 20 insert lines rendered, no separator
-      expect(container.querySelectorAll('.claudian-diff-insert').length).toBe(20);
-      expect(container.querySelectorAll('.claudian-diff-separator').length).toBe(0);
+      expect(container.querySelectorAll('.dsh-diff-insert').length).toBe(20);
+      expect(container.querySelectorAll('.dsh-diff-separator').length).toBe(0);
     });
 
     it('should cap all-inserts diff at 20 lines with remainder message', () => {
@@ -33,7 +33,7 @@ function makeInsertLines(n: number): DiffLine[] {
       renderDiffContent(container, lines);
 
       // Only 20 insert lines rendered
-      expect(container.querySelectorAll('.claudian-diff-insert').length).toBe(20);
+      expect(container.querySelectorAll('.dsh-diff-insert').length).toBe(20);
 
       // Separator shows remaining count
       const separator = within(container).getByText('... 80 more lines');
@@ -52,6 +52,6 @@ function makeInsertLines(n: number): DiffLine[] {
       renderDiffContent(container, lines);
 
       // All 30 insert lines rendered (not capped because not all-inserts)
-      expect(container.querySelectorAll('.claudian-diff-insert').length).toBe(30);
+      expect(container.querySelectorAll('.dsh-diff-insert').length).toBe(30);
     });
   });

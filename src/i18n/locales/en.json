@@ -16,8 +16,8 @@
   "chat": {
     "promptSuggestionHint": "Tab to accept",
     "selectAvailableModel": "Select an available model before sending.",
-    "reloadingHistory": "This chat changed outside Claudian and is reloading. Send again when it finishes.",
-    "selectAvailableTitleModel": "Select an available title model in Claudian settings.",
+    "reloadingHistory": "This chat changed outside DeepSeek Harness and is reloading. Send again when it finishes.",
+    "selectAvailableTitleModel": "Select an available title model in DeepSeek Harness settings.",
     "rewind": {
       "confirmMessage": "Rewind to this point? File changes after this message may be overwritten or removed. This cannot be undone.",
       "confirmMessageConflicts": "Rewind to this point? {count} file(s) were modified outside the agent and will be overwritten:\n{files}",
@@ -82,7 +82,7 @@
       "busySide": "The side chat is still responding. Wait for it to finish."
     },
     "zen": {
-      "regionLabel": "Claudian chat",
+      "regionLabel": "DeepSeek Harness chat",
       "showHistory": "Show conversation",
       "move": "Move chat panel",
       "working": "Working…",
@@ -110,7 +110,7 @@
     "copyMessage": "Copy message",
     "showEarlierMessages": "Show earlier messages",
     "renderFailed": "Failed to render message content.",
-    "interruptedHint": "· What should Claudian do instead?",
+    "interruptedHint": "· What should DeepSeek Harness do instead?",
     "sessions": {
       "empty": "No conversations",
       "noMatch": "No matching sessions",
@@ -226,26 +226,7 @@
     "permissionMode": {
       "label": "Permission mode",
       "current": "Permission mode: {mode}",
-      "changeFailed": "Failed to change permission mode",
-      "claude": {
-        "auto": "Auto",
-        "manual": "Manual",
-        "acceptEdits": "Accept edits",
-        "yolo": "YOLO",
-        "autoDesc": "Claude handles permission decisions",
-        "manualDesc": "Always ask before making changes",
-        "acceptEditsDesc": "Automatically accept all file edits",
-        "yoloDesc": "Accept all permissions without asking"
-      },
-      "codex": {
-        "autoReview": "Approve for me",
-        "normal": "Ask for approval",
-        "yolo": "Full access",
-        "autoReviewDesc": "Auto-review extra access.",
-        "readOnlyDesc": "Ask before edits or internet.",
-        "normalDesc": "Ask before extra access.",
-        "yoloDesc": "Unrestricted files and internet."
-      }
+      "changeFailed": "Failed to change permission mode"
     },
     "thinking": {
       "active": "Thinking {seconds}s...",
@@ -452,7 +433,7 @@
     "responses": "Responses",
     "experimental": "Experimental",
     "userName": {
-      "name": "What should Claudian call you?",
+      "name": "What should DeepSeek Harness call you?",
       "desc": "Your name for personalized greetings (leave empty for generic greetings)"
     },
     "excludedTags": {
@@ -461,7 +442,7 @@
     },
     "mediaFolder": {
       "name": "Media folder",
-      "desc": "Folder containing attachments/images. When notes use ![[image.jpg]], Claude will look here. Leave empty for vault root."
+      "desc": "Folder containing attachments/images. When notes use ![[image.jpg]], DeepSeek Harness will look here. Leave empty for vault root."
     },
     "systemPrompt": {
       "name": "Custom system prompt",
@@ -492,8 +473,8 @@
     },
     "safety": "Safety",
     "loadUserSettings": {
-      "name": "Load user Claude Code settings",
-      "desc": "Load user-level Claude Code configuration from ~/.claude: settings.json, skills, commands, agents, and plugins. When disabled, only vault-level configuration is available. When enabled, user permission rules may bypass Safe mode."
+      "name": "Load user DeepSeek Harness settings",
+      "desc": "Load user-level DeepSeek Harness configuration from ~/.dsh: settings.json, skills, commands, agents, and plugins. When disabled, only vault-level configuration is available. When enabled, user permission rules may bypass Safe mode."
     },
     "codexSandbox": {
       "name": "Sandbox",
@@ -506,7 +487,7 @@
     },
     "customVariables": {
       "name": "Custom variables",
-      "desc": "Runtime variables owned by Claude Code only. Use this for ANTHROPIC_* and Claude Code-specific toggles."
+      "desc": "Runtime variables owned by DeepSeek Harness only. Use this for DSH_* and DeepSeek Harness-specific toggles."
     },
     "envSnippets": {
       "name": "Snippets",
@@ -545,7 +526,7 @@
     },
     "enableChrome": {
       "name": "Enable Chrome extension",
-      "desc": "Allow Claude Code to interact with Chrome via the claude-in-chrome extension. Requires the extension to be installed. Requires session restart."
+      "desc": "Allow DeepSeek Harness to interact with Chrome via the DeepSeek Harness extension. Requires the extension to be installed. Requires session restart."
     },
     "enableDualPane": {
       "name": "Enable dual-pane mode",
@@ -572,7 +553,7 @@
     },
     "enableAutoScroll": {
       "name": "Auto-scroll during streaming",
-      "desc": "Automatically scroll to the bottom as Claude streams responses. Disable to stay at the top and read from the beginning."
+      "desc": "Automatically scroll to the bottom as DeepSeek Harness streams responses. Disable to stay at the top and read from the beginning."
     },
     "showMessageTimestamps": {
       "name": "Show message timestamps",
@@ -591,7 +572,7 @@
       "desc": "Show Write and Edit diffs expanded when they first appear."
     },
     "chatViewPlacement": {
-      "name": "Open Claudian in",
+      "name": "Open DeepSeek Harness in",
       "desc": "Choose where the chat panel opens when it is created",
       "rightSidebar": "Right sidebar",
       "leftSidebar": "Left sidebar",
@@ -613,7 +594,7 @@
       "saveFailed": "Could not save the path. Try again."
     },
     "cliPath": {
-      "name": "Claude Code CLI path",
+      "name": "DeepSeek Harness CLI path",
       "genericName": "CLI path",
       "validation": {
         "notExist": "Path does not exist",
@@ -630,7 +611,7 @@
     },
     "providerEnablement": {
       "name": "Enable {provider}",
-      "lastProviderWarning": "At least one provider must remain enabled for Claudian to work.",
+      "lastProviderWarning": "At least one provider must remain enabled for DeepSeek Harness to work.",
       "noModelsWarning": "No {provider} models are enabled. Go to Models below and enable at least one model."
     },
     "modelPicker": {
@@ -661,59 +642,6 @@
       "emptyCatalog": "No {provider} models reported. Check your configuration and click Discover.",
       "loadingCatalog": "Loading {provider} models…",
       "stale": "{provider} model catalog is stale. Click Discover to refresh it."
-    },
-    "claude": {
-      "promptSuggestions": {
-        "name": "Prompt suggestions",
-        "desc": "Show Claude’s predicted next prompt in the empty composer. Each suggestion is an extra Claude request after every turn and can drain your usage limits faster."
-      },
-      "configuration": "Configuration",
-      "responseStyle": {
-        "name": "Response style",
-        "desc": "Claude Code output style for replies, including custom styles. “Claude Code setting” follows your Claude Code configuration. The list updates when models are refreshed or a chat starts.",
-        "default": "Default",
-        "inherit": "Claude Code setting"
-      }
-    },
-    "codex": {
-      "cliPath": {
-        "name": "Codex CLI path"
-      },
-      "safeMode": {
-        "workspaceWrite": "Workspace write",
-        "readOnly": "Read only"
-      },
-      "responseStyle": {
-        "name": "Response style",
-        "desc": "Choose how Codex communicates on supported models.",
-        "pragmatic": "Pragmatic",
-        "friendly": "Friendly",
-        "neutral": "Neutral"
-      },
-      "responseVerbosity": {
-        "name": "Response verbosity",
-        "desc": "Choose the amount of detail in responses on supported models. Default uses your Codex configuration.",
-        "default": "Default",
-        "low": "Low",
-        "medium": "Medium",
-        "high": "High"
-      },
-      "reasoningSummary": {
-        "name": "Reasoning summary",
-        "desc": "Show a summary of the model's reasoning process in the thinking block.",
-        "auto": "Auto",
-        "concise": "Concise",
-        "detailed": "Detailed",
-        "off": "Off"
-      },
-      "ultraEffort": {
-        "name": "Enable ultra effort",
-        "desc": "Allow Ultra in the effort selector for Codex models that advertise support. Ultra uses maximum reasoning with automatic task delegation."
-      },
-      "environment": {
-        "name": "Codex environment",
-        "desc": "Runtime variables owned by Codex only. Use this for OPENAI_* and CODEX_* settings. If Codex auto-detection needs help, add its install directory to shared PATH instead of this provider section."
-      }
     },
     "agentSkills": {
       "sharedExpectation": "Manage shared skills in .agents/skills/ for compatible providers.",
@@ -752,38 +680,6 @@
         "confirm": "Move to trash"
       }
     },
-    "opencode": {
-      "emptyModels": "OpenCode server returned no enabled models for this vault. Check the vault's .opencode/opencode.json and OpenCode logs (run opencode debug paths to locate them). For OpenCode v2, configured V1 plugins may be incompatible. Compare opencode models --standalone in the vault, then click Discover.",
-      "environment": {
-        "name": "OpenCode environment variables",
-        "desc": "Extra environment variables passed to OpenCode."
-      },
-      "migrationNotice": {
-        "text": "OpenCode v1 is no longer supported. Update to OpenCode v2 to use it in Claudian.",
-        "link": "Migrate to OpenCode v2"
-      }
-    },
-    "pi": {
-      "environment": {
-        "name": "Pi environment variables",
-        "desc": "Environment variables passed only to Pi."
-      },
-      "models": {
-        "desc": "Claudian keeps its own model list, separate from Pi's enabledModels. Discover lists every model Pi can authenticate in its current environment, grouped by the provider route Pi will call. The route determines credentials and billing."
-      }
-    },
-    "grok": {
-      "environment": {
-        "name": "Grok Build environment variables",
-        "desc": "Environment variables passed only to Grok Build. Custom-model secrets stay in this provider scope and are referenced from native config by env_key."
-      }
-    },
-    "antigravity": {
-      "environment": {
-        "name": "Antigravity environment variables",
-        "desc": "Environment variables passed only to Antigravity (agy), such as GEMINI_API_KEY."
-      }
-    },
     "deepseek": {
       "installation": {
         "desc": "Auto prefers dsh, then discovers Desktop on macOS or Windows. To use Desktop when both are installed, enter its .app path or Windows install folder. Open Desktop once to complete setup.",
@@ -796,7 +692,7 @@
       },
       "presetPlugins": {
         "name": "Additional preset plugins",
-        "desc": "Advanced. A YAML list (dsh's format) of native dsh plugin rows appended to Claudian's chat preset, each with its own \"id\" and \"name\". Rows cannot replace Claudian's own. Saving restarts DeepSeek Harness, which stops running turns. Plugins Claudian has no interface for, such as plan mode, may not work."
+        "desc": "Advanced. A YAML list (dsh's format) of native dsh plugin rows appended to DeepSeek Harness's chat preset, each with its own \"id\" and \"name\". Rows cannot replace DeepSeek Harness's own. Saving restarts DeepSeek Harness, which stops running turns. Plugins DeepSeek Harness has no interface for, such as plan mode, may not work."
       },
       "presetPreview": "Preset preview",
       "environment": {
@@ -806,11 +702,9 @@
     },
     "skills": {
       "subTabs": {
-        "claude": "Claude Code",
-        "shared": "Other providers"
+        "shared": "Shared"
       },
-      "claudeHelp": "Claude Code skills in .claude/skills/ and commands in .claude/commands/.",
-      "sharedHelp": "Shared skills in .agents/skills/ for Codex, OpenCode, Pi, Grok Build and DeepSeek Harness.",
+      "sharedHelp": "Shared skills in .agents/skills/ for DeepSeek Harness.",
       "status": {
         "error": "Could not read the skill folders: {message}"
       },
@@ -820,14 +714,14 @@
         "resync": "Resync"
       },
       "commands": {
-        "title": "Claude Code commands",
-        "hint": "Commands work only in Claude Code. Converting them to skills is recommended.",
+        "title": "Commands",
+        "hint": "Commands work only in the agent. Converting them to skills is recommended.",
         "badge": "command",
-        "empty": "No commands in .claude/commands.",
+        "empty": "No commands in .agents/commands.",
         "convert": "Convert to skill",
         "editTitle": "Edit Command",
         "convertTitle": "Convert Command to Skill",
-        "nameDesc": "Path under .claude/commands without .md; nested commands use /",
+        "nameDesc": "Path under .agents/commands without .md; nested commands use /",
         "descriptionDesc": "Optional description shown in the command menu",
         "updated": "Command \"{name}\" updated.",
         "converted": "Command converted to skill \"{name}\".",
@@ -846,14 +740,13 @@
         "title": "Sync Skills",
         "repairTitle": "Repair Skills Link",
         "loading": "Checking skill folders...",
-        "intro": "Sync merges Claude Code's skills and commands into .agents/skills and links .claude/skills to it.",
+        "intro": "Sync merges skills and commands from .dsh into .agents/skills and links .agents/skills to it.",
         "pros": {
           "oneList": "One list for every provider.",
           "newSkills": "New skills appear everywhere."
         },
         "cons": {
-          "dropped": "Only name and description are kept; provider-specific settings are dropped and behavior may change.",
-          "claudeSyntax": "Claude Code-only syntax won't work in other providers: {names}"
+          "dropped": "Only name and description are kept; provider-specific settings are dropped and behavior may change."
         },
         "attentionTitle": "Needs attention",
         "nothingNeedsAttention": "Nothing needs attention.",
@@ -875,11 +768,11 @@
           "keep": "Keep as command"
         },
         "continue": "Continue",
-        "confirmTitle": "Replace .claude/skills with a link?",
-        "confirmBody": ".claude/skills will be replaced by a link to .agents/skills. This can't be undone.",
-        "repairBody": ".claude/skills will be replaced by a link to .agents/skills. The folder it points to now is not changed.",
-        "linkBody": "Creates .claude/skills as a link to .agents/skills so Claude Code uses the shared skills. No files move.",
-        "linkWithItemsBody": "Commands become skills, then .claude/skills is created as a link to .agents/skills. This can't be undone.",
+        "confirmTitle": "Replace .agents/skills with a link?",
+        "confirmBody": ".agents/skills will be replaced by a link to .agents/skills. This can't be undone.",
+        "repairBody": ".agents/skills will be replaced by a link to .agents/skills. The folder it points to now is not changed.",
+        "linkBody": "Creates .agents/skills as a link to .agents/skills so the agent uses the shared skills. No files move.",
+        "linkWithItemsBody": "Commands become skills, then .agents/skills is created as a link to .agents/skills. This can't be undone.",
         "devicesWarning": "Syncing this vault across devices? The link may not sync; run Sync on each device.",
         "confirm": "Sync and link",
         "partial": "Sync stopped before linking. Fix the items below and run Sync again.",
@@ -890,7 +783,7 @@
     "executionTarget": {
       "installationMethod": {
         "name": "Installation method",
-        "desc": "How Claudian should launch {provider} on Windows. Native Windows uses a Windows executable path. WSL launches the Linux CLI inside a selected distro.",
+        "desc": "How DeepSeek Harness should launch {provider} on Windows. Native Windows uses a Windows executable path. WSL launches the Linux CLI inside a selected distro.",
         "nativeWindows": "Native Windows",
         "wsl": "WSL"
       },

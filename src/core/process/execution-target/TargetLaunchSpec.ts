@@ -16,123 +16,123 @@ export interface BuildTargetLaunchSpecOptions {
 // Capture startup exports in a separate process so rc files cannot consume or
 // write protocol streams. Only validated variable names enter eval; values stay data.
 const WSL_OUTER_SCRIPT = `# The outer shell retains protocol stdio and positional arguments.
-if [ "\${CLAUDIAN_WSL_HOME+x}" = x ]; then
-  export HOME=$CLAUDIAN_WSL_HOME
-  unset CLAUDIAN_WSL_HOME
+if [ "\${DSH_WSL_HOME+x}" = x ]; then
+  export HOME=$DSH_WSL_HOME
+  unset DSH_WSL_HOME
 fi
-claudian_cwd=$PWD
-claudian_count=0
-claudian_umask=$(umask)
-claudian_entries=\${WSLENV:-}
-while [ -n "$claudian_entries" ]; do
-  claudian_entry=\${claudian_entries%%:*}
-  case "$claudian_entries" in *:*) claudian_entries=\${claudian_entries#*:};; *) claudian_entries=;; esac
-  case "$claudian_entry" in */*w*) continue;; esac
-  claudian_key=\${claudian_entry%%/*}
-  case "$claudian_key" in ''|[0-9]*|*[!a-zA-Z0-9_]*) continue;; esac
-  eval 'claudian_present=\${'"$claudian_key"'+x}'
-  [ "$claudian_present" = x ] || continue
-  eval 'claudian_value_'"$claudian_count"'=\${'"$claudian_key"'}'
-  eval 'claudian_key_'"$claudian_count"'=$claudian_key'
-  claudian_count=$((claudian_count + 1))
+dsh_cwd=$PWD
+dsh_count=0
+dsh_umask=$(umask)
+dsh_entries=\${WSLENV:-}
+while [ -n "$dsh_entries" ]; do
+  dsh_entry=\${dsh_entries%%:*}
+  case "$dsh_entries" in *:*) dsh_entries=\${dsh_entries#*:};; *) dsh_entries=;; esac
+  case "$dsh_entry" in */*w*) continue;; esac
+  dsh_key=\${dsh_entry%%/*}
+  case "$dsh_key" in ''|[0-9]*|*[!a-zA-Z0-9_]*) continue;; esac
+  eval 'dsh_present=\${'"$dsh_key"'+x}'
+  [ "$dsh_present" = x ] || continue
+  eval 'dsh_value_'"$dsh_count"'=\${'"$dsh_key"'}'
+  eval 'dsh_key_'"$dsh_count"'=$dsh_key'
+  dsh_count=$((dsh_count + 1))
 done
 if [ -n "\${SHELL:-}" ]; then
   umask 077
-  CLAUDIAN_WSL_ENV_FILE=$(/usr/bin/mktemp /tmp/claudian-env-XXXXXX 2>/dev/null)
-  export CLAUDIAN_WSL_ENV_FILE
-  claudian_capture_pid=
-  claudian_watchdog_pid=
-  claudian_setsid=$(command -v setsid)
-  claudian_start_capture() {
-    if [ -n "$claudian_setsid" ]; then exec "$claudian_setsid" "$@"; fi
+  DSH_WSL_ENV_FILE=$(/usr/bin/mktemp /tmp/dsh-env-XXXXXX 2>/dev/null)
+  export DSH_WSL_ENV_FILE
+  dsh_capture_pid=
+  dsh_watchdog_pid=
+  dsh_setsid=$(command -v setsid)
+  dsh_start_capture() {
+    if [ -n "$dsh_setsid" ]; then exec "$dsh_setsid" "$@"; fi
     exec "$@"
   }
-  claudian_stop_capture() {
-    [ -n "$claudian_capture_pid" ] || return 0
-    if [ -n "$claudian_setsid" ]; then
-      kill -TERM "-$claudian_capture_pid" 2>/dev/null
-      if kill -0 "-$claudian_capture_pid" 2>/dev/null; then
+  dsh_stop_capture() {
+    [ -n "$dsh_capture_pid" ] || return 0
+    if [ -n "$dsh_setsid" ]; then
+      kill -TERM "-$dsh_capture_pid" 2>/dev/null
+      if kill -0 "-$dsh_capture_pid" 2>/dev/null; then
         /bin/sleep 0.1
-        kill -KILL "-$claudian_capture_pid" 2>/dev/null
+        kill -KILL "-$dsh_capture_pid" 2>/dev/null
       fi
     else
       # Interactive startup shells may ignore TERM.
-      kill -KILL "$claudian_capture_pid" 2>/dev/null
+      kill -KILL "$dsh_capture_pid" 2>/dev/null
     fi
   }
-  claudian_stop_watchdog() {
-    if [ -n "$claudian_watchdog_pid" ]; then
-      kill -TERM "$claudian_watchdog_pid" 2>/dev/null
-      wait "$claudian_watchdog_pid" 2>/dev/null
-      claudian_watchdog_pid=
+  dsh_stop_watchdog() {
+    if [ -n "$dsh_watchdog_pid" ]; then
+      kill -TERM "$dsh_watchdog_pid" 2>/dev/null
+      wait "$dsh_watchdog_pid" 2>/dev/null
+      dsh_watchdog_pid=
     fi
   }
-  claudian_cleanup() {
-    claudian_stop_watchdog
-    claudian_stop_capture
-    if [ -n "$claudian_capture_pid" ]; then
-      wait "$claudian_capture_pid" 2>/dev/null
-      claudian_capture_pid=
+  dsh_cleanup() {
+    dsh_stop_watchdog
+    dsh_stop_capture
+    if [ -n "$dsh_capture_pid" ]; then
+      wait "$dsh_capture_pid" 2>/dev/null
+      dsh_capture_pid=
     fi
-    /bin/rm -f "$CLAUDIAN_WSL_ENV_FILE"
+    /bin/rm -f "$DSH_WSL_ENV_FILE"
   }
-  trap claudian_cleanup 0
+  trap dsh_cleanup 0
   trap 'exit 129' 1
   trap 'exit 130' 2
   trap 'exit 143' 15
-  trap claudian_stop_capture USR1
-  claudian_capture="exec /bin/sh -c 'export -p > \\"\\$CLAUDIAN_WSL_ENV_FILE\\"'"
-  claudian_captured=
-  if [ -n "$CLAUDIAN_WSL_ENV_FILE" ]; then
+  trap dsh_stop_capture USR1
+  dsh_capture="exec /bin/sh -c 'export -p > \\"\\$DSH_WSL_ENV_FILE\\"'"
+  dsh_captured=
+  if [ -n "$DSH_WSL_ENV_FILE" ]; then
     case "\${SHELL##*/}" in
-      csh|tcsh) claudian_start_capture "$SHELL" -c "$claudian_capture" </dev/null >/dev/null 2>&1 &;;
-      *) claudian_start_capture "$SHELL" -l -i -c "$claudian_capture" </dev/null >/dev/null 2>&1 &;;
+      csh|tcsh) dsh_start_capture "$SHELL" -c "$dsh_capture" </dev/null >/dev/null 2>&1 &;;
+      *) dsh_start_capture "$SHELL" -l -i -c "$dsh_capture" </dev/null >/dev/null 2>&1 &;;
     esac
-    claudian_capture_pid=$!
+    dsh_capture_pid=$!
     (
-      claudian_timer_pid=
-      trap '[ -z "$claudian_timer_pid" ] || { kill -KILL "$claudian_timer_pid" 2>/dev/null; wait "$claudian_timer_pid" 2>/dev/null; }' 0
+      dsh_timer_pid=
+      trap '[ -z "$dsh_timer_pid" ] || { kill -KILL "$dsh_timer_pid" 2>/dev/null; wait "$dsh_timer_pid" 2>/dev/null; }' 0
       trap 'exit' 1 2 15
       /bin/sleep 10 &
-      claudian_timer_pid=$!
-      wait "$claudian_timer_pid"
-      claudian_timer_pid=
+      dsh_timer_pid=$!
+      wait "$dsh_timer_pid"
+      dsh_timer_pid=
       # Interrupt the owner's wait so a deadline always takes the fallback.
       kill -USR1 "$$"
     ) </dev/null >/dev/null 2>&1 &
-    claudian_watchdog_pid=$!
-    wait "$claudian_capture_pid" 2>/dev/null && claudian_captured=yes
-    claudian_stop_watchdog
+    dsh_watchdog_pid=$!
+    wait "$dsh_capture_pid" 2>/dev/null && dsh_captured=yes
+    dsh_stop_watchdog
     # Stop remaining group members even if the capture shell has already exited.
-    if [ -n "$claudian_setsid" ]; then claudian_stop_capture; fi
-    wait "$claudian_capture_pid" 2>/dev/null
-    claudian_capture_pid=
+    if [ -n "$dsh_setsid" ]; then dsh_stop_capture; fi
+    wait "$dsh_capture_pid" 2>/dev/null
+    dsh_capture_pid=
   fi
-  if [ "$claudian_captured" = yes ] && [ -s "$CLAUDIAN_WSL_ENV_FILE" ] &&
-      (. "$CLAUDIAN_WSL_ENV_FILE") >/dev/null 2>&1; then
-    . "$CLAUDIAN_WSL_ENV_FILE"
+  if [ "$dsh_captured" = yes ] && [ -s "$DSH_WSL_ENV_FILE" ] &&
+      (. "$DSH_WSL_ENV_FILE") >/dev/null 2>&1; then
+    . "$DSH_WSL_ENV_FILE"
   else
     printf '%s\\n' 'Unable to capture WSL shell environment; using the base environment.' >&2
   fi
-  claudian_cleanup
+  dsh_cleanup
   trap - 0 1 2 15 USR1
-  unset -f claudian_cleanup claudian_start_capture claudian_stop_capture claudian_stop_watchdog
+  unset -f dsh_cleanup dsh_start_capture dsh_stop_capture dsh_stop_watchdog
 fi
-claudian_i=0
-while [ "$claudian_i" -lt "$claudian_count" ]; do
-  eval 'claudian_key=\${claudian_key_'"$claudian_i"'}'
-  eval 'claudian_value=\${claudian_value_'"$claudian_i"'}'
-  export "$claudian_key=$claudian_value"
-  unset "claudian_key_$claudian_i" "claudian_value_$claudian_i"
-  claudian_i=$((claudian_i + 1))
+dsh_i=0
+while [ "$dsh_i" -lt "$dsh_count" ]; do
+  eval 'dsh_key=\${dsh_key_'"$dsh_i"'}'
+  eval 'dsh_value=\${dsh_value_'"$dsh_i"'}'
+  export "$dsh_key=$dsh_value"
+  unset "dsh_key_$dsh_i" "dsh_value_$dsh_i"
+  dsh_i=$((dsh_i + 1))
 done
-cd "$claudian_cwd" || exit 1
-claudian_command=$1
+cd "$dsh_cwd" || exit 1
+dsh_command=$1
 shift
-case "$claudian_command" in '~/'*) claudian_command=$HOME/\${claudian_command#??};; esac
-umask "$claudian_umask"
-unset CLAUDIAN_WSL_ENV_FILE claudian_setsid claudian_capture_pid claudian_watchdog_pid claudian_cwd claudian_count claudian_entries claudian_entry claudian_key claudian_present claudian_umask claudian_capture claudian_captured claudian_i claudian_value
-exec "$claudian_command" "$@"
+case "$dsh_command" in '~/'*) dsh_command=$HOME/\${dsh_command#??};; esac
+umask "$dsh_umask"
+unset DSH_WSL_ENV_FILE dsh_setsid dsh_capture_pid dsh_watchdog_pid dsh_cwd dsh_count dsh_entries dsh_entry dsh_key dsh_present dsh_umask dsh_capture dsh_captured dsh_i dsh_value
+exec "$dsh_command" "$@"
 `;
 
 function quoteWindowsArgument(value: string): string {
@@ -179,7 +179,7 @@ export function buildTargetLaunchSpec(options: BuildTargetLaunchSpecOptions): Ta
     // command/argument values reach the constant POSIX script as positional data.
     args: target.method === 'wsl'
       ? ['--distribution', target.distroName!, '--cd', targetCwd, '--exec',
-          '/bin/sh', '-c', WSL_OUTER_SCRIPT, 'claudian', options.command, ...options.args].map(quoteWindowsArgument)
+          '/bin/sh', '-c', WSL_OUTER_SCRIPT, 'dsh', options.command, ...options.args].map(quoteWindowsArgument)
       : [...options.args],
     ...(target.method === 'wsl' ? { windowsVerbatimArguments: true } : {}),
     spawnCwd,

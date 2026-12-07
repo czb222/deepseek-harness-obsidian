@@ -8,7 +8,7 @@ import { resetObsidianKeymaps } from '@test/helpers/ObsidianKeymap';
 import { resetWorkspaceTimers } from '@test/helpers/ObsidianWorkspace';
 
 // Setup modules reload per VM file; the native process object lives for the worker.
-const originalEnvKey = Symbol.for('claudian.tests.originalProcessEnv');
+const originalEnvKey = Symbol.for('dsh.tests.originalProcessEnv');
 const workerProcess = process as NodeJS.Process & { [originalEnvKey]?: NodeJS.ProcessEnv };
 const originalEnv = workerProcess[originalEnvKey] ??= process.env;
 
@@ -132,7 +132,7 @@ if (typeof document === 'undefined' || !testWindow.localStorage) {
 }
 
 // Keep the real identity hashing/cache; tests may replace storage before importing it.
-testWindow.localStorage!.setItem('claudian.deviceSettingsKey', 'claudian-test-installation');
+testWindow.localStorage!.setItem('dsh.deviceSettingsKey', 'dsh-test-installation');
 
 // Polyfill Obsidian DOM helpers for jsdom-based tests.
 const SVG_NS = 'http://www.w3.org/2000/svg';

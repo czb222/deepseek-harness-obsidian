@@ -34,11 +34,11 @@ describe('ToolCallRenderer', () => {
 
       const toolEl = renderToolCall(parentEl, toolCall, { initiallyExpanded: true });
       const header = within(toolEl).getByRole('button', { name: /click to (?:expand|collapse)/ });
-      const content = toolEl.querySelector('.claudian-tool-content');
+      const content = toolEl.querySelector('.dsh-tool-content');
 
       expect(toolCall.isExpanded).toBe(true);
       expect(toolEl.hasClass('expanded')).toBe(true);
-      expect(content?.hasClass('claudian-hidden')).toBe(false);
+      expect(content?.hasClass('dsh-hidden')).toBe(false);
       expect(header?.getAttribute('aria-expanded')).toBe('true');
     });
 
@@ -57,17 +57,17 @@ describe('ToolCallRenderer', () => {
           input: { command },
         });
         const toolEl = renderToolCall(parentEl, toolCall);
-        expect(toolEl.querySelector('.claudian-tool-summary')?.textContent).toBe(summary);
+        expect(toolEl.querySelector('.dsh-tool-summary')?.textContent).toBe(summary);
         const header = within(toolEl).getByRole('button', { name: `Bash: ${accessibleCommand} - click to expand` });
-        const content = toolEl.querySelector('.claudian-tool-content');
+        const content = toolEl.querySelector('.dsh-tool-content');
 
-        expect(toolEl.hasClass('claudian-tool-call-bash')).toBe(true);
+        expect(toolEl.hasClass('dsh-tool-call-bash')).toBe(true);
         expect(setIcon).toHaveBeenCalledWith(expect.anything(), 'terminal');
 
         fireEvent.click(header);
         expect(toolCall.isExpanded).toBe(true);
-        expect(toolEl.querySelector('.claudian-tool-bash-command')?.textContent).toBe(`$ ${command}`);
-        expect(content?.hasClass('claudian-hidden')).toBe(false);
+        expect(toolEl.querySelector('.dsh-tool-bash-command')?.textContent).toBe(`$ ${command}`);
+        expect(content?.hasClass('dsh-hidden')).toBe(false);
         expect(await axe(toolEl)).toHaveNoViolations();
       } finally { parentEl.remove(); }
     });
@@ -82,18 +82,18 @@ describe('ToolCallRenderer', () => {
       });
       const toolEl = renderToolCall(parentEl, toolCall);
       const header = within(toolEl).getByRole('button', { name: /click to (?:expand|collapse)/ });
-      const currentTask = toolEl.querySelector('.claudian-tool-current');
-      const status = toolEl.querySelector('.claudian-tool-status');
-      const content = toolEl.querySelector('.claudian-tool-content');
+      const currentTask = toolEl.querySelector('.dsh-tool-current');
+      const status = toolEl.querySelector('.dsh-tool-status');
+      const content = toolEl.querySelector('.dsh-tool-content');
 
       expect(currentTask?.textContent).toBe('Working');
-      expect(content?.hasClass('claudian-tool-content-todo')).toBe(true);
+      expect(content?.hasClass('dsh-tool-content-todo')).toBe(true);
       expect(setIcon).toHaveBeenCalledWith(expect.anything(), 'list-checks');
 
       fireEvent.click(header);
       expect(toolCall.isExpanded).toBe(true);
-      expect(currentTask?.hasClass('claudian-hidden')).toBe(true);
-      expect(status?.hasClass('claudian-hidden')).toBe(true);
+      expect(currentTask?.hasClass('dsh-hidden')).toBe(true);
+      expect(status?.hasClass('dsh-hidden')).toBe(true);
     });
 
     it('builds AskUserQuestion content and renders resolved answers through its dedicated updater', () => {
@@ -105,15 +105,15 @@ describe('ToolCallRenderer', () => {
       });
 
       const toolEl = renderToolCall(parentEl, toolCall);
-      const content = toolEl.querySelector('.claudian-tool-content');
+      const content = toolEl.querySelector('.dsh-tool-content');
 
-      expect(content?.hasClass('claudian-tool-content-ask')).toBe(true);
+      expect(content?.hasClass('dsh-tool-content-ask')).toBe(true);
       expect(setIcon).toHaveBeenCalledWith(expect.anything(), 'help-circle');
 
       toolCall.status = 'completed';
       toolCall.result = 'answered';
       updateToolCallResult(toolEl, toolCall);
-      expect(toolEl.querySelector('.claudian-ask-review-a-text')?.textContent).toBe('Blue');
+      expect(toolEl.querySelector('.dsh-ask-review-a-text')?.textContent).toBe('Blue');
     });
   });
 
@@ -146,7 +146,7 @@ describe('ToolCallRenderer', () => {
       });
 
       const toolEl = renderStoredToolCall(parentEl, toolCall);
-      const answerEls = toolEl.querySelectorAll('.claudian-ask-review-a-text');
+      const answerEls = toolEl.querySelectorAll('.dsh-ask-review-a-text');
 
       expect(answerEls).toHaveLength(1);
       expect(answerEls[0].textContent).toBe('Blue');
@@ -162,7 +162,7 @@ describe('ToolCallRenderer', () => {
       });
 
       const toolEl = renderStoredToolCall(parentEl, toolCall);
-      const answerEls = toolEl.querySelectorAll('.claudian-ask-review-a-text');
+      const answerEls = toolEl.querySelectorAll('.dsh-ask-review-a-text');
 
       expect(answerEls).toHaveLength(1);
       expect(answerEls[0].textContent).toBe('Blue');
@@ -178,7 +178,7 @@ describe('ToolCallRenderer', () => {
       });
 
       const toolEl = renderStoredToolCall(parentEl, toolCall);
-      const answerEls = toolEl.querySelectorAll('.claudian-ask-review-a-text');
+      const answerEls = toolEl.querySelectorAll('.dsh-ask-review-a-text');
 
       expect(answerEls).toHaveLength(1);
       expect(answerEls[0].textContent).toBe('Blue');
@@ -194,7 +194,7 @@ describe('ToolCallRenderer', () => {
       });
 
       const toolEl = renderStoredToolCall(parentEl, toolCall);
-      const answerEls = toolEl.querySelectorAll('.claudian-ask-review-a-text');
+      const answerEls = toolEl.querySelectorAll('.dsh-ask-review-a-text');
 
       expect(answerEls).toHaveLength(1);
       expect(answerEls[0].textContent).toBe('Red');
@@ -211,8 +211,8 @@ describe('ToolCallRenderer', () => {
 
       const toolEl = renderStoredToolCall(parentEl, toolCall);
 
-      expect(toolEl.querySelector('.claudian-ask-review-a-text')).toBeNull();
-      expect(Array.from(toolEl.querySelectorAll('.claudian-ask-item-label'), el => el.textContent)).toEqual(['Blue', 'Red']);
+      expect(toolEl.querySelector('.dsh-ask-review-a-text')).toBeNull();
+      expect(Array.from(toolEl.querySelectorAll('.dsh-ask-item-label'), el => el.textContent)).toEqual(['Blue', 'Red']);
     });
 
     it('keeps key presence for an own empty answer as Not answered', () => {
@@ -226,8 +226,8 @@ describe('ToolCallRenderer', () => {
 
       const toolEl = renderStoredToolCall(parentEl, toolCall);
 
-      expect(toolEl.querySelector('.claudian-ask-review-empty')?.textContent).toBe('Not answered');
-      expect(toolEl.querySelectorAll('.claudian-ask-item-label')).toHaveLength(0);
+      expect(toolEl.querySelector('.dsh-ask-review-empty')?.textContent).toBe('Not answered');
+      expect(toolEl.querySelectorAll('.dsh-ask-item-label')).toHaveLength(0);
     });
 
     it('renders AskUserQuestion options during fallback state', () => {
@@ -248,9 +248,9 @@ describe('ToolCallRenderer', () => {
       });
 
       const toolEl = renderStoredToolCall(parentEl, toolCall);
-      const labelEls = toolEl.querySelectorAll('.claudian-ask-item-label');
-      const descEls = toolEl.querySelectorAll('.claudian-ask-item-desc');
-      const checkEls = toolEl.querySelectorAll('.claudian-ask-check');
+      const labelEls = toolEl.querySelectorAll('.dsh-ask-item-label');
+      const descEls = toolEl.querySelectorAll('.dsh-ask-item-desc');
+      const checkEls = toolEl.querySelectorAll('.dsh-ask-check');
 
       expect(Array.from(labelEls, el => el.textContent)).toEqual(['Non-blocking', 'Blocking']);
       expect(Array.from(descEls, el => el.textContent)).toEqual(['Generate title later.', 'Wait for title first.']);
@@ -275,7 +275,7 @@ describe('ToolCallRenderer', () => {
       toolCall.result = 'Success';
       updateToolCallResult(toolEl, toolCall);
 
-      const statusEl = toolEl.querySelector('.claudian-tool-status');
+      const statusEl = toolEl.querySelector('.dsh-tool-status');
       expect(statusEl?.hasClass('status-completed')).toBe(true);
     });
 
@@ -293,7 +293,7 @@ describe('ToolCallRenderer', () => {
 
       updateToolCallResult(toolEl, toolCall);
 
-      const promptEl = toolEl.querySelector('.claudian-ask-review-prompt');
+      const promptEl = toolEl.querySelector('.dsh-ask-review-prompt');
       expect(promptEl?.textContent).toBe('Answer submitted successfully.');
     });
   });
@@ -321,7 +321,7 @@ describe('ToolCallRenderer', () => {
       };
       updateToolCallResult(toolEl, toolCall);
 
-      const statusEl = parentEl.querySelector('.claudian-tool-status');
+      const statusEl = parentEl.querySelector('.dsh-tool-status');
       expect(statusEl?.hasClass('status-completed')).toBe(true);
     });
 
@@ -337,7 +337,7 @@ describe('ToolCallRenderer', () => {
       const toolEl = renderToolCall(parentEl, toolCall);
       updateToolCallResult(toolEl, toolCall);
 
-      const statusEl = parentEl.querySelector('.claudian-tool-status');
+      const statusEl = parentEl.querySelector('.dsh-tool-status');
       expect(statusEl?.hasClass('status-completed')).toBe(true);
     });
 
@@ -369,13 +369,13 @@ describe('ToolCallRenderer', () => {
         status: 'completed',
         input,
       }));
-      const content = toolEl.querySelector('.claudian-tool-content');
+      const content = toolEl.querySelector('.dsh-tool-content');
 
       expect(toolEl).toBeDefined();
-      expect(content?.hasClass('claudian-todo-list-container')).toBe(true);
-      expect(Array.from(content!.querySelectorAll('.claudian-todo-text'), el => el.textContent))
+      expect(content?.hasClass('dsh-todo-list-container')).toBe(true);
+      expect(Array.from(content!.querySelectorAll('.dsh-todo-text'), el => el.textContent))
         .toEqual(expectedTasks);
-      expect(content?.querySelector('.claudian-tool-result-item')?.textContent ?? null).toBe(expectedFallback);
+      expect(content?.querySelector('.dsh-tool-result-item')?.textContent ?? null).toBe(expectedFallback);
     });
   });
 });

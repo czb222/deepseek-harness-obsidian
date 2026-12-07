@@ -13,11 +13,11 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
-public static class ClaudianSessionToolRelay {
+public static class DshObsidianSessionToolRelay {
   public static int Run() {
-    var mode = Environment.GetEnvironmentVariable("CLAUDIAN_SESSION_TOOL_MODE");
-    if (mode == "probe") { Console.WriteLine("claudian-relay-ready"); return 0; }
-    var url = new Uri(Environment.GetEnvironmentVariable("CLAUDIAN_SESSION_TOOL_URL"));
+    var mode = Environment.GetEnvironmentVariable("DSH_OBSIDIAN_SESSION_TOOL_MODE");
+    if (mode == "probe") { Console.WriteLine("dsh-obsidian-relay-ready"); return 0; }
+    var url = new Uri(Environment.GetEnvironmentVariable("DSH_OBSIDIAN_SESSION_TOOL_URL"));
     if ((mode != "mcp" && mode != "call") || url.Scheme != "http" || url.Host != "127.0.0.1"
         || url.AbsolutePath != "/" + mode || url.Query != "" || url.Fragment != "" || url.UserInfo != "")
       return 1;
@@ -30,7 +30,7 @@ public static class ClaudianSessionToolRelay {
     using (var handler = new HttpClientHandler { AllowAutoRedirect = false, UseProxy = false })
     using (var client = new HttpClient(handler)) {
       client.Timeout = Timeout.InfiniteTimeSpan;
-      client.DefaultRequestHeaders.Add("X-Claudian-Route", Environment.GetEnvironmentVariable("CLAUDIAN_SESSION_TOOL_ROUTE"));
+      client.DefaultRequestHeaders.Add("X-DSH-Obsidian-Route", Environment.GetEnvironmentVariable("DSH_OBSIDIAN_SESSION_TOOL_ROUTE"));
       var failed = new TaskCompletionSource<bool>();
       var completed = new TaskCompletionSource<bool>();
       var outputLock = new object();
@@ -121,7 +121,7 @@ public static class ClaudianSessionToolRelay {
   }
 }
 '@
-exit ([ClaudianSessionToolRelay]::Run())
+exit ([DshObsidianSessionToolRelay]::Run())
 } catch {
   [Console]::Error.WriteLine('Windows PowerShell could not start the session tool relay.')
   exit 1

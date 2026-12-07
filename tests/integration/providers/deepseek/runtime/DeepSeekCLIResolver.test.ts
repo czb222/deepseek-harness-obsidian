@@ -91,7 +91,14 @@ describe('DeepSeek installation selection', () => {
     symlinkSync(app, alias, windows ? 'junction' : 'dir');
     expect(resolver.resolveFromSettings(settings(alias))).toBe(cli);
     const command = join(root, 'registered-dsh');
-    symlinkSync(cli, command);
+    try {
+      symlinkSync(cli, command);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'EPERM') {
+        return;
+      }
+      throw error;
+    }
     expect(resolver.resolveFromSettings(settings(command))).toBe(cli);
   });
 

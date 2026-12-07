@@ -75,7 +75,7 @@ describe('NavigationSidebar', () => {
       expect(disconnect).toHaveBeenCalledTimes(1);
       expect(removeScrollListener).toHaveBeenCalledWith('scroll', expect.any(Function));
       expect(removeDocumentListener).toHaveBeenCalledWith('click', expect.any(Function));
-      expect(parentEl.querySelector<HTMLElement>('.claudian-nav-sidebar')).toBeNull();
+      expect(parentEl.querySelector<HTMLElement>('.dsh-nav-sidebar')).toBeNull();
     });
 
 
@@ -91,7 +91,7 @@ describe('NavigationSidebar', () => {
         messagesEl
       );
 
-      const container = parentEl.querySelector<HTMLElement>('.claudian-nav-sidebar');
+      const container = parentEl.querySelector<HTMLElement>('.dsh-nav-sidebar');
       expect(container!.classList.contains('visible')).toBe(true);
     });
 
@@ -106,7 +106,7 @@ describe('NavigationSidebar', () => {
           messagesEl
         );
 
-        const container = parentEl.querySelector<HTMLElement>('.claudian-nav-sidebar');
+        const container = parentEl.querySelector<HTMLElement>('.dsh-nav-sidebar');
         expect(container!.classList.contains('visible')).toBe(false);
         Object.defineProperty(messagesEl, 'scrollHeight', { value: 1000, configurable: true });
         sidebar.updateVisibility();
@@ -135,7 +135,7 @@ describe('NavigationSidebar', () => {
         messagesEl
       );
 
-      const container = parentEl.querySelector<HTMLElement>('.claudian-nav-sidebar');
+      const container = parentEl.querySelector<HTMLElement>('.dsh-nav-sidebar');
       const topBtn = container!.querySelectorAll<HTMLElement>('button')[0];
       topBtn.click();
 
@@ -156,7 +156,7 @@ describe('NavigationSidebar', () => {
         messagesEl
       );
 
-      const container = parentEl.querySelector<HTMLElement>('.claudian-nav-sidebar');
+      const container = parentEl.querySelector<HTMLElement>('.dsh-nav-sidebar');
       const bottomBtn = container!.querySelectorAll<HTMLElement>('button')[4];
       bottomBtn.click();
 
@@ -168,13 +168,13 @@ describe('NavigationSidebar', () => {
 
   describe('previous/next message navigation', () => {
     function addUserMessage(el: HTMLElement, offset: number): HTMLElement {
-      const msg = el.createDiv({ cls: 'claudian-message claudian-message-user' });
+      const msg = el.createDiv({ cls: 'dsh-message dsh-message-user' });
       Object.defineProperty(msg, 'offsetTop', { value: offset, configurable: true });
       return msg;
     }
 
     function addAssistantMessage(el: HTMLElement, offset: number): HTMLElement {
-      const msg = el.createDiv({ cls: 'claudian-message claudian-message-assistant' });
+      const msg = el.createDiv({ cls: 'dsh-message dsh-message-assistant' });
       Object.defineProperty(msg, 'offsetTop', { value: offset, configurable: true });
       return msg;
     }
@@ -192,7 +192,7 @@ describe('NavigationSidebar', () => {
     }
 
     function getButtons(parent: HTMLElement) {
-      const container = parent.querySelector<HTMLElement>('.claudian-nav-sidebar')!;
+      const container = parent.querySelector<HTMLElement>('.dsh-nav-sidebar')!;
       return {
         prev: container!.querySelectorAll<HTMLElement>('button')[1],
         next: container!.querySelectorAll<HTMLElement>('button')[3],
@@ -324,7 +324,7 @@ describe('NavigationSidebar', () => {
       offset: number,
       tocTitle?: string
     ): HTMLElement {
-      const msg = el.createDiv({ cls: `claudian-message claudian-message-${role}` });
+      const msg = el.createDiv({ cls: `dsh-message dsh-message-${role}` });
       Object.defineProperty(msg, 'offsetTop', { value: offset, configurable: true });
       if (tocTitle) {
         msg.setAttribute('data-toc-title', tocTitle);
@@ -333,7 +333,7 @@ describe('NavigationSidebar', () => {
     }
 
     function getDirectoryButton(parent: HTMLElement): HTMLElement {
-      const container = parent.querySelector<HTMLElement>('.claudian-nav-sidebar')!;
+      const container = parent.querySelector<HTMLElement>('.dsh-nav-sidebar')!;
       return container!.querySelectorAll<HTMLElement>('button')[2];
     }
 
@@ -347,12 +347,12 @@ describe('NavigationSidebar', () => {
       );
 
       const directoryBtn = getDirectoryButton(parentEl);
-      expect(directoryBtn.classList.contains('claudian-hidden')).toBe(false);
+      expect(directoryBtn.classList.contains('dsh-hidden')).toBe(false);
 
       directoryBtn.click();
 
-      const popover = parentEl.querySelector<HTMLElement>('.claudian-nav-toc-popover');
-      const emptyState = parentEl.querySelector<HTMLElement>('.claudian-nav-toc-empty');
+      const popover = parentEl.querySelector<HTMLElement>('.dsh-nav-toc-popover');
+      const emptyState = parentEl.querySelector<HTMLElement>('.dsh-nav-toc-empty');
       expect(popover).not.toBeNull();
       expect(emptyState?.textContent).toBe('No user prompts in this conversation');
     });
@@ -362,7 +362,7 @@ describe('NavigationSidebar', () => {
       Object.defineProperty(messagesEl, 'clientHeight', { value: 500, configurable: true });
       const userMsg = addMessage(messagesEl, 'user', 0);
       userMsg.createDiv({
-        cls: 'claudian-message-content',
+        cls: 'dsh-message-content',
         text: 'Legacy prompt title\nsecond line',
       });
 
@@ -372,11 +372,11 @@ describe('NavigationSidebar', () => {
       );
 
       const directoryBtn = getDirectoryButton(parentEl);
-      expect(directoryBtn.classList.contains('claudian-hidden')).toBe(false);
+      expect(directoryBtn.classList.contains('dsh-hidden')).toBe(false);
 
       directoryBtn.click();
 
-      const items = parentEl.querySelectorAll<HTMLElement>('.claudian-nav-toc-item');
+      const items = parentEl.querySelectorAll<HTMLElement>('.dsh-nav-toc-item');
       expect(items).toHaveLength(1);
       expect(items[0].textContent).toBe('1. Legacy prompt title');
     });
@@ -385,12 +385,12 @@ describe('NavigationSidebar', () => {
       Object.defineProperty(messagesEl, 'scrollHeight', { value: 2000, configurable: true });
       Object.defineProperty(messagesEl, 'clientHeight', { value: 500, configurable: true });
       const userMsg = messagesEl.createDiv({
-        cls: 'claudian-message',
+        cls: 'dsh-message',
         attr: { 'data-role': 'user' },
       });
       Object.defineProperty(userMsg, 'offsetTop', { value: 120, configurable: true });
       userMsg.createDiv({
-        cls: 'claudian-message-content',
+        cls: 'dsh-message-content',
         text: 'Role based prompt',
       });
 
@@ -401,7 +401,7 @@ describe('NavigationSidebar', () => {
 
       getDirectoryButton(parentEl).click();
 
-      const items = parentEl.querySelectorAll<HTMLElement>('.claudian-nav-toc-item');
+      const items = parentEl.querySelectorAll<HTMLElement>('.dsh-nav-toc-item');
       expect(items).toHaveLength(1);
       expect(items[0].textContent).toBe('1. Role based prompt');
     });
@@ -419,8 +419,8 @@ describe('NavigationSidebar', () => {
       );
 
       getDirectoryButton(parentEl).click();
-      const items = parentEl.querySelectorAll<HTMLElement>('.claudian-nav-toc-item');
-      expect(parentEl.querySelector<HTMLElement>('.claudian-nav-toc-popover')).not.toBeNull();
+      const items = parentEl.querySelectorAll<HTMLElement>('.dsh-nav-toc-item');
+      expect(parentEl.querySelector<HTMLElement>('.dsh-nav-toc-popover')).not.toBeNull();
       expect(items).toHaveLength(2);
       expect(items[0].textContent).toBe('1. First prompt');
       expect(items[1].textContent).toBe('2. Second prompt');
@@ -429,7 +429,7 @@ describe('NavigationSidebar', () => {
       const lastCall = vi.mocked(messagesEl.scrollTo).mock.calls.map(call => call[0] as ScrollToOptions)[vi.mocked(messagesEl.scrollTo).mock.calls.map(call => call[0] as ScrollToOptions).length - 1];
       expect(lastCall.top).toBe(390);
       expect(lastCall.behavior).toBe('smooth');
-      expect(parentEl.querySelector<HTMLElement>('.claudian-nav-toc-popover')).toBeNull();
+      expect(parentEl.querySelector<HTMLElement>('.dsh-nav-toc-popover')).toBeNull();
     });
 
     it('should close the directory when the directory button is clicked again', () => {
@@ -444,10 +444,10 @@ describe('NavigationSidebar', () => {
 
       const directoryBtn = getDirectoryButton(parentEl);
       directoryBtn.click();
-      expect(parentEl.querySelector<HTMLElement>('.claudian-nav-toc-popover')).not.toBeNull();
+      expect(parentEl.querySelector<HTMLElement>('.dsh-nav-toc-popover')).not.toBeNull();
 
       directoryBtn.click();
-      expect(parentEl.querySelector<HTMLElement>('.claudian-nav-toc-popover')).toBeNull();
+      expect(parentEl.querySelector<HTMLElement>('.dsh-nav-toc-popover')).toBeNull();
     });
 
     it('should refresh an open directory when a user message is added', () => {
@@ -460,21 +460,21 @@ describe('NavigationSidebar', () => {
       );
 
       const directoryBtn = getDirectoryButton(parentEl);
-      expect(directoryBtn.classList.contains('claudian-hidden')).toBe(false);
+      expect(directoryBtn.classList.contains('dsh-hidden')).toBe(false);
 
       directoryBtn.click();
-      expect(parentEl.querySelector<HTMLElement>('.claudian-nav-toc-empty')?.textContent).toBe('No user prompts in this conversation');
+      expect(parentEl.querySelector<HTMLElement>('.dsh-nav-toc-empty')?.textContent).toBe('No user prompts in this conversation');
       const newUser = addMessage(messagesEl, 'user', 0, 'New prompt');
       mutationCallback?.([{
         type: 'childList', target: messagesEl, addedNodes: [newUser], removedNodes: [],
       } as unknown as MutationRecord], {} as MutationObserver);
       vi.advanceTimersByTime(16);
-      expect(parentEl.querySelector<HTMLElement>('.claudian-nav-toc-empty')).toBeNull();
-      const items = parentEl.querySelectorAll<HTMLElement>('.claudian-nav-toc-item');
+      expect(parentEl.querySelector<HTMLElement>('.dsh-nav-toc-empty')).toBeNull();
+      const items = parentEl.querySelectorAll<HTMLElement>('.dsh-nav-toc-item');
       expect(items).toHaveLength(1);
       expect(items[0].textContent).toBe('1. New prompt');
 
-      expect(directoryBtn.classList.contains('claudian-hidden')).toBe(false);
+      expect(directoryBtn.classList.contains('dsh-hidden')).toBe(false);
     });
 
     it('should refresh an open directory to an empty state when user messages are removed', () => {
@@ -489,7 +489,7 @@ describe('NavigationSidebar', () => {
 
       const directoryBtn = getDirectoryButton(parentEl);
       directoryBtn.click();
-      expect(parentEl.querySelector<HTMLElement>('.claudian-nav-toc-popover')).not.toBeNull();
+      expect(parentEl.querySelector<HTMLElement>('.dsh-nav-toc-popover')).not.toBeNull();
 
       messagesEl.empty();
       mutationCallback?.([
@@ -502,9 +502,9 @@ describe('NavigationSidebar', () => {
       ], {} as MutationObserver);
       vi.advanceTimersByTime(16);
 
-      const emptyState = parentEl.querySelector<HTMLElement>('.claudian-nav-toc-empty');
-      expect(directoryBtn.classList.contains('claudian-hidden')).toBe(false);
-      expect(parentEl.querySelector<HTMLElement>('.claudian-nav-toc-popover')).not.toBeNull();
+      const emptyState = parentEl.querySelector<HTMLElement>('.dsh-nav-toc-empty');
+      expect(directoryBtn.classList.contains('dsh-hidden')).toBe(false);
+      expect(parentEl.querySelector<HTMLElement>('.dsh-nav-toc-popover')).not.toBeNull();
       expect(emptyState?.textContent).toBe('No user prompts in this conversation');
     });
 
@@ -513,7 +513,7 @@ describe('NavigationSidebar', () => {
       Object.defineProperty(messagesEl, 'clientHeight', { value: 500, configurable: true });
       addMessage(messagesEl, 'user', 0, 'First prompt');
       const assistantMsg = addMessage(messagesEl, 'assistant', 120);
-      const assistantContent = assistantMsg.createDiv({ cls: 'claudian-message-content' });
+      const assistantContent = assistantMsg.createDiv({ cls: 'dsh-message-content' });
 
       sidebar = new NavigationSidebar(
         parentEl,
@@ -522,7 +522,7 @@ describe('NavigationSidebar', () => {
 
       const directoryBtn = getDirectoryButton(parentEl);
       directoryBtn.click();
-      const originalPopover = parentEl.querySelector<HTMLElement>('.claudian-nav-toc-popover');
+      const originalPopover = parentEl.querySelector<HTMLElement>('.dsh-nav-toc-popover');
       expect(originalPopover).not.toBeNull();
 
       const assistantChunk = assistantContent.createDiv({ text: 'Streaming response chunk' });
@@ -536,7 +536,7 @@ describe('NavigationSidebar', () => {
       ], {} as MutationObserver);
       vi.advanceTimersByTime(16);
 
-      expect(parentEl.querySelector<HTMLElement>('.claudian-nav-toc-popover')).toBe(originalPopover);
+      expect(parentEl.querySelector<HTMLElement>('.dsh-nav-toc-popover')).toBe(originalPopover);
     });
 
     it('should refresh an open directory when a user message toc title changes', () => {
@@ -550,7 +550,7 @@ describe('NavigationSidebar', () => {
       );
 
       getDirectoryButton(parentEl).click();
-      const originalPopover = parentEl.querySelector<HTMLElement>('.claudian-nav-toc-popover');
+      const originalPopover = parentEl.querySelector<HTMLElement>('.dsh-nav-toc-popover');
       expect(originalPopover).not.toBeNull();
 
       userMsg.setAttribute('data-toc-title', 'Updated prompt');
@@ -563,8 +563,8 @@ describe('NavigationSidebar', () => {
       ], {} as MutationObserver);
       vi.advanceTimersByTime(16);
 
-      const updatedPopover = parentEl.querySelector<HTMLElement>('.claudian-nav-toc-popover');
-      const items = parentEl.querySelectorAll<HTMLElement>('.claudian-nav-toc-item');
+      const updatedPopover = parentEl.querySelector<HTMLElement>('.dsh-nav-toc-popover');
+      const items = parentEl.querySelectorAll<HTMLElement>('.dsh-nav-toc-item');
       expect(updatedPopover).not.toBe(originalPopover);
       expect(items).toHaveLength(1);
       expect(items[0].textContent).toBe('1. Updated prompt');
@@ -578,11 +578,11 @@ describe('NavigationSidebar', () => {
         messagesEl
       );
 
-      expect(parentEl.querySelector<HTMLElement>('.claudian-nav-sidebar')).not.toBeNull();
+      expect(parentEl.querySelector<HTMLElement>('.dsh-nav-sidebar')).not.toBeNull();
 
       sidebar.destroy();
 
-      expect(parentEl.querySelector<HTMLElement>('.claudian-nav-sidebar')).toBeNull();
+      expect(parentEl.querySelector<HTMLElement>('.dsh-nav-sidebar')).toBeNull();
     });
   });
 });

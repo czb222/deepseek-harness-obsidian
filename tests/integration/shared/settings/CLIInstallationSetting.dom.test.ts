@@ -163,7 +163,7 @@ describe('CLI installation feedback', () => {
 describe('CLI installation environment updates', () => {
 
   it.each(['typing', 'snippet'] as const)('refreshes sibling provider cards after a shared PATH update via %s', async (method) => {
-    const root = document.body.createDiv({ cls: 'claudian-settings' });
+    const root = document.body.createDiv({ cls: 'dsh-settings' });
     const providers = root.createDiv();
     const general = root.createDiv();
     const { host: plugin } = await createProviderHostFixture({

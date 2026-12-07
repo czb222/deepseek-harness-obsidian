@@ -19,26 +19,26 @@ export interface QueueStripActions {
 export function renderQueueStrip(el: HTMLElement, view: QueueStripView | null, actions: QueueStripActions): void {
   el.empty();
   if (!view) {
-    el.removeClass('claudian-visible-flex');
-    el.addClass('claudian-hidden');
+    el.removeClass('dsh-visible-flex');
+    el.addClass('dsh-hidden');
     return;
   }
 
   el.createSpan({
-    cls: 'claudian-input-queue-strip-tag',
+    cls: 'dsh-input-queue-strip-tag',
     text: view.kind === 'steering' ? 'Steering' : 'Queued',
   });
   el.createSpan({
-    cls: 'claudian-queue-indicator-text',
+    cls: 'dsh-queue-indicator-text',
     text: formatQueuedMessagePreview(view.message),
   });
 
   if (view.kind === 'queued') {
-    const actionsEl = el.createDiv({ cls: 'claudian-queue-indicator-actions' });
+    const actionsEl = el.createDiv({ cls: 'dsh-queue-indicator-actions' });
 
     if (view.canSteer) {
       const steerButton = actionsEl.createEl('button', {
-        cls: 'claudian-queue-indicator-action',
+        cls: 'dsh-queue-indicator-action',
         text: STEER_NOW_LABEL,
       });
       steerButton.setAttribute('type', 'button');
@@ -58,8 +58,8 @@ export function renderQueueStrip(el: HTMLElement, view: QueueStripView | null, a
     });
   }
 
-  el.addClass('claudian-visible-flex');
-  el.removeClass('claudian-hidden');
+  el.addClass('dsh-visible-flex');
+  el.removeClass('dsh-hidden');
 }
 
 function formatQueuedMessagePreview(message: QueuedMessage): string {
@@ -75,7 +75,7 @@ function formatQueuedMessagePreview(message: QueuedMessage): string {
 
 function createIconButton(parentEl: HTMLElement, icon: string, label: string): HTMLElement {
   const button = parentEl.createEl('button', {
-    cls: 'claudian-queue-indicator-icon-action',
+    cls: 'dsh-queue-indicator-icon-action',
     attr: {
       'aria-label': label,
       type: 'button',

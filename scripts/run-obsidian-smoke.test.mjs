@@ -13,7 +13,7 @@ import { assertBuildTarget, parseArguments } from './run-obsidian-smoke.mjs';
 const script = fileURLToPath(new URL('./run-obsidian-smoke.mjs', import.meta.url));
 
 test('smoke build accepts only its fresh temporary vault and an env-free staged checkout', () => {
-  const root = mkdtempSync(path.join(realpathSync(tmpdir()), 'claudian-obsidian-smoke-'));
+  const root = mkdtempSync(path.join(realpathSync(tmpdir()), 'dsh-obsidian-smoke-'));
   const outside = mkdtempSync(path.join(realpathSync(tmpdir()), 'other-vault-'));
   try {
     const vault = path.join(root, 'vault');
@@ -56,23 +56,23 @@ test('argument errors and help finish without launching Obsidian', () => {
 
 test('bootstrap keeps manifests out of the scan until origin trust can be seeded', async () => {
   const { stagePluginBootstrap } = await import('./obsidian-smoke/bootstrap.mjs');
-  const root = mkdtempSync(path.join(realpathSync(tmpdir()), 'claudian-obsidian-smoke-'));
+  const root = mkdtempSync(path.join(realpathSync(tmpdir()), 'dsh-obsidian-smoke-'));
   try {
     const vault = path.join(root, 'vault');
     const plugins = path.join(vault, '.obsidian/plugins');
-    mkdirSync(path.join(plugins, 'claudian'), { recursive: true });
-    writeFileSync(path.join(plugins, 'claudian/manifest.json'), '{"id":"realclaudian"}');
+    mkdirSync(path.join(plugins, 'dsh'), { recursive: true });
+    writeFileSync(path.join(plugins, 'dsh/manifest.json'), '{"id":"deepseekharness"}');
     const staged = stagePluginBootstrap(vault, root);
     assert.equal(existsSync(plugins), false, 'Host must see no manifests before its localStorage key is set');
-    assert.equal(existsSync(path.join(staged, 'claudian/manifest.json')), true);
-    assert.deepEqual(JSON.parse(readFileSync(path.join(vault, '.obsidian/community-plugins.json'), 'utf8')), ['realclaudian', 'claudian-smoke-probe']);
+    assert.equal(existsSync(path.join(staged, 'dsh/manifest.json')), true);
+    assert.deepEqual(JSON.parse(readFileSync(path.join(vault, '.obsidian/community-plugins.json'), 'utf8')), ['deepseekharness', 'dsh-smoke-probe']);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
 // Windows does not deliver POSIX signals to Node handlers; the runner supports macOS only.
 for (const [signal, repeated] of [['SIGINT', false], ['SIGINT', true], ['SIGTERM', true]]) {
   test(`smoke cleanup survives ${repeated ? 'repeated' : 'one'} ${signal}`, { skip: process.platform === 'win32' }, async () => {
-    const root = mkdtempSync(path.join(tmpdir(), 'claudian-smoke-signal-test-'));
+    const root = mkdtempSync(path.join(tmpdir(), 'dsh-smoke-signal-test-'));
     const app = path.join(root, 'Fake.app');
     const observations = path.join(root, 'observations.jsonl');
     const childFile = path.join(root, 'signal-child.mjs');
@@ -149,7 +149,7 @@ for (const [signal, repeated] of [['SIGINT', false], ['SIGINT', true], ['SIGTERM
 }
 
 test('smoke sandbox protects the OS account home when HOME is overridden', { skip: process.platform === 'win32' }, () => {
-  const alternateHome = mkdtempSync(path.join(realpathSync(tmpdir()), 'claudian-smoke-home-'));
+  const alternateHome = mkdtempSync(path.join(realpathSync(tmpdir()), 'dsh-smoke-home-'));
   try {
     const result = spawnSync(process.execPath, [script, '--dry-run'], {
       encoding: 'utf8', env: { ...process.env, HOME: alternateHome },

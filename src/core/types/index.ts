@@ -23,7 +23,7 @@ export {
   type StreamChunk,
   type TurnStats,
   type UsageInfo,
-  VIEW_TYPE_CLAUDIAN,
+  VIEW_TYPE_DSH_CHAT,
 } from './chat';
 export {
   type ProjectCreateInput,
@@ -43,7 +43,7 @@ export { type ProviderId } from './provider';
 // Settings and command types
 export {
   type ApprovalDecision,
-  type ClaudianSettings,
+  type DshSettings,
   type EnvironmentScope,
   type EnvSnippet,
   type HostnameCLIPaths,

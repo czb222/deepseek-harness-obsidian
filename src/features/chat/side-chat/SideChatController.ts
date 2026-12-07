@@ -114,7 +114,7 @@ export class SideChatController {
       && detectSideChatCommand(this.#presentation?.getInputEl().value ?? '') !== null;
     if (isPreview === this.#previewActive) return;
     this.#previewActive = isPreview;
-    this.#presentation?.inputWrapperEl.toggleClass('claudian-input-side-chat-preview', isPreview);
+    this.#presentation?.inputWrapperEl.toggleClass('dsh-input-side-chat-preview', isPreview);
   }
 
   /**
@@ -374,11 +374,11 @@ export class SideChatController {
   }
 
   #teardownPanel(): void {
-    this.#presentation?.composerEl.removeClass('claudian-side-chat-prompt');
+    this.#presentation?.composerEl.removeClass('dsh-side-chat-prompt');
     this.#panel?.destroy();
     this.#panel = null;
     this.#previewActive = false;
-    this.#presentation?.inputWrapperEl.removeClass('claudian-input-side-chat-preview');
+    this.#presentation?.inputWrapperEl.removeClass('dsh-input-side-chat-preview');
   }
 
   #setExpanded(expanded: boolean): void {
@@ -395,10 +395,10 @@ export class SideChatController {
   #applyDestinationPresentation(destination: SideChatDestination): void {
     const isSide = destination === 'side';
     this.#runtime?.setPromptActive(isSide);
-    this.#presentation?.composerEl.toggleClass('claudian-side-chat-expanded', isSide);
+    this.#presentation?.composerEl.toggleClass('dsh-side-chat-expanded', isSide);
     this.#syncPromptPresentation();
     this.#previewActive = false;
-    this.#presentation?.inputWrapperEl.removeClass('claudian-input-side-chat-preview');
+    this.#presentation?.inputWrapperEl.removeClass('dsh-input-side-chat-preview');
 
     const inputEl = this.#presentation?.getInputEl();
     if (!inputEl) return;
@@ -413,7 +413,7 @@ export class SideChatController {
   }
 
   #syncPromptPresentation(): void {
-    this.#presentation?.composerEl.toggleClass('claudian-side-chat-prompt',
+    this.#presentation?.composerEl.toggleClass('dsh-side-chat-prompt',
       this.isExpanded && this.#runtime?.state.attention?.kind === 'action-required');
   }
 

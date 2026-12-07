@@ -7,7 +7,7 @@ import { t } from '@/i18n/i18n';
 import { AccessibleModal } from '@/shared/modals/AccessibleModal';
 import { AccessibleSetting } from '@/shared/settings/AccessibleSetting';
 
-const MEMORY_PATH_ERROR_ID = 'claudian-project-memory-path-error';
+const MEMORY_PATH_ERROR_ID = 'dsh-project-memory-path-error';
 
 export interface ProjectEditorOptions {
   /** The project being edited; null creates one. */
@@ -39,7 +39,7 @@ export class ProjectEditorModal extends AccessibleModal {
   onOpen(): void {
     const { project } = this.options;
     this.setTitle(project ? t('chat.projects.editor.titleEdit') : t('chat.projects.editor.titleNew'));
-    this.modalEl.addClass('claudian-project-modal');
+    this.modalEl.addClass('dsh-project-modal');
 
     const nameSetting = new AccessibleSetting(this.contentEl)
       .setName(t('chat.projects.editor.name'))
@@ -62,7 +62,7 @@ export class ProjectEditorModal extends AccessibleModal {
         });
       });
     // The icon sits before the name it marks, as in the session manager.
-    nameSetting.settingEl.addClass('claudian-project-name-setting');
+    nameSetting.settingEl.addClass('dsh-project-name-setting');
     this.iconPicker = new ProjectIconPicker(nameSetting.controlEl, { keymap: this.app.keymap, value: project?.icon });
     nameSetting.controlEl.prepend(this.iconPicker.el);
 
@@ -70,7 +70,7 @@ export class ProjectEditorModal extends AccessibleModal {
       .setName(t('chat.projects.editor.instructions'))
       .setDesc(t('chat.projects.editor.instructionsDesc'));
     this.instructionsArea = this.contentEl.createEl('textarea', {
-      cls: 'claudian-project-instructions',
+      cls: 'dsh-project-instructions',
       attr: { rows: '10', 'aria-label': t('chat.projects.editor.instructions') },
     });
     this.instructionsArea.value = project?.instructions ?? '';
@@ -94,11 +94,11 @@ export class ProjectEditorModal extends AccessibleModal {
           void this.save();
         });
       });
-    memoryPathSetting.settingEl.addClass('claudian-project-memory-setting');
+    memoryPathSetting.settingEl.addClass('dsh-project-memory-setting');
     const { openMemory } = this.options;
     if (project && openMemory) {
       const openButton = memoryPathSetting.controlEl.createEl('button', {
-        cls: 'claudian-project-memory-open',
+        cls: 'dsh-project-memory-open',
         text: t('chat.projects.editor.openMemory'),
         attr: { type: 'button' },
       });
@@ -108,19 +108,19 @@ export class ProjectEditorModal extends AccessibleModal {
       });
     }
     this.memoryPathError = memoryPathSetting.controlEl.createDiv({
-      cls: 'claudian-setting-validation claudian-setting-validation-error claudian-hidden',
+      cls: 'dsh-setting-validation dsh-setting-validation-error dsh-hidden',
       attr: { id: MEMORY_PATH_ERROR_ID },
     });
 
-    const actions = this.contentEl.createDiv({ cls: 'claudian-project-modal-actions' });
+    const actions = this.contentEl.createDiv({ cls: 'dsh-project-modal-actions' });
     const cancelButton = actions.createEl('button', {
-      cls: 'claudian-cancel-btn',
+      cls: 'dsh-cancel-btn',
       text: t('common.cancel'),
       attr: { type: 'button' },
     });
     cancelButton.addEventListener('click', () => this.close());
     this.saveButton = actions.createEl('button', {
-      cls: 'claudian-save-btn mod-cta',
+      cls: 'dsh-save-btn mod-cta',
       text: t('common.save'),
       attr: { type: 'button' },
     });
@@ -167,7 +167,7 @@ export class ProjectEditorModal extends AccessibleModal {
 
   /** Shows the message on the memory path field, or clears it with null. */
   private showMemoryPathError(message: string | null): void {
-    this.memoryPathError.toggleClass('claudian-hidden', message === null);
+    this.memoryPathError.toggleClass('dsh-hidden', message === null);
     this.memoryPathError.setText(message ?? '');
     if (message !== null) {
       this.memoryPathError.setAttribute('role', 'alert');

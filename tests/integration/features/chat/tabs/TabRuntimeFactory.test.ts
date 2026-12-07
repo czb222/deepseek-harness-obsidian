@@ -3,7 +3,7 @@ import { FakeSession, requestedScope } from '@test/helpers/ChatExecutionHarness'
 import { holdResponse } from '@test/helpers/ConversationPorts';
 import { createChatFeatureHost } from '@test/helpers/features/chat/ChatFeatureHostFixture';
 import { registerChatTestProvider } from '@test/helpers/features/chat/ChatProviderFixture';
-import { createClaudianView } from '@test/helpers/features/chat/ClaudianViewHarness';
+import { createDshChatView } from '@test/helpers/features/chat/DshChatViewHarness';
 import { createProjectsFake, projectRecord } from '@test/helpers/features/chat/ProjectsFake';
 import { createSessionBrowserHost } from '@test/helpers/features/chat/SessionBrowserTestHarness';
 import { fireEvent } from '@testing-library/dom';
@@ -240,7 +240,7 @@ function createConversation(): Conversation {
 }
 
 function browseProvider(tab: { dom: { inputWrapper: HTMLElement } }, providerId: string): void {
-  const tabs = Array.from([...tab.dom.inputWrapper.querySelectorAll<HTMLElement>('.claudian-model-provider-tab')]) as HTMLElement[];
+  const tabs = Array.from([...tab.dom.inputWrapper.querySelectorAll<HTMLElement>('.dsh-model-provider-tab')]) as HTMLElement[];
   tabs.find(item => item.dataset.provider === providerId)?.click();
 }
 
@@ -323,7 +323,7 @@ describe('Tab provider execution ownership', () => {
       getConversationSync: vi.fn(() => cached),
     });
     const manager = createTabManager(plugin);
-    const view = await createClaudianView({ host: plugin, tabManager: manager });
+    const view = await createDshChatView({ host: plugin, tabManager: manager });
     const { store } = await createSessionBrowserHost();
     const lifecycle = new ConversationLifecycle({
       sessions: plugin.sessionRuntimes,
@@ -355,7 +355,7 @@ describe('Tab provider execution ownership', () => {
       renameConversation: vi.fn().mockResolvedValue(undefined),
     });
     const manager = createTabManager(plugin);
-    const view = await createClaudianView({ host: plugin, tabManager: manager });
+    const view = await createDshChatView({ host: plugin, tabManager: manager });
     const { store } = await createSessionBrowserHost();
     const lifecycle = new ConversationLifecycle({
       sessions: plugin.sessionRuntimes,
@@ -582,7 +582,7 @@ describe('Tab provider execution ownership', () => {
     tab.dom.messagesEl.scrollTo = vi.fn();
 
     const bottomButton = tab.dom.messagesWrapperEl.querySelector<HTMLElement>(
-      '.claudian-nav-btn-bottom',
+      '.dsh-nav-btn-bottom',
     )!;
     bottomButton?.click();
 
@@ -600,19 +600,19 @@ describe('Tab provider execution ownership', () => {
 
     expect(tab.state.autoScrollEnabled).toBe(true);
 
-    const sidebar = tab.dom.messagesWrapperEl.querySelector<HTMLElement>('.claudian-nav-sidebar')!;
+    const sidebar = tab.dom.messagesWrapperEl.querySelector<HTMLElement>('.dsh-nav-sidebar')!;
     for (const buttonIndex of [0, 1, 3]) {
       bottomButton?.click();
       sidebar?.querySelectorAll<HTMLElement>('button')[buttonIndex]?.click();
       expect(tab.state.autoScrollEnabled).toBe(false);
     }
 
-    const userMessage = tab.dom.messagesEl.createDiv({ cls: 'claudian-message-user' });
+    const userMessage = tab.dom.messagesEl.createDiv({ cls: 'dsh-message-user' });
     userMessage.setAttribute('data-toc-title', 'Prompt');
     const messageControl = userMessage.createEl('button');
     bottomButton?.click();
     sidebar?.querySelectorAll<HTMLElement>('button')[2]?.click();
-    tab.dom.messagesWrapperEl.querySelector<HTMLElement>('.claudian-nav-toc-item')?.click();
+    tab.dom.messagesWrapperEl.querySelector<HTMLElement>('.dsh-nav-toc-item')?.click();
     expect(tab.state.autoScrollEnabled).toBe(false);
 
     bottomButton?.click();
@@ -734,7 +734,7 @@ describe('Tab provider execution ownership', () => {
     tab.state.autoScrollEnabled = false;
     tab.dom.messagesEl.scrollTo = vi.fn();
 
-    tab.dom.messagesWrapperEl.querySelector<HTMLElement>('.claudian-nav-btn-bottom')?.click();
+    tab.dom.messagesWrapperEl.querySelector<HTMLElement>('.dsh-nav-btn-bottom')?.click();
 
     expect(tab.state.autoScrollEnabled).toBe(false);
   });
@@ -829,7 +829,7 @@ describe('Tab provider execution ownership', () => {
       tab.state.autoScrollEnabled = false;
 
       fireEvent.scroll(tab.dom.messagesEl);
-      tab.dom.messagesWrapperEl.querySelector<HTMLElement>('.claudian-nav-btn-top')?.click();
+      tab.dom.messagesWrapperEl.querySelector<HTMLElement>('.dsh-nav-btn-top')?.click();
       fireEvent.wheel(tab.dom.messagesEl, {deltaY: 120});
       vi.advanceTimersByTime(150);
 
@@ -1234,7 +1234,7 @@ describe('Tab provider execution ownership', () => {
     expect(reopened.getActiveTab()?.providerId).toBeNull();
     expect(ensureInitialized).not.toHaveBeenCalled();
     const active = reopened.getActiveTab()!;
-    const option = Array.from([...active.dom.inputWrapper.querySelectorAll<HTMLElement>('.claudian-model-option')])
+    const option = Array.from([...active.dom.inputWrapper.querySelectorAll<HTMLElement>('.dsh-model-option')])
       .find(el => Array.from(el.children).some(child => child.textContent === 'Claude Default')) as HTMLElement;
     expect(option).toBeDefined();
     option.click();
@@ -1286,7 +1286,7 @@ describe('Tab provider execution ownership', () => {
     });
     const modelOptions = Array.from(
       [...tab.dom.inputWrapper.querySelectorAll<HTMLElement>(
-        '.claudian-model-option',
+        '.dsh-model-option',
       )] as HTMLElement[],
     );
     const alternate = modelOptions.find(option =>
@@ -1316,7 +1316,7 @@ describe('Tab provider execution ownership', () => {
       });
       const modelOptions = Array.from(
         [...tab.dom.inputWrapper.querySelectorAll<HTMLElement>(
-          '.claudian-model-option',
+          '.dsh-model-option',
         )] as HTMLElement[],
       );
       const codex = modelOptions.find(option =>
@@ -1351,7 +1351,7 @@ describe('Tab provider execution ownership', () => {
       browseProvider(tab, 'codex');
       const modelOptions = Array.from(
         [...tab.dom.inputWrapper.querySelectorAll<HTMLElement>(
-          '.claudian-model-option',
+          '.dsh-model-option',
         )] as HTMLElement[],
       );
       const codex = modelOptions.find(option =>
@@ -1390,7 +1390,7 @@ describe('Tab provider execution ownership', () => {
     const tab = await createTestTab({ plugin, containerEl: document.createElement('div') });
     const modelOptions = Array.from(
       [...tab.dom.inputWrapper.querySelectorAll<HTMLElement>(
-        '.claudian-model-option',
+        '.dsh-model-option',
       )] as HTMLElement[],
     );
     const alternate = modelOptions.find(option =>
@@ -1426,7 +1426,7 @@ describe('Tab provider execution ownership', () => {
       browseProvider(tab, 'codex');
       const modelOptions = Array.from(
         [...tab.dom.inputWrapper.querySelectorAll<HTMLElement>(
-          '.claudian-model-option',
+          '.dsh-model-option',
         )] as HTMLElement[],
       );
       const first = modelOptions.find(option =>
@@ -1464,7 +1464,7 @@ describe('Tab provider execution ownership', () => {
     });
     const modelOptions = Array.from(
       [...tab.dom.inputWrapper.querySelectorAll<HTMLElement>(
-        '.claudian-model-option',
+        '.dsh-model-option',
       )] as HTMLElement[],
     );
     const alternate = modelOptions.find(option =>
@@ -1507,7 +1507,7 @@ describe('Tab provider execution ownership', () => {
     });
     const modelOptions = Array.from(
       [...tab.dom.inputWrapper.querySelectorAll<HTMLElement>(
-        '.claudian-model-option',
+        '.dsh-model-option',
       )] as HTMLElement[],
     );
     const alternate = modelOptions.find(option =>
@@ -1540,7 +1540,7 @@ describe('Tab provider execution ownership', () => {
     });
     const modelOptions = Array.from(
       [...tab.dom.inputWrapper.querySelectorAll<HTMLElement>(
-        '.claudian-model-option',
+        '.dsh-model-option',
       )] as HTMLElement[],
     );
     const alternate = modelOptions.find(option =>
@@ -1738,7 +1738,7 @@ describe('Tab provider execution ownership', () => {
     selectionController['updateIndicator']();
 
     const removeButton = tab.dom.contextRowEl.querySelector<HTMLElement>(
-      '.claudian-context-chip-remove',
+      '.dsh-context-chip-remove',
     )!;
     fireEvent.click(removeButton);
 

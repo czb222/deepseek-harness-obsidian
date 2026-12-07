@@ -47,8 +47,8 @@ export class ModelSelector {
   ) {
     this.callbacks = callbacks;
     this.menu = new ToolbarMenu(parentEl, {
-      anchorCls: 'claudian-toolbar-chip-anchor--model claudian-model-selector',
-      buttonCls: 'claudian-model-btn',
+      anchorCls: 'dsh-toolbar-chip-anchor--model dsh-model-selector',
+      buttonCls: 'dsh-model-btn',
       menuLabel: 'Model options',
       popupRole: 'dialog',
       closeOnSelect: false,
@@ -61,17 +61,17 @@ export class ModelSelector {
         for (const refresh of this.partRefreshers) refresh();
       },
     });
-    this.menu.menuEl.addClass('claudian-model-popover');
-    this.iconSlotEl = this.menu.createChipPart('claudian-toolbar-chip-icon');
-    this.labelEl = this.menu.createChipPart('claudian-toolbar-chip-primary claudian-model-label');
+    this.menu.menuEl.addClass('dsh-model-popover');
+    this.iconSlotEl = this.menu.createChipPart('dsh-toolbar-chip-icon');
+    this.labelEl = this.menu.createChipPart('dsh-toolbar-chip-primary dsh-model-label');
     this.providersEl = this.menu.menuEl.createDiv({
-      cls: 'claudian-model-column claudian-model-providers',
+      cls: 'dsh-model-column dsh-model-providers',
       attr: { role: 'tablist', 'aria-label': 'Provider', 'aria-orientation': 'vertical' },
     });
     this.optionsEl = this.menu.menuEl.createDiv({
-      cls: 'claudian-model-column claudian-model-options',
+      cls: 'dsh-model-column dsh-model-options',
     });
-    this.partsEl = this.menu.menuEl.createDiv({ cls: 'claudian-model-column claudian-model-parts claudian-hidden' });
+    this.partsEl = this.menu.menuEl.createDiv({ cls: 'dsh-model-column dsh-model-parts dsh-hidden' });
     this.updateDisplay();
     this.renderOptions();
   }
@@ -80,15 +80,15 @@ export class ModelSelector {
   attachPart(key: string, chipCls: string, refresh: () => void): ModelMenuPart {
     this.partRefreshers.push(refresh);
     this.partDescriptions.set(key, null);
-    const sectionEl = this.partsEl.createDiv({ cls: 'claudian-toolbar-popover-section claudian-hidden' });
+    const sectionEl = this.partsEl.createDiv({ cls: 'dsh-toolbar-popover-section dsh-hidden' });
     return {
       chipEl: this.menu.createChipPart(chipCls),
       sectionEl,
       menu: this.menu,
       showSection: (visible) => {
-        sectionEl.toggleClass('claudian-hidden', !visible);
-        const anyVisible = Array.from(this.partsEl.children).some(el => !el.hasClass('claudian-hidden'));
-        this.partsEl.toggleClass('claudian-hidden', !anyVisible);
+        sectionEl.toggleClass('dsh-hidden', !visible);
+        const anyVisible = Array.from(this.partsEl.children).some(el => !el.hasClass('dsh-hidden'));
+        this.partsEl.toggleClass('dsh-hidden', !anyVisible);
       },
       describe: (text) => {
         this.partDescriptions.set(key, text);
@@ -128,7 +128,7 @@ export class ModelSelector {
     this.iconSlotEl.empty();
     if (icon) {
       createProviderIconSvg(icon, {
-        className: 'claudian-model-provider-icon',
+        className: 'dsh-model-provider-icon',
         height: 12,
         parent: this.iconSlotEl,
         width: 12,
@@ -161,10 +161,10 @@ export class ModelSelector {
 
     this.optionsEl.empty();
     const headingId = nextToolbarId('heading');
-    this.optionsEl.createDiv({ cls: 'claudian-toolbar-popover-heading', text: 'Model', attr: { id: headingId } });
+    this.optionsEl.createDiv({ cls: 'dsh-toolbar-popover-heading', text: 'Model', attr: { id: headingId } });
     if (!models.length) {
       this.optionsEl.createDiv({
-        cls: 'claudian-toolbar-popover-empty',
+        cls: 'dsh-toolbar-popover-empty',
         text: 'No models available. Check provider settings and refresh the model list if discovery failed.',
         attr: { role: 'status' },
       });
@@ -172,7 +172,7 @@ export class ModelSelector {
 
     const listEl = models.length
       ? this.optionsEl.createDiv({
-        cls: 'claudian-model-list',
+        cls: 'dsh-model-list',
         attr: { id: this.listId, role: 'listbox', 'aria-labelledby': headingId },
       })
       : null;
@@ -185,11 +185,11 @@ export class ModelSelector {
       if (model.group && model.group !== lastGroup) {
         const groupHeadingId = nextToolbarId('heading');
         groupEl = listEl.createDiv({
-          cls: 'claudian-toolbar-popover-group',
+          cls: 'dsh-toolbar-popover-group',
           attr: { role: 'group', 'aria-labelledby': groupHeadingId },
         });
         groupEl.createDiv({
-          cls: 'claudian-toolbar-popover-heading claudian-model-group',
+          cls: 'dsh-toolbar-popover-heading dsh-model-group',
           text: model.group,
           attr: { id: groupHeadingId },
         });
@@ -205,7 +205,7 @@ export class ModelSelector {
         tabbable: hasSelection ? selected : index === 0,
         label: model.label,
         detail: model.description,
-        cls: 'claudian-model-option',
+        cls: 'dsh-model-option',
         title: model.description,
         showCheck: true,
         onSelect: () => {
@@ -217,7 +217,7 @@ export class ModelSelector {
         },
       });
       // The model's name is the option's name; its title already carries the description.
-      itemEl.querySelector('.claudian-toolbar-popover-option-detail')?.setAttribute('aria-hidden', 'true');
+      itemEl.querySelector('.dsh-toolbar-popover-option-detail')?.setAttribute('aria-hidden', 'true');
     }
     this.menu.restoreFocus();
   }
@@ -229,7 +229,7 @@ export class ModelSelector {
   #setShowsCurrentModel(shows: boolean): void {
     if (shows) this.partsEl.removeAttribute('inert');
     else this.partsEl.setAttribute('inert', '');
-    this.partsEl.toggleClass('claudian-model-parts--inert', !shows);
+    this.partsEl.toggleClass('dsh-model-parts--inert', !shows);
     if (shows === this.#showsCurrentModel) return;
     this.#showsCurrentModel = shows;
     for (const refresh of this.partRefreshers) refresh();
@@ -238,7 +238,7 @@ export class ModelSelector {
   /** One icon tab per provider, each named by its provider's display name. */
   #renderProviders(providers: ReadonlyMap<string, ProviderUIOption>): void {
     this.providersEl.empty();
-    this.providersEl.toggleClass('claudian-hidden', providers.size === 0);
+    this.providersEl.toggleClass('dsh-hidden', providers.size === 0);
     for (const [providerId, model] of providers) {
       const selected = providerId === this.#browsedProviderId;
       const name = model.providerLabel ?? providerId;
@@ -248,7 +248,7 @@ export class ModelSelector {
         checked: selected,
         tabbable: selected,
         label: name,
-        cls: 'claudian-model-provider-tab',
+        cls: 'dsh-model-provider-tab',
         title: name,
         onSelect: () => {
           if (this.#browsedProviderId === providerId) return;
@@ -261,11 +261,11 @@ export class ModelSelector {
       tabEl.setAttribute('aria-label', name);
       tabEl.setAttribute('aria-controls', this.listId);
       tabEl.dataset.provider = providerId;
-      const iconEl = tabEl.createSpan({ cls: 'claudian-model-provider-tile' });
+      const iconEl = tabEl.createSpan({ cls: 'dsh-model-provider-tile' });
       const icon = model.providerIcon ?? this.callbacks.getUIConfig().getProviderIcon?.();
       if (icon) {
         createProviderIconSvg(icon, {
-          className: 'claudian-model-provider-icon',
+          className: 'dsh-model-provider-icon',
           height: 13,
           parent: iconEl,
           width: 13,

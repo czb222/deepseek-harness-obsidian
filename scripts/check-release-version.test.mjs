@@ -49,7 +49,7 @@ for (const [tag, status, stderr] of [
   ['1.2.3\n', 1, 'Invalid or missing release tag: "1.2.3\\n"\n'],
 ]) {
   test(`CLI validates aligned release version ${tag}`, () => {
-    const root = realpathSync.native(mkdtempSync(path.join(tmpdir(), 'claudian-release-version-')));
+    const root = realpathSync.native(mkdtempSync(path.join(tmpdir(), 'dsh-release-version-')));
     try {
       mkdirSync(path.join(root, 'scripts'));
       const script = path.join(root, 'scripts/check-release-version.mjs');

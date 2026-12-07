@@ -4,7 +4,7 @@ import '@/providers';
 import { axe } from '@test/helpers/accessibility';
 import { deferred } from '@test/helpers/ChatInputHarness';
 import { claudeCatalogFixture } from '@test/helpers/claudeModels';
-import { DEFAULT_CLAUDIAN_SETTINGS } from '@test/helpers/defaultSettings';
+import { DEFAULT_DSH_SETTINGS } from '@test/helpers/defaultSettings';
 import { triggerResize } from '@test/helpers/dom/ResizeObserver';
 import { createChatFeatureHost } from '@test/helpers/features/chat/ChatFeatureHostFixture';
 import { createProjectsFake, projectRecord } from '@test/helpers/features/chat/ProjectsFake';
@@ -17,7 +17,7 @@ import type { Mock } from 'vitest';
 
 import { ProviderRegistry } from '@/core/providers/ProviderRegistry';
 import { ProviderWorkspaceRegistry } from '@/core/providers/ProviderWorkspaceRegistry';
-import type { ClaudianSettings, Conversation, ConversationMutablePatch } from '@/core/types';
+import type { Conversation, ConversationMutablePatch,DshSettings } from '@/core/types';
 import { getChatSettingsSnapshot } from '@/features/chat/ChatSettings';
 import { SessionMessagingService } from '@/features/chat/session-messaging/SessionMessagingService';
 import { getSessionSettingsSnapshot, updateSessionProviderSettings, updateSessionReasoning } from '@/features/chat/sessions/sessionSettings';
@@ -34,7 +34,7 @@ async function setup(poolOptions: RuntimePoolFixtureOptions = {}) {
   const backend = new FakeSideBackend();
   vi.spyOn(ProviderRegistry, 'createExecutionBackend').mockReturnValue(backend);
   ProviderWorkspaceRegistry.setServices('claude', {});
-  const settings: ClaudianSettings = Object.assign(structuredClone(DEFAULT_CLAUDIAN_SETTINGS), {
+  const settings: DshSettings = Object.assign(structuredClone(DEFAULT_DSH_SETTINGS), {
     model: 'claude-sonnet-4-5', permissionMode: 'normal', effortLevel: 'high', excludedTags: [],
     providerConfigs: { claude: claudeCatalogFixture(['claude-sonnet-4-5'], ['low', 'high']) },
   });
@@ -589,7 +589,7 @@ it('keeps an external change unabsorbed when a send fails before reaching the pr
   s.continueElsewhere();
   const readConversation = vi.mocked(s.h.plugin.getConversationById).getMockImplementation()!;
   vi.mocked(s.h.plugin.getConversationById).mockImplementation(async id => id === 'conv-1-missing' ? null : readConversation(id));
-  s.first.controllers.drafts.restore('main', { content: 'Compare with @[Missing](claudian-session:conv-1-missing)' });
+  s.first.controllers.drafts.restore('main', { content: 'Compare with @[Missing](dsh-session:conv-1-missing)' });
   await s.first.controllers.inputController.sendMessage();
   expect(s.provider.requests).toHaveLength(0);
   await s.detach();
@@ -612,7 +612,7 @@ it('keeps an external change unabsorbed when the check at work start cannot read
   vi.mocked(s.h.plugin.getConversationById).mockImplementation(async id => id === 'conv-1-missing' ? null : readConversation(id));
   // Only the read when the send starts cannot answer; a later read sees the external revision.
   native.unreadableReads = 1;
-  s.first.controllers.drafts.restore('main', { content: 'Compare with @[Missing](claudian-session:conv-1-missing)' });
+  s.first.controllers.drafts.restore('main', { content: 'Compare with @[Missing](dsh-session:conv-1-missing)' });
   await s.first.controllers.inputController.sendMessage();
   await waitFor(() => expect(s.reads.at(-1)).toBeNull());
   expect(s.provider.requests).toHaveLength(0);
@@ -867,7 +867,7 @@ it.each([
 it('opens a reattached conversation at its latest message after rendering it in a hidden presentation', async () => {
   // Browser geometry: a transcript inside a hidden tab has no box and ignores scroll writes.
   const scrollTops = new WeakMap<Element, number>();
-  const isLaidOut = (el: Element) => !el.closest('.claudian-hidden');
+  const isLaidOut = (el: Element) => !el.closest('.dsh-hidden');
   vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(function (this: HTMLElement) {
     return isLaidOut(this) ? 400 : 0;
   });
@@ -912,7 +912,7 @@ it('lists every prompt of a long transcript in the directory, including prompts 
   expect(view.getByRole('button', { name: 'Show earlier messages' })).toBeTruthy();
 
   fireEvent.click(view.getByRole('button', { name: 'Conversation directory' }));
-  const entries = view.getAllByRole('button').filter(button => button.classList.contains('claudian-nav-toc-item'));
+  const entries = view.getAllByRole('button').filter(button => button.classList.contains('dsh-nav-toc-item'));
   expect(entries.map(entry => entry.textContent)).toEqual(Array.from({ length: 30 }, (_, index) => `${index + 1}. Prompt ${index}`));
   expect(view.getByRole('button', { name: 'Show earlier messages' })).toBeTruthy();
   expect(within(tab.dom.messagesEl).queryByText('Prompt 0')).toBeNull();
@@ -1017,7 +1017,7 @@ it('retains failed queued reference preparation as session recovery after its ta
   await waitFor(() => expect(h.backend.sessions[0]?.requests).toHaveLength(1));
   const reference = deferred<Conversation | null>();
   vi.mocked(h.plugin.getConversationById).mockImplementationOnce(() => reference.promise);
-  const original = '@[Reference](claudian-session:conv-1-source)';
+  const original = '@[Reference](dsh-session:conv-1-source)';
   first.controllers.drafts.restore('main', { content: original });
   const preparing = first.controllers.inputController.sendMessage();
   await waitFor(() => expect(h.plugin.getConversationById).toHaveBeenCalledWith('conv-1-source'));
@@ -1048,11 +1048,11 @@ it('preserves raw drafts when multiple reference preparations recover after deta
   vi.mocked(h.plugin.getConversationById)
     .mockImplementationOnce(() => reference.promise)
     .mockResolvedValueOnce(null);
-  const firstDraft = '    keepIndented()\n\n@[First](claudian-session:conv-1-source)  \n';
+  const firstDraft = '    keepIndented()\n\n@[First](dsh-session:conv-1-source)  \n';
   first.controllers.drafts.restore('main', { content: firstDraft });
   const preparingFirst = first.controllers.inputController.sendMessage();
   await waitFor(() => expect(h.plugin.getConversationById).toHaveBeenCalledWith('conv-1-source'));
-  const secondDraft = '@[Second](claudian-session:conv-2-source)';
+  const secondDraft = '@[Second](dsh-session:conv-2-source)';
   first.controllers.drafts.restore('main', { content: secondDraft });
   const preparingSecond = first.controllers.inputController.sendMessage();
   await destroyTab(first);
@@ -1194,7 +1194,7 @@ it.each([false, true])('keeps completed detached work unread until its transcrip
       messages: [{ id: 'reference', role: 'user', content: 'Reference text', timestamp: testDate().getTime() }],
     } as Conversation);
   }
-  first.controllers.drafts.restore('main', { content: hasReference ? 'Read @[Reference](claudian-session:conv-1-source)' : 'Read later' });
+  first.controllers.drafts.restore('main', { content: hasReference ? 'Read @[Reference](dsh-session:conv-1-source)' : 'Read later' });
   const sending = first.controllers.inputController.sendMessage();
   await waitFor(() => expect(h.backend.sessions[0]?.requests).toHaveLength(1));
   const runtime = first.session.runtime;

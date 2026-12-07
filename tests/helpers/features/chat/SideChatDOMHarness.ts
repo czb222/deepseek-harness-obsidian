@@ -21,7 +21,7 @@ import { getSessionSelectedModel } from '@/features/chat/sessions/sessionSetting
 import { SideChatController } from '@/features/chat/side-chat/SideChatController';
 import { destroyTab } from '@/features/chat/tabs/TabLifecycle';
 import { createTabRuntime } from '@/features/chat/tabs/TabRuntimeFactory';
-import { claudeProviderRegistration } from '@/providers/claude/registration';
+import { deepseekProviderRegistration } from '@/providers/deepseek/registration';
 import { VaultMentionDataProvider } from '@/shared/mention/VaultMentionDataProvider';
 
 const cleanups: Array<() => Promise<void>> = [];
@@ -47,18 +47,18 @@ export async function createHarness(options: {
 } = {}) {
   const backend = new FakeSideBackend();
   const forkState = { forkSource: { resumeAt: 'checkpoint-1', sessionId: 'main-session' } };
-  ProviderRegistry.register('claude', {
-    ...claudeProviderRegistration,
+  ProviderRegistry.register('deepseek', {
+    ...deepseekProviderRegistration,
     formatQuestionReply: options.formatQuestionReply,
     resolveExecutionWorkingDirectory: options.resolveExecutionWorkingDirectory,
-    capabilities: { ...claudeProviderRegistration.capabilities, providerId: 'claude', supportsFork: options.supportsFork ?? true, supportsEphemeralSessions: true, supportsEphemeralFork: options.supportsEphemeralFork, supportsForkDuringTurn: options.supportsForkDuringTurn },
-    modelPolicy: ProviderRegistry.getModelPolicy('claude'),
-    chatUIConfig: ProviderRegistry.getChatUIConfig('claude'),
+    capabilities: { ...deepseekProviderRegistration.capabilities, providerId: 'deepseek', supportsFork: options.supportsFork ?? true, supportsEphemeralSessions: true, supportsEphemeralFork: options.supportsEphemeralFork, supportsForkDuringTurn: options.supportsForkDuringTurn },
+    modelPolicy: ProviderRegistry.getModelPolicy('deepseek'),
+    chatUIConfig: ProviderRegistry.getChatUIConfig('deepseek'),
     createExecutionBackend: () => backend,
     subagentAdapter: options.subagentAdapter,
-    taskResultInterpreter: options.taskResultInterpreter ?? claudeProviderRegistration.taskResultInterpreter,
+    taskResultInterpreter: options.taskResultInterpreter ?? deepseekProviderRegistration.taskResultInterpreter,
     historyService: {
-      ...claudeProviderRegistration.historyService,
+      ...deepseekProviderRegistration.historyService,
       buildForkProviderState: options.buildForkProviderState ?? (() => forkState),
       hydrateConversationHistory: async () => ({}),
       isPendingForkConversation: () => false,
@@ -68,11 +68,11 @@ export async function createHarness(options: {
   });
 
   const composerEl = document.body.appendChild(document.createElement('div'));
-  composerEl.className = 'claudian-input-composer';
+  composerEl.className = 'dsh-input-composer';
   const inputContainerEl = composerEl.appendChild(document.createElement('div'));
-  inputContainerEl.className = 'claudian-input-container';
+  inputContainerEl.className = 'dsh-input-container';
   const inputWrapperEl = inputContainerEl.appendChild(document.createElement('div'));
-  inputWrapperEl.className = 'claudian-input-wrapper';
+  inputWrapperEl.className = 'dsh-input-wrapper';
   const inputEl = inputWrapperEl.appendChild(document.createElement('textarea'));
   inputEl.placeholder = 'Ask to make changes';
 
@@ -84,7 +84,7 @@ export async function createHarness(options: {
       content: 'Noted A', id: 'a1', role: 'assistant', timestamp: testDate({ seconds: 1 }).getTime(),
     },
   ];
-  const conversation = conversationRecord('conversation-1', { sessionId: 'main-session', messages });
+  const conversation = conversationRecord('conversation-1', { providerId: 'deepseek', sessionId: 'main-session', messages });
   const pool = createSessionRuntimePool(() => plugin);
   const messaging = new SessionMessagingService({
     getHost: () => plugin,
@@ -141,7 +141,7 @@ export async function createHarness(options: {
     component.unload();
     await messaging.dispose();
     await lifecycleRegistry.dispose();
-    ProviderRegistry.register('claude', claudeProviderRegistration);
+    ProviderRegistry.register('deepseek', deepseekProviderRegistration);
   });
   return {
     backend, composerEl, controller, drafts, destinationChanges, imageContextManager,

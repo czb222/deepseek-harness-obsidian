@@ -1,15 +1,15 @@
 /* Collapsible response blocks share one layout: a clickable header row over
    tree-branch content whose border aligns with the 16px header icon. */
-.claudian-thinking-block,
-.claudian-tool-call,
-.claudian-subagent-list {
+.dsh-thinking-block,
+.dsh-tool-call,
+.dsh-subagent-list {
   margin: 8px 0;
 }
 
-.claudian-thinking-header,
-.claudian-tool-header,
-.claudian-subagent-header,
-.claudian-write-edit-header {
+.dsh-thinking-header,
+.dsh-tool-header,
+.dsh-subagent-header,
+.dsh-write-edit-header {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -18,9 +18,9 @@
   overflow: hidden;
 }
 
-.claudian-thinking-content,
-.claudian-tool-content,
-.claudian-subagent-content {
+.dsh-thinking-content,
+.dsh-tool-content,
+.dsh-subagent-content {
   padding: 4px 0;
   padding-inline-start: 16px;
   margin-inline-start: 7px;

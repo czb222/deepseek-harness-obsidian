@@ -551,7 +551,7 @@ it('closes a draft whose Linked content disappears while it is created', async (
   vi.spyOn(root, 'createDiv').mockImplementationOnce((...args) => { files.delete('Projects/Plan.md'); return create(...args); });
   await expect(manager.viewerSlot.startDraft({ linkedContentPath: 'Projects/Plan.md' })).rejects.toThrow('Linked content is no longer available');
   expect(manager.getAllTabs()).toEqual([retained]);
-  expect(root.querySelectorAll('.claudian-tab-content')).toHaveLength(1);
+  expect(root.querySelectorAll('.dsh-tab-content')).toHaveLength(1);
 });
 
 it('cleans up the draft when selecting malformed Linked content fails', async () => {
@@ -560,7 +560,7 @@ it('cleans up the draft when selecting malformed Linked content fails', async ()
   const retained = (await manager.createTab())!;
   await expect(manager.viewerSlot.startDraft({ linkedContentPath: '../outside.md' })).rejects.toThrow();
   expect(manager.getAllTabs()).toEqual([retained]);
-  expect(root.querySelectorAll('.claudian-tab-content')).toHaveLength(1);
+  expect(root.querySelectorAll('.dsh-tab-content')).toHaveLength(1);
 });
 it('starts /new from a wide-layout tab as a slot draft, leaving the source tab as it was', async () => {
       const { manager } = await createManager(await conversationPlugin(), {}, {}, {

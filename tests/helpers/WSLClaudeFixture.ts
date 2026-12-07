@@ -9,7 +9,7 @@ def send(value):
     print(json.dumps(value), flush=True)
 def finish(mcp=None):
     report = dict(cwd=os.getcwd(), argv=sys.argv[1:], home=os.environ.get('HOME'),
-        config=os.environ.get('CLAUDE_CONFIG_DIR'), custom=os.environ.get('CLAUDIAN_TEST_VALUE'),
+        config=os.environ.get('CLAUDE_CONFIG_DIR'), custom=os.environ.get('DSH_TEST_VALUE'),
         auth=os.environ.get('ANTHROPIC_API_KEY'), prompt=initial.get('systemPrompt'), mcp=mcp)
     send(dict(type='assistant', uuid='assistant-1', session_id='session-wsl', parent_tool_use_id=None,
         message=dict(id='message-1', role='assistant', model='fixture-model',

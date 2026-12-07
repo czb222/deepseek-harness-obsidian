@@ -26,8 +26,8 @@ it('probes Windows interop and sends credentials only in forwarded environment',
   expect(JSON.stringify(relay.args)).not.toContain('secret-route');
   expect(Buffer.from(relay.args.at(-1)!, 'base64').toString('utf16le')).not.toContain('secret-route');
   expect(relay.env).toEqual({
-    WSLENV: 'EXISTING/p:CLAUDIAN_SESSION_TOOL_URL:CLAUDIAN_SESSION_TOOL_ROUTE:CLAUDIAN_SESSION_TOOL_MODE',
-    CLAUDIAN_SESSION_TOOL_URL: route.url, CLAUDIAN_SESSION_TOOL_ROUTE: 'secret-route', CLAUDIAN_SESSION_TOOL_MODE: 'mcp',
+    WSLENV: 'EXISTING/p:DSH_OBSIDIAN_SESSION_TOOL_URL:DSH_OBSIDIAN_SESSION_TOOL_ROUTE:DSH_OBSIDIAN_SESSION_TOOL_MODE',
+    DSH_OBSIDIAN_SESSION_TOOL_URL: route.url, DSH_OBSIDIAN_SESSION_TOOL_ROUTE: 'secret-route', DSH_OBSIDIAN_SESSION_TOOL_MODE: 'mcp',
   });
   // The probe runs the same program through the same interop path, without the route.
   const [probe] = native.requests;
@@ -40,11 +40,11 @@ it('probes Windows interop and sends credentials only in forwarded environment',
 });
 
 it('replaces stale relay declarations instead of duplicating them', async () => {
-  const relay = await createWSLSessionToolRelay({ target, hostCwd: 'C:\\vault', env: { WSLENV: 'CLAUDIAN_SESSION_TOOL_ROUTE/p::KEEP' }, route: { ...route, url: 'http://127.0.0.1:1234/call' }, mode: 'call' });
-  expect(relay.env.WSLENV).toBe('KEEP:CLAUDIAN_SESSION_TOOL_URL:CLAUDIAN_SESSION_TOOL_ROUTE:CLAUDIAN_SESSION_TOOL_MODE');
-  expect(relay.env.CLAUDIAN_SESSION_TOOL_MODE).toBe('call');
+  const relay = await createWSLSessionToolRelay({ target, hostCwd: 'C:\\vault', env: { WSLENV: 'DSH_OBSIDIAN_SESSION_TOOL_ROUTE/p::KEEP' }, route: { ...route, url: 'http://127.0.0.1:1234/call' }, mode: 'call' });
+  expect(relay.env.WSLENV).toBe('KEEP:DSH_OBSIDIAN_SESSION_TOOL_URL:DSH_OBSIDIAN_SESSION_TOOL_ROUTE:DSH_OBSIDIAN_SESSION_TOOL_MODE');
+  expect(relay.env.DSH_OBSIDIAN_SESSION_TOOL_MODE).toBe('call');
   const fresh = await createWSLSessionToolRelay({ target, hostCwd: 'C:\\vault', env: {}, route, mode: 'mcp' });
-  expect(fresh.env.WSLENV).toBe('CLAUDIAN_SESSION_TOOL_URL:CLAUDIAN_SESSION_TOOL_ROUTE:CLAUDIAN_SESSION_TOOL_MODE');
+  expect(fresh.env.WSLENV).toBe('DSH_OBSIDIAN_SESSION_TOOL_URL:DSH_OBSIDIAN_SESSION_TOOL_ROUTE:DSH_OBSIDIAN_SESSION_TOOL_MODE');
 });
 
 it('reports an actionable error when interop is unavailable', async () => {

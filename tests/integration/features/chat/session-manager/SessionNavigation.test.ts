@@ -8,7 +8,7 @@ import { createSessionBrowserHost } from '@test/helpers/features/chat/SessionBro
 import { WorkspaceLeaf } from 'obsidian';
 
 import type { ChatViewHost } from '@/features/chat/ChatFeatureHost';
-import { ClaudianView } from '@/features/chat/ClaudianView';
+import { DshChatView } from '@/features/chat/DshChatView';
 import { resolveRowActions } from '@/features/chat/session-manager/SessionActions';
 import { SessionNavigation } from '@/features/chat/session-manager/SessionNavigation';
 import { TabManager } from '@/features/chat/tabs/TabManager';
@@ -34,7 +34,7 @@ async function createNavigation() {
     },
   } });
   const createPane = () => {
-    const view = new ClaudianView(new WorkspaceLeaf(), plugin);
+    const view = new DshChatView(new WorkspaceLeaf(), plugin);
     const manager = new TabManager(plugin, document.body.createDiv(), view, {}, new VaultMentionDataProvider(plugin.app));
     Object.assign(view, { getTabManager: () => manager });
     views.push(view);

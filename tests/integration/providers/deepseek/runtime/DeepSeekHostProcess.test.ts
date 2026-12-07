@@ -88,7 +88,7 @@ describe('native Host process', () => {
     const packages = join(resources, 'app.asar', 'dsh', 'node_modules', '@deepseek-ai');
     await Promise.all([mkdir(dirname(cli), { recursive: true }), mkdir(dirname(electron), { recursive: true }),
       mkdir(join(packages, 'dsh-app-boot'), { recursive: true }), mkdir(join(packages, 'dsh'), { recursive: true })]);
-    // The bundled command only forwards to the Electron executable; Claudian runs that executable itself, never the wrapper.
+    // The bundled command only forwards to the Electron executable; DeepSeek Harness runs that executable itself, never the wrapper.
     await writeFile(cli, WINDOWS ? '@exit /b 9\r\n' : '#!/bin/sh\nexit 9\n');
     // Node stands in for Electron: it accepts --expose-internals and runs the given script, as ELECTRON_RUN_AS_NODE does.
     if (WINDOWS) await link(process.execPath, electron).catch(() => copyFile(process.execPath, electron));
@@ -173,7 +173,7 @@ describe('native Host process', () => {
       await hostProcess.writeCodeMode(true);
       expect(await readFile(join(artifactRoot(invocation), 'code-mode'), 'utf8')).toBe('both');
       const patch: LaunchPatchEntry[] = JSON.parse(await readFile(invocation.args[invocation.args.indexOf('--patch') + 1], 'utf8'));
-      const chat = patch.find((entry) => entry.insert)!.insert!.find((entry) => entry.config?.id === 'claudian')!;
+      const chat = patch.find((entry) => entry.insert)!.insert!.find((entry) => entry.config?.id === 'dsh-chat')!;
       expect(chat.config.plugins.at(-1)).toEqual({ id: 'tool-todo', name: '@deepseek-ai/dsh-tool-todo' });
     } finally { await hostProcess.dispose(); }
     await expectGone(invocation);
@@ -186,7 +186,7 @@ describe('native Host process', () => {
     const invocation = await launched();
     try {
       const exited = new Promise<void>(resolve => hostProcess.onExit(resolve));
-      // Claudian's end of the pipe closing is what the bundled lifecycle plugin tethers the native Host to.
+      // DeepSeek Harness's end of the pipe closing is what the bundled lifecycle plugin tethers the native Host to.
       const native = spawned.mock.results.find(result => result.type === 'return' && result.value.pid === invocation.pid)?.value;
       expect(native?.stdin).toBeDefined();
       native!.stdin!.end();
@@ -322,7 +322,7 @@ it('runs the WSL CI fixture locally through real authenticated HTTP/WebSocket an
     const withdraw = await child.offerEphemeralFork('root', 7);
     expect(await child.client.call('fixture/inspect')).toMatchObject({ prompt: 'fixture prompt', presentation: ['root present both'],
       forks: [{ parent: 'root', atSeq: 7 }], spill: 'Linux artifact', attachment: 'Linux artifact' });
-    expect(await child.client.call('fixture/tool', { id: 'one', caller: 'root', tool: 'claudian_list_destinations', input: {} }))
+    expect(await child.client.call('fixture/tool', { id: 'one', caller: 'root', tool: 'dsh_list_destinations', input: {} }))
       .toEqual({ isError: false, text: 'root' });
     await withdraw(); await child.dispose();
     expect(await readFile(join(root, 'exit.log'), 'utf8')).toBe('owner\n');

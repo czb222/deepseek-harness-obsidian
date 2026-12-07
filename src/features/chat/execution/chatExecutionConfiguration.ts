@@ -1,6 +1,6 @@
 import type { ProviderExecutionConfiguration, ProviderSystemInstructions } from '@/core/execution';
 import { buildSystemPrompt } from '@/core/prompt/mainAgent';
-import type { ClaudianSettings } from '@/core/types';
+import type { DshSettings } from '@/core/types';
 import type { FeatureHost } from '@/features/FeatureHost';
 
 import type { ResolvedProjectInstructions } from './projectInstructions';
@@ -15,7 +15,7 @@ export function getChatWorkingDirectory(host: Pick<FeatureHost, 'providerHost'>)
  * the execution-visible Vault working directory, and the session's own instructions (for example, a project paragraph).
  */
 export function resolveChatSystemInstructions(
-  settings: Pick<ClaudianSettings, 'mediaFolder' | 'systemPrompt' | 'userName'>,
+  settings: Pick<DshSettings, 'mediaFolder' | 'systemPrompt' | 'userName'>,
   workingDirectory: string,
   project?: ResolvedProjectInstructions,
 ): ProviderSystemInstructions {

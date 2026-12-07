@@ -25,7 +25,7 @@ describe('toolExpandedContent', () => {
     const expandedLines = (toolCall: ToolCallInfo) => {
       const toolEl = renderStoredToolCall(document.createElement('div'), toolCall);
       fireEvent.click(within(toolEl).getByRole('button', { name: /click to expand/ }));
-      return Array.from(toolEl.querySelectorAll('.claudian-tool-line')).map(line => line.textContent);
+      return Array.from(toolEl.querySelectorAll('.dsh-tool-line')).map(line => line.textContent);
     };
 
     it.each([
@@ -62,7 +62,7 @@ describe('toolExpandedContent', () => {
       }));
       fireEvent.click(within(toolEl).getByRole('button', { name: /click to expand/ }));
 
-      const img = toolEl.querySelector('.claudian-tool-result-image');
+      const img = toolEl.querySelector('.dsh-tool-result-image');
       expect(img?.getAttribute('src')).toBe(src);
       expect(img?.getAttribute('alt')).toBe(alt);
     });

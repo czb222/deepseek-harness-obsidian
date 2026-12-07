@@ -32,7 +32,7 @@ it('reuses an inactive conversation locally and closes another restored tab with
   await manager.restoreState({ openTabs: ['one', 'two', 'three'].map(id => ({ tabId: id, conversationId: id })), activeTabId: 'one' });
   await manager.closeTab('three');
   expect(manager.getAllTabs()).toHaveLength(1);
-  expect(root.querySelectorAll('.claudian-tab-content')).toHaveLength(1);
+  expect(root.querySelectorAll('.dsh-tab-content')).toHaveLength(1);
   await manager.openConversation('two');
   expect(manager.getTabCount()).toBe(2);
   expect(manager.getActiveTabId()).toBe('two');

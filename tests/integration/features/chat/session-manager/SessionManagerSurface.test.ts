@@ -40,7 +40,7 @@ function conversation(id: string, overrides: Partial<ConversationMeta> = {}): Co
 interface HarnessOptions {
   doc?: Document;
   conversations?: ConversationMeta[];
-  settings?: Partial<import('@/core/types').ClaudianSettings>;
+  settings?: Partial<import('@/core/types').DshSettings>;
   wide?: boolean;
   canCreateTab?: boolean | null;
 }
@@ -98,13 +98,13 @@ async function createHarness(options: HarnessOptions = {}) {
 
   return {
     conversations,
-    historyButton: navEl.querySelector<HTMLInputElement>('.claudian-input-nav-btn')!,
-    historyMenu: navEl.querySelector<HTMLElement>('.claudian-history-menu')!,
+    historyButton: navEl.querySelector<HTMLInputElement>('.dsh-input-nav-btn')!,
+    historyMenu: navEl.querySelector<HTMLElement>('.dsh-history-menu')!,
     navigation,
     notifyOtherViews,
     plugin,
     requestNew,
-    sessionSurfaceEl: sidebarEl.querySelector<HTMLElement>('.claudian-session-surface')!,
+    sessionSurfaceEl: sidebarEl.querySelector<HTMLElement>('.dsh-session-surface')!,
     settings,
     sidebarEl,
     state,
@@ -113,26 +113,26 @@ async function createHarness(options: HarnessOptions = {}) {
 }
 
 function renderedIds(container: HTMLElement): string[] {
-  return [...container.querySelectorAll<HTMLElement>('.claudian-history-item')]
+  return [...container.querySelectorAll<HTMLElement>('.dsh-history-item')]
     .map((item: HTMLElement) => item.getAttribute('data-conversation-id')!);
 }
 
 function findItem(container: HTMLElement, conversationId: string) {
-  return [...container.querySelectorAll<HTMLElement>('.claudian-history-item')]
+  return [...container.querySelectorAll<HTMLElement>('.dsh-history-item')]
     .find((item: HTMLElement) => item.getAttribute('data-conversation-id') === conversationId)!;
 }
 
 function navLabel(control: HTMLElement | null): string | null | undefined {
-  return control?.querySelector<HTMLElement>('.claudian-session-nav-label')?.textContent;
+  return control?.querySelector<HTMLElement>('.dsh-session-nav-label')?.textContent;
 }
 
 function sessionsHeaderLabel(container: HTMLElement): string | null | undefined {
-  return container.querySelector<HTMLElement>('.claudian-session-list-header')
-    ?.querySelector<HTMLElement>('.claudian-history-section-label')?.textContent;
+  return container.querySelector<HTMLElement>('.dsh-session-list-header')
+    ?.querySelector<HTMLElement>('.dsh-history-section-label')?.textContent;
 }
 
 function searchInput(container: HTMLElement) {
-  return container.querySelector<HTMLInputElement>('.claudian-session-search-input')!;
+  return container.querySelector<HTMLInputElement>('.dsh-session-search-input')!;
 }
 
 function typeSearch(container: HTMLElement, value: string): void {
@@ -142,8 +142,8 @@ function typeSearch(container: HTMLElement, value: string): void {
 }
 
 function headerActions(container: HTMLElement) {
-  return container.querySelector<HTMLElement>('.claudian-session-list-header')!
-    .querySelector<HTMLElement>('.claudian-session-header-actions')!;
+  return container.querySelector<HTMLElement>('.dsh-session-list-header')!
+    .querySelector<HTMLElement>('.dsh-session-header-actions')!;
 }
 
 afterEach(() => {
@@ -160,9 +160,9 @@ describe('SessionManagerSurface session header', () => {
     const container = h.sessionSurfaceEl;
     const actions = headerActions(container);
     const optionsButton = actions?.querySelectorAll<HTMLElement>('button')[0];
-    const newButton = container.querySelector<HTMLElement>('.claudian-session-new-control')!;
-    const searchButton = container.querySelector<HTMLInputElement>('.claudian-session-search-control')!;
-    const archiveButton = container.querySelector<HTMLElement>('.claudian-session-archive-control')!;
+    const newButton = container.querySelector<HTMLElement>('.dsh-session-new-control')!;
+    const searchButton = container.querySelector<HTMLInputElement>('.dsh-session-search-control')!;
+    const archiveButton = container.querySelector<HTMLElement>('.dsh-session-archive-control')!;
     expect(sessionsHeaderLabel(container)).toBe('Sessions');
     expect(actions?.children).toHaveLength(1);
     expect(optionsButton?.getAttribute('aria-label')).toBe('Session options');
@@ -170,23 +170,23 @@ describe('SessionManagerSurface session header', () => {
     expect(newButton?.getAttribute('role')).toBe('button');
     expect(newButton?.getAttribute('tabindex')).toBe('0');
     expect(newButton?.getAttribute('aria-label')).toBeNull();
-    expect(newButton?.querySelector<HTMLElement>('.claudian-session-new-label')?.textContent).toBe('New');
+    expect(newButton?.querySelector<HTMLElement>('.dsh-session-new-label')?.textContent).toBe('New');
     expect(setIcon).toHaveBeenCalledWith(
-      newButton.querySelector<HTMLElement>('.claudian-session-new-icon')!,
+      newButton.querySelector<HTMLElement>('.dsh-session-new-icon')!,
       'square-pen',
     );
     expect(searchButton?.getAttribute('aria-label')).toBeNull();
     expect(navLabel(searchButton)).toBe('Search');
-    expect(container.querySelector<HTMLElement>('.claudian-session-files-control')!).toBeNull();
+    expect(container.querySelector<HTMLElement>('.dsh-session-files-control')!).toBeNull();
     expect(archiveButton?.getAttribute('aria-label')).toBeNull();
-    expect(container.querySelector<HTMLElement>('.claudian-history-list')!).not.toBeNull();
+    expect(container.querySelector<HTMLElement>('.dsh-history-list')!).not.toBeNull();
 
     newButton?.click();
     expect(h.requestNew).toHaveBeenCalledTimes(1);
     expect(searchInput(container)).toBeNull();
     searchButton?.click();
     expect(searchInput(container)).not.toBeNull();
-    expect(container.querySelector<HTMLInputElement>('.claudian-session-search-control')!).toBeNull();
+    expect(container.querySelector<HTMLInputElement>('.dsh-session-search-control')!).toBeNull();
   });
 
   it('switches between active and archived session manager views', async () => {
@@ -198,13 +198,13 @@ describe('SessionManagerSurface session header', () => {
     });
     h.surface.renderSidebar();
     const container = h.sessionSurfaceEl;
-    const archiveControl = container.querySelector<HTMLElement>('.claudian-session-archive-control')!;
+    const archiveControl = container.querySelector<HTMLElement>('.dsh-session-archive-control')!;
     expect(navLabel(archiveControl)).toBe('Archive');
     expect(renderedIds(container)).toEqual(['active']);
 
     archiveControl.click();
 
-    const sessionsControl = container.querySelector<HTMLElement>('.claudian-session-archive-control')!;
+    const sessionsControl = container.querySelector<HTMLElement>('.dsh-session-archive-control')!;
     expect(sessionsControl).not.toBe(archiveControl);
     expect(navLabel(sessionsControl)).toBe('Sessions');
     expect(sessionsHeaderLabel(container)).toBe('Archived');
@@ -212,7 +212,7 @@ describe('SessionManagerSurface session header', () => {
 
     sessionsControl.click();
 
-    expect(navLabel(container.querySelector<HTMLElement>('.claudian-session-archive-control')!))
+    expect(navLabel(container.querySelector<HTMLElement>('.dsh-session-archive-control')!))
       .toBe('Archive');
     expect(sessionsHeaderLabel(container)).toBe('Sessions');
     expect(renderedIds(container)).toEqual(['active']);
@@ -229,13 +229,13 @@ describe('SessionManagerSurface session header', () => {
     });
     h.surface.renderSidebar();
     const container = h.sessionSurfaceEl;
-    container.querySelector<HTMLInputElement>('.claudian-session-search-control')!.click();
+    container.querySelector<HTMLInputElement>('.dsh-session-search-control')!.click();
     typeSearch(container, 'roadmap');
 
     const input = searchInput(container);
     expect(input.value).toBe('roadmap');
     expect(input.getAttribute('placeholder')).toBe('Search sessions');
-    expect(container.querySelector<HTMLInputElement>('.claudian-session-search-close')!).toBeNull();
+    expect(container.querySelector<HTMLInputElement>('.dsh-session-search-close')!).toBeNull();
     expect(renderedIds(container).sort()).toEqual(['roadmap-draft', 'roadmap-review']);
 
     typeSearch(container, 'roadmap review');
@@ -269,7 +269,7 @@ describe('SessionManagerSurface session header', () => {
     committedInput.dispatchEvent(escape);
     expect(escape.preventDefault).toHaveBeenCalledTimes(1);
     expect(searchInput(container)).toBeNull();
-    expect(container.querySelector<HTMLInputElement>('.claudian-session-search-control')!).not.toBeNull();
+    expect(container.querySelector<HTMLInputElement>('.dsh-session-search-control')!).not.toBeNull();
     expect(renderedIds(container)).toHaveLength(4);
   });
 
@@ -283,17 +283,17 @@ describe('SessionManagerSurface session header', () => {
     h.surface.renderSidebar();
     const container = h.sessionSurfaceEl;
     const scrollLists = () => {
-      const list = container.querySelector<HTMLElement>('.claudian-history-list')!;
+      const list = container.querySelector<HTMLElement>('.dsh-history-list')!;
       return {
-        pinnedList: list.querySelector<HTMLElement>('.claudian-history-section--pinned')!
-          .querySelector<HTMLElement>('.claudian-history-section-items')!,
-        sessionList: list.querySelector<HTMLElement>('.claudian-session-list-items')!,
+        pinnedList: list.querySelector<HTMLElement>('.dsh-history-section--pinned')!
+          .querySelector<HTMLElement>('.dsh-history-section-items')!,
+        sessionList: list.querySelector<HTMLElement>('.dsh-session-list-items')!,
       };
     };
     scrollLists().pinnedList.scrollTop = 40;
     scrollLists().sessionList.scrollTop = 160;
 
-    container.querySelector<HTMLInputElement>('.claudian-session-search-control')!.click();
+    container.querySelector<HTMLInputElement>('.dsh-session-search-control')!.click();
     typeSearch(container, 'notes');
     scrollLists().pinnedList.scrollTop = 0;
     scrollLists().sessionList.scrollTop = 0;
@@ -308,11 +308,11 @@ describe('SessionManagerSurface session header', () => {
     const h = await createHarness({ conversations: [conversation('first')] });
     h.surface.renderSidebar();
     const container = h.sessionSurfaceEl;
-    const activateSearch = () => container.querySelector<HTMLElement>('.claudian-session-search-control')!.click();
+    const activateSearch = () => container.querySelector<HTMLElement>('.dsh-session-search-control')!.click();
     const isSearchOpen = () => searchInput(container) !== null;
     activateSearch();
     await new Promise<void>(resolve => queueMicrotask(resolve));
-    const outsideTarget = container.querySelector<HTMLElement>('.claudian-history-list')!;
+    const outsideTarget = container.querySelector<HTMLElement>('.dsh-history-list')!;
     fireEvent.focusIn(searchInput(container));
     expect(isSearchOpen()).toBe(true);
     fireEvent.pointerDown(outsideTarget);
@@ -326,7 +326,7 @@ describe('SessionManagerSurface session header', () => {
     activateSearch();
     await new Promise<void>(resolve => queueMicrotask(resolve));
     expect(isSearchOpen()).toBe(true);
-    const keyboardTarget = container.querySelector<HTMLElement>('.claudian-history-list')!;
+    const keyboardTarget = container.querySelector<HTMLElement>('.dsh-history-list')!;
     fireEvent.keyDown(keyboardTarget, { key: 'Tab' });
     fireEvent.focusIn(keyboardTarget);
     expect(isSearchOpen()).toBe(false);
@@ -343,15 +343,15 @@ describe('SessionManagerSurface session header', () => {
     h.surface.renderSidebar();
     const container = h.sessionSurfaceEl;
     const toggleButton = () => headerActions(container).querySelectorAll<HTMLElement>('button')[1];
-    const groupHeader = (kind: string) => [...container.querySelectorAll<HTMLElement>('.claudian-session-group-header')]
+    const groupHeader = (kind: string) => [...container.querySelectorAll<HTMLElement>('.dsh-session-group-header')]
       .find((header: HTMLElement) => header.getAttribute('data-group-kind') === kind)!;
-    const collapsedBodies = () => [...container.querySelectorAll<HTMLElement>('.claudian-session-group-body')]
-      .filter((body) => body.hasClass('claudian-session-group-body--collapsed'))
+    const collapsedBodies = () => [...container.querySelectorAll<HTMLElement>('.dsh-session-group-body')]
+      .filter((body) => body.hasClass('dsh-session-group-body--collapsed'))
       .map((body) => body.getAttribute('data-group-key'))
       .sort();
 
     expect(headerActions(container).children).toHaveLength(2);
-    const collapseIcon = toggleButton().querySelector<HTMLElement>('.claudian-session-header-icon')!;
+    const collapseIcon = toggleButton().querySelector<HTMLElement>('.dsh-session-header-icon')!;
     expect(toggleButton().getAttribute('aria-label')).toBe('Collapse all groups');
     expect(collapseIcon.dataset.iconState).toBe('collapse');
     expect(collapseIcon.children[0]?.tagName).toBe('svg');
@@ -361,7 +361,7 @@ describe('SessionManagerSurface session header', () => {
 
     expect(collapsedBodies()).toEqual(['content:Projects/Plan.md', 'ungrouped']);
     expect(toggleButton().getAttribute('aria-label')).toBe('Expand all groups');
-    expect(toggleButton().querySelector<HTMLElement>('.claudian-session-header-icon')!.dataset.iconState)
+    expect(toggleButton().querySelector<HTMLElement>('.dsh-session-header-icon')!.dataset.iconState)
       .toBe('expand');
 
     toggleButton().click();
@@ -387,17 +387,17 @@ describe('SessionManagerSurface session header', () => {
     });
     h.surface.renderSidebar();
     const container = h.sessionSurfaceEl;
-    container.querySelector<HTMLInputElement>('.claudian-session-search-control')!.click();
+    container.querySelector<HTMLInputElement>('.dsh-session-search-control')!.click();
     fireEvent.compositionStart(searchInput(container));
     const toggleButton = headerActions(container).querySelectorAll<HTMLElement>('button')[1];
 
-    for (const header of [...container.querySelectorAll<HTMLElement>('.claudian-session-group-header')]) {
+    for (const header of [...container.querySelectorAll<HTMLElement>('.dsh-session-group-header')]) {
       header.click();
     }
 
     expect(headerActions(container).querySelectorAll<HTMLElement>('button')[1]).toBe(toggleButton);
     expect(toggleButton.getAttribute('aria-label')).toBe('Expand all groups');
-    expect(toggleButton.querySelector<HTMLElement>('.claudian-session-header-icon')!.dataset.iconState)
+    expect(toggleButton.querySelector<HTMLElement>('.dsh-session-header-icon')!.dataset.iconState)
       .toBe('expand');
   });
 
@@ -407,7 +407,7 @@ describe('SessionManagerSurface session header', () => {
       settings: { sessionManagerOrganization: 'linked-content' },
     });
     h.surface.renderSidebar();
-    const groupHeader = h.sessionSurfaceEl.querySelector<HTMLElement>('.claudian-session-group-header')!;
+    const groupHeader = h.sessionSurfaceEl.querySelector<HTMLElement>('.dsh-session-group-header')!;
 
     fireEvent.contextMenu(groupHeader, {preventDefault: vi.fn(), stopPropagation: vi.fn()});
     menuInstances().at(-1)!.items
@@ -435,7 +435,7 @@ describe('SessionManagerSurface session header', () => {
     expect(actions?.children).toHaveLength(1);
     const optionsButton = actions?.querySelectorAll<HTMLElement>('button')[0];
     expect(optionsButton?.getAttribute('aria-label')).toBe('Session options');
-    expect(container.querySelector<HTMLElement>('.claudian-session-group-header')!).toBeNull();
+    expect(container.querySelector<HTMLElement>('.dsh-session-group-header')!).toBeNull();
     optionsButton?.click();
 
     const menu = menuInstances().at(-1)!;
@@ -455,7 +455,7 @@ describe('SessionManagerSurface session header', () => {
 
     expect(h.settings.sessionManagerOrganization).toBe('linked-content');
     expect(h.plugin.mutateSettings).toHaveBeenCalledTimes(1);
-    expect([...container.querySelectorAll<HTMLElement>('.claudian-session-group-header')]).toHaveLength(2);
+    expect([...container.querySelectorAll<HTMLElement>('.dsh-session-group-header')]).toHaveLength(2);
     expect(h.notifyOtherViews).toHaveBeenCalledTimes(1);
   });
 
@@ -490,7 +490,7 @@ describe('SessionManagerSurface session column rendering', () => {
     const h = await createHarness({ conversations: [conversation('first')] });
     h.surface.renderSidebar();
     const container = h.sessionSurfaceEl;
-    container.querySelector<HTMLInputElement>('.claudian-session-search-control')!.click();
+    container.querySelector<HTMLInputElement>('.dsh-session-search-control')!.click();
     const input = searchInput(container);
     fireEvent.compositionStart(input);
     const render = vi.spyOn(SessionBrowser.prototype, 'renderHistoryDropdown');
@@ -522,13 +522,13 @@ describe('SessionManagerSurface session column rendering', () => {
     const listsSeenByRender: unknown[] = [];
     const render = vi.spyOn(SessionBrowser.prototype, 'renderHistoryDropdown')
       .mockImplementation(function (this: SessionBrowser, target, options) {
-        listsSeenByRender.push(target.querySelector<HTMLElement>('.claudian-history-list')!);
+        listsSeenByRender.push(target.querySelector<HTMLElement>('.dsh-history-list')!);
         renderList.call(this, target, options);
       });
     h.surface.renderSidebar();
-    container.querySelector<HTMLInputElement>('.claudian-session-search-control')!.click();
+    container.querySelector<HTMLInputElement>('.dsh-session-search-control')!.click();
     typeSearch(container, 'roadmap');
-    const previousList = container.querySelector<HTMLElement>('.claudian-history-list')!;
+    const previousList = container.querySelector<HTMLElement>('.dsh-history-list')!;
     render.mockClear();
     listsSeenByRender.length = 0;
 
@@ -598,13 +598,13 @@ describe('SessionManagerSurface session column rendering', () => {
     sessionOptions.onRequestInlineRename!({ beginRename, conversationId: 'roadmap' });
 
     expect(searchInput(container)).toBeNull();
-    expect(container.querySelector<HTMLInputElement>('.claudian-session-search-control')!).not.toBeNull();
+    expect(container.querySelector<HTMLInputElement>('.dsh-session-search-control')!).not.toBeNull();
     expect(ownerRequestAnimationFrame).toHaveBeenCalledTimes(1);
     const replacementItem = findItem(container, 'roadmap');
     expect(replacementItem).not.toBe(staleItem);
     expect(beginRename).toHaveBeenCalledWith(replacementItem);
 
-    container.querySelector<HTMLElement>('.claudian-session-archive-control')!.click();
+    container.querySelector<HTMLElement>('.dsh-session-archive-control')!.click();
 
     expect(render).toHaveBeenLastCalledWith(
       container,
@@ -654,10 +654,10 @@ describe('SessionManagerSurface session column rendering', () => {
 
 describe('SessionManagerSurface New availability', () => {
   const newControl = (h: Awaited<ReturnType<typeof createHarness>>) => (
-    h.sessionSurfaceEl.querySelector<HTMLElement>('.claudian-session-new-control')!
+    h.sessionSurfaceEl.querySelector<HTMLElement>('.dsh-session-new-control')!
   );
   const availability = (control: HTMLElement) => ({
-    hidden: control.hasClass('claudian-hidden'),
+    hidden: control.hasClass('dsh-hidden'),
     ariaDisabled: control.getAttribute('aria-disabled'),
     ariaHidden: control.getAttribute('aria-hidden'),
   });
@@ -693,9 +693,9 @@ describe('SessionManagerSurface history dropdown', () => {
       wide: false,
     });
     h.historyButton.click();
-    const list = h.historyMenu.querySelector<HTMLElement>('.claudian-history-list')!;
+    const list = h.historyMenu.querySelector<HTMLElement>('.dsh-history-list')!;
 
-    const archiveControl = list.querySelector<HTMLElement>('.claudian-history-archive-control')!;
+    const archiveControl = list.querySelector<HTMLElement>('.dsh-history-archive-control')!;
     expect(list.children[0]).toBe(archiveControl);
     expect(navLabel(archiveControl)).toBe('Archive');
     const click = createEvent.click(archiveControl!);
@@ -703,7 +703,7 @@ describe('SessionManagerSurface history dropdown', () => {
     fireEvent(archiveControl!, click);
 
     expect(stopPropagation).toHaveBeenCalledTimes(1);
-    expect(navLabel(h.historyMenu.querySelector<HTMLElement>('.claudian-history-archive-control')!))
+    expect(navLabel(h.historyMenu.querySelector<HTMLElement>('.dsh-history-archive-control')!))
       .toBe('Sessions');
     expect(renderedIds(h.historyMenu)).toEqual(['archived']);
   });
@@ -731,8 +731,8 @@ describe('SessionManagerSurface history dropdown', () => {
     expect(options).not.toHaveProperty('organization');
     expect(options).not.toHaveProperty('showMetadataPopover');
     const item = findItem(h.historyMenu, 'conversation-1');
-    expect(item.querySelector<HTMLElement>('.claudian-open-new-tab-btn')!).not.toBeNull();
-    expect(item.querySelector<HTMLElement>('.claudian-pin-btn')!).toBeNull();
+    expect(item.querySelector<HTMLElement>('.dsh-open-new-tab-btn')!).not.toBeNull();
+    expect(item.querySelector<HTMLElement>('.dsh-pin-btn')!).toBeNull();
 
     // An outside click hides the menu without abandoning the rendered list.
     h.surface.dismissDropdownFor(outsideClick());
@@ -752,7 +752,7 @@ describe('SessionManagerSurface history dropdown', () => {
     h.historyButton.click();
     expect(h.historyMenu.hasClass('visible')).toBe(true);
     const content = findItem(h.historyMenu, 'conversation-1')
-      .querySelector<HTMLElement>('.claudian-history-item-content')!;
+      .querySelector<HTMLElement>('.dsh-history-item-content')!;
 
     fireEvent.click(content, {stopPropagation: vi.fn()});
     await new Promise(resolve => setImmediate(resolve));
@@ -782,7 +782,7 @@ describe('SessionManagerSurface history dropdown', () => {
       }),
     );
     expect(renderedIds(h.historyMenu)).toEqual(['active']);
-    h.historyMenu.querySelector<HTMLElement>('.claudian-history-archive-control')!.click();
+    h.historyMenu.querySelector<HTMLElement>('.dsh-history-archive-control')!.click();
 
     expect(render).toHaveBeenLastCalledWith(
       h.historyMenu,
@@ -794,10 +794,10 @@ describe('SessionManagerSurface history dropdown', () => {
       }),
     );
     expect(render.mock.calls.at(-1)?.[1]).not.toHaveProperty('onOpenConversationInNewTab');
-    expect(h.historyMenu.querySelector<HTMLElement>('.claudian-session-nav-label')?.textContent)
+    expect(h.historyMenu.querySelector<HTMLElement>('.dsh-session-nav-label')?.textContent)
       .toBe('Sessions');
     expect(renderedIds(h.historyMenu)).toEqual(['archived']);
-    expect(findItem(h.historyMenu, 'archived').hasClass('claudian-history-item--noninteractive'))
+    expect(findItem(h.historyMenu, 'archived').hasClass('dsh-history-item--noninteractive'))
       .toBe(true);
   });
 
@@ -872,7 +872,7 @@ describe('SessionManagerSurface wide layout transitions', () => {
       conversations: [conversation('active'), conversation('archived', { isArchived: true })],
     });
     h.surface.renderSidebar();
-    h.sessionSurfaceEl.querySelector<HTMLElement>('.claudian-session-archive-control')!.click();
+    h.sessionSurfaceEl.querySelector<HTMLElement>('.dsh-session-archive-control')!.click();
     expect(renderedIds(h.sessionSurfaceEl)).toEqual(['archived']);
 
     h.state.wide = false;
@@ -880,10 +880,10 @@ describe('SessionManagerSurface wide layout transitions', () => {
     h.historyButton.click();
 
     expect(renderedIds(h.historyMenu)).toEqual(['archived']);
-    expect(navLabel(h.historyMenu.querySelector<HTMLElement>('.claudian-history-archive-control')!))
+    expect(navLabel(h.historyMenu.querySelector<HTMLElement>('.dsh-history-archive-control')!))
       .toBe('Sessions');
 
-    h.historyMenu.querySelector<HTMLElement>('.claudian-history-archive-control')!.click();
+    h.historyMenu.querySelector<HTMLElement>('.dsh-history-archive-control')!.click();
     expect(renderedIds(h.historyMenu)).toEqual(['active']);
 
     h.state.wide = true;
@@ -891,7 +891,7 @@ describe('SessionManagerSurface wide layout transitions', () => {
     h.surface.renderSidebar();
 
     expect(renderedIds(h.sessionSurfaceEl)).toEqual(['active']);
-    expect(navLabel(h.sessionSurfaceEl.querySelector<HTMLElement>('.claudian-session-archive-control')!))
+    expect(navLabel(h.sessionSurfaceEl.querySelector<HTMLElement>('.dsh-session-archive-control')!))
       .toBe('Archive');
   });
 
@@ -904,7 +904,7 @@ describe('SessionManagerSurface wide layout transitions', () => {
     });
     h.surface.renderSidebar();
     const container = h.sessionSurfaceEl;
-    container.querySelector<HTMLInputElement>('.claudian-session-search-control')!.click();
+    container.querySelector<HTMLInputElement>('.dsh-session-search-control')!.click();
     typeSearch(container, 'roadmap');
     expect(renderedIds(container)).toEqual(['roadmap']);
     const render = vi.spyOn(SessionBrowser.prototype, 'renderHistoryDropdown');
@@ -912,13 +912,13 @@ describe('SessionManagerSurface wide layout transitions', () => {
     h.surface.leaveWide();
 
     expect(searchInput(container)).toBeNull();
-    expect(container.querySelector<HTMLInputElement>('.claudian-session-search-control')!).not.toBeNull();
+    expect(container.querySelector<HTMLInputElement>('.dsh-session-search-control')!).not.toBeNull();
     // Search ended with its query: the unfiltered list renders, and that render is then abandoned.
     expect(renderedIds(container).sort()).toEqual(['groceries', 'roadmap']);
     expect(render).toHaveBeenCalledTimes(1);
     expect(signalOf(render, 0).aborted).toBe(true);
     // A new search starts empty rather than resuming the closed query.
-    container.querySelector<HTMLInputElement>('.claudian-session-search-control')!.click();
+    container.querySelector<HTMLInputElement>('.dsh-session-search-control')!.click();
     await new Promise<void>(resolve => queueMicrotask(resolve));
     expect(searchInput(container)).not.toBeNull();
     expect(searchInput(container).value).toBe('');
@@ -930,7 +930,7 @@ describe('SessionManagerSurface Escape handling', () => {
   async function createSearchingHarness() {
     const h = await createHarness({ conversations: [conversation('first')] });
     h.surface.renderSidebar();
-    h.sessionSurfaceEl.querySelector<HTMLInputElement>('.claudian-session-search-control')!.click();
+    h.sessionSurfaceEl.querySelector<HTMLInputElement>('.dsh-session-search-control')!.click();
     expect(searchInput(h.sessionSurfaceEl)).not.toBeNull();
     return h;
   }
@@ -952,7 +952,7 @@ describe('SessionManagerSurface Escape handling', () => {
     expect(h.surface.handleEscape()).toBe(true);
 
     expect(searchInput(h.sessionSurfaceEl)).toBeNull();
-    expect(h.sessionSurfaceEl.querySelector<HTMLInputElement>('.claudian-session-search-control')!).not.toBeNull();
+    expect(h.sessionSurfaceEl.querySelector<HTMLInputElement>('.dsh-session-search-control')!).not.toBeNull();
     // With nothing left to dismiss, Escape falls through to the view.
     expect(h.surface.handleEscape()).toBe(false);
   });

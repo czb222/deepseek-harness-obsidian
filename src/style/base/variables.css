@@ -1,126 +1,126 @@
 /* Type scale: one design pixel at Obsidian's default 16px note text, so chat sizes follow the note font size.
    Defined beside Obsidian's own body token so surfaces mounted on document.body resolve it too. */
 body {
-  --claudian-font-px: calc(var(--font-text-size) / 16);
+  --dsh-font-px: calc(var(--font-text-size) / 16);
 }
 
 /* Brand & semantic color tokens */
-.claudian-container,
-.claudian-settings,
-.claudian-inline-input-container,
-.claudian-inline-menu-layer {
-  --claudian-brand: #D97757;
-  --claudian-brand-rgb: 217, 119, 87;
-  --claudian-provider-logo: var(--claudian-brand-claude);
-  --claudian-brand-neutral: #fff;
-  --claudian-brand-neutral-rgb: 255, 255, 255;
-  --claudian-brand-claude: #D97757;
-  --claudian-brand-claude-rgb: 217, 119, 87;
-  --claudian-brand-codex: #d0d0d0;
-  --claudian-brand-codex-rgb: 208, 208, 208;
-  --claudian-brand-opencode: #B8B8B8;
-  --claudian-brand-opencode-rgb: 184, 184, 184;
-  --claudian-brand-pi: #fff;
-  --claudian-brand-pi-rgb: 255, 255, 255;
-  --claudian-brand-grok: #fff;
-  --claudian-brand-grok-rgb: 255, 255, 255;
-  --claudian-brand-deepseek: #4D6BFE;
-  --claudian-brand-antigravity: #3186FF;
-  --claudian-error: #dc3545;
+.dsh-container,
+.dsh-settings,
+.dsh-inline-input-container,
+.dsh-inline-menu-layer {
+  --dsh-brand: #D97757;
+  --dsh-brand-rgb: 217, 119, 87;
+  --dsh-provider-logo: var(--dsh-brand-claude);
+  --dsh-brand-neutral: #fff;
+  --dsh-brand-neutral-rgb: 255, 255, 255;
+  --dsh-brand-claude: #D97757;
+  --dsh-brand-claude-rgb: 217, 119, 87;
+  --dsh-brand-codex: #d0d0d0;
+  --dsh-brand-codex-rgb: 208, 208, 208;
+  --dsh-brand-opencode: #B8B8B8;
+  --dsh-brand-opencode-rgb: 184, 184, 184;
+  --dsh-brand-pi: #fff;
+  --dsh-brand-pi-rgb: 255, 255, 255;
+  --dsh-brand-grok: #fff;
+  --dsh-brand-grok-rgb: 255, 255, 255;
+  --dsh-brand-deepseek: #4D6BFE;
+  --dsh-brand-antigravity: #3186FF;
+  --dsh-error: #dc3545;
 
   /* Shared side-chat accent. */
-  --claudian-side-chat: #60a5fa;
+  --dsh-side-chat: #60a5fa;
 
   /* Tick on the current choice in toolbar menus. */
-  --claudian-selection-check: #86efac;
+  --dsh-selection-check: #86efac;
 }
 
-body.theme-light .claudian-container,
-body.theme-light .claudian-inline-input-container,
-body.theme-light .claudian-inline-menu-layer {
-  --claudian-brand-neutral: #000;
-  --claudian-brand-neutral-rgb: 0, 0, 0;
-  --claudian-brand-codex: #000;
-  --claudian-brand-codex-rgb: 0, 0, 0;
-  --claudian-brand-opencode: #707070;
-  --claudian-brand-opencode-rgb: 112, 112, 112;
-  --claudian-brand-pi: #000;
-  --claudian-brand-pi-rgb: 0, 0, 0;
-  --claudian-brand-grok: #000;
-  --claudian-brand-grok-rgb: 0, 0, 0;
-  --claudian-selection-check: #16a34a;
+body.theme-light .dsh-container,
+body.theme-light .dsh-inline-input-container,
+body.theme-light .dsh-inline-menu-layer {
+  --dsh-brand-neutral: #000;
+  --dsh-brand-neutral-rgb: 0, 0, 0;
+  --dsh-brand-codex: #000;
+  --dsh-brand-codex-rgb: 0, 0, 0;
+  --dsh-brand-opencode: #707070;
+  --dsh-brand-opencode-rgb: 112, 112, 112;
+  --dsh-brand-pi: #000;
+  --dsh-brand-pi-rgb: 0, 0, 0;
+  --dsh-brand-grok: #000;
+  --dsh-brand-grok-rgb: 0, 0, 0;
+  --dsh-selection-check: #16a34a;
 }
 
-/* Active-provider aliases (chat, zen, and the inline edit composer and its menu layer): `--claudian-provider-logo` colours provider icons, `--claudian-brand` the other accents.
+/* Active-provider aliases (chat, zen, and the inline edit composer and its menu layer): `--dsh-provider-logo` colours provider icons, `--dsh-brand` the other accents.
    A provider tab in the model menu or settings takes its own provider's. */
-.claudian-container[data-provider="claude"],
-.claudian-inline-input-container[data-provider="claude"],
-.claudian-inline-menu-layer[data-provider="claude"],
-.claudian-model-provider-tab[data-provider="claude"],
-.claudian-settings-provider-tab[data-provider="claude"] {
-  --claudian-brand: var(--claudian-brand-claude);
-  --claudian-brand-rgb: var(--claudian-brand-claude-rgb);
-  --claudian-provider-logo: var(--claudian-brand-claude);
+.dsh-container[data-provider="claude"],
+.dsh-inline-input-container[data-provider="claude"],
+.dsh-inline-menu-layer[data-provider="claude"],
+.dsh-model-provider-tab[data-provider="claude"],
+.dsh-settings-provider-tab[data-provider="claude"] {
+  --dsh-brand: var(--dsh-brand-claude);
+  --dsh-brand-rgb: var(--dsh-brand-claude-rgb);
+  --dsh-provider-logo: var(--dsh-brand-claude);
 }
 
-.claudian-container[data-provider="codex"],
-.claudian-inline-input-container[data-provider="codex"],
-.claudian-inline-menu-layer[data-provider="codex"],
-.claudian-model-provider-tab[data-provider="codex"],
-.claudian-settings-provider-tab[data-provider="codex"] {
-  --claudian-brand: var(--claudian-brand-codex);
-  --claudian-brand-rgb: var(--claudian-brand-codex-rgb);
-  --claudian-provider-logo: var(--claudian-brand-codex);
+.dsh-container[data-provider="codex"],
+.dsh-inline-input-container[data-provider="codex"],
+.dsh-inline-menu-layer[data-provider="codex"],
+.dsh-model-provider-tab[data-provider="codex"],
+.dsh-settings-provider-tab[data-provider="codex"] {
+  --dsh-brand: var(--dsh-brand-codex);
+  --dsh-brand-rgb: var(--dsh-brand-codex-rgb);
+  --dsh-provider-logo: var(--dsh-brand-codex);
 }
 
-.claudian-container[data-provider="opencode"],
-.claudian-inline-input-container[data-provider="opencode"],
-.claudian-inline-menu-layer[data-provider="opencode"],
-.claudian-model-provider-tab[data-provider="opencode"],
-.claudian-settings-provider-tab[data-provider="opencode"] {
-  --claudian-brand: var(--claudian-brand-opencode);
-  --claudian-brand-rgb: var(--claudian-brand-opencode-rgb);
-  --claudian-provider-logo: var(--claudian-brand-opencode);
+.dsh-container[data-provider="opencode"],
+.dsh-inline-input-container[data-provider="opencode"],
+.dsh-inline-menu-layer[data-provider="opencode"],
+.dsh-model-provider-tab[data-provider="opencode"],
+.dsh-settings-provider-tab[data-provider="opencode"] {
+  --dsh-brand: var(--dsh-brand-opencode);
+  --dsh-brand-rgb: var(--dsh-brand-opencode-rgb);
+  --dsh-provider-logo: var(--dsh-brand-opencode);
 }
 
-.claudian-container[data-provider="pi"],
-.claudian-inline-input-container[data-provider="pi"],
-.claudian-inline-menu-layer[data-provider="pi"],
-.claudian-model-provider-tab[data-provider="pi"],
-.claudian-settings-provider-tab[data-provider="pi"] {
-  --claudian-brand: var(--claudian-brand-pi);
-  --claudian-brand-rgb: var(--claudian-brand-pi-rgb);
-  --claudian-provider-logo: var(--claudian-brand-pi);
+.dsh-container[data-provider="pi"],
+.dsh-inline-input-container[data-provider="pi"],
+.dsh-inline-menu-layer[data-provider="pi"],
+.dsh-model-provider-tab[data-provider="pi"],
+.dsh-settings-provider-tab[data-provider="pi"] {
+  --dsh-brand: var(--dsh-brand-pi);
+  --dsh-brand-rgb: var(--dsh-brand-pi-rgb);
+  --dsh-provider-logo: var(--dsh-brand-pi);
 }
 
-.claudian-container[data-provider="grok"],
-.claudian-inline-input-container[data-provider="grok"],
-.claudian-inline-menu-layer[data-provider="grok"],
-.claudian-model-provider-tab[data-provider="grok"],
-.claudian-settings-provider-tab[data-provider="grok"] {
-  --claudian-brand: var(--claudian-brand-grok);
-  --claudian-brand-rgb: var(--claudian-brand-grok-rgb);
-  --claudian-provider-logo: var(--claudian-brand-grok);
+.dsh-container[data-provider="grok"],
+.dsh-inline-input-container[data-provider="grok"],
+.dsh-inline-menu-layer[data-provider="grok"],
+.dsh-model-provider-tab[data-provider="grok"],
+.dsh-settings-provider-tab[data-provider="grok"] {
+  --dsh-brand: var(--dsh-brand-grok);
+  --dsh-brand-rgb: var(--dsh-brand-grok-rgb);
+  --dsh-provider-logo: var(--dsh-brand-grok);
 }
 
-.claudian-container[data-provider="antigravity"],
-.claudian-inline-input-container[data-provider="antigravity"],
-.claudian-inline-menu-layer[data-provider="antigravity"],
-.claudian-model-provider-tab[data-provider="antigravity"],
-.claudian-settings-provider-tab[data-provider="antigravity"] {
+.dsh-container[data-provider="antigravity"],
+.dsh-inline-input-container[data-provider="antigravity"],
+.dsh-inline-menu-layer[data-provider="antigravity"],
+.dsh-model-provider-tab[data-provider="antigravity"],
+.dsh-settings-provider-tab[data-provider="antigravity"] {
   /* Antigravity blue marks only its logo; its other accents read as normal text. */
-  --claudian-brand: var(--claudian-brand-neutral);
-  --claudian-brand-rgb: var(--claudian-brand-neutral-rgb);
-  --claudian-provider-logo: var(--claudian-brand-antigravity);
+  --dsh-brand: var(--dsh-brand-neutral);
+  --dsh-brand-rgb: var(--dsh-brand-neutral-rgb);
+  --dsh-provider-logo: var(--dsh-brand-antigravity);
 }
 
-.claudian-container[data-provider="deepseek"],
-.claudian-inline-input-container[data-provider="deepseek"],
-.claudian-inline-menu-layer[data-provider="deepseek"],
-.claudian-model-provider-tab[data-provider="deepseek"],
-.claudian-settings-provider-tab[data-provider="deepseek"] {
+.dsh-container[data-provider="deepseek"],
+.dsh-inline-input-container[data-provider="deepseek"],
+.dsh-inline-menu-layer[data-provider="deepseek"],
+.dsh-model-provider-tab[data-provider="deepseek"],
+.dsh-settings-provider-tab[data-provider="deepseek"] {
   /* DeepSeek blue marks only its logo; its other accents read as normal text. */
-  --claudian-brand: var(--claudian-brand-neutral);
-  --claudian-brand-rgb: var(--claudian-brand-neutral-rgb);
-  --claudian-provider-logo: var(--claudian-brand-deepseek);
+  --dsh-brand: var(--dsh-brand-neutral);
+  --dsh-brand-rgb: var(--dsh-brand-neutral-rgb);
+  --dsh-provider-logo: var(--dsh-brand-deepseek);
 }

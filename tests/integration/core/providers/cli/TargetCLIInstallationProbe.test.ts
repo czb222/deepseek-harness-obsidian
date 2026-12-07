@@ -45,7 +45,7 @@ describe('target CLI installation', () => {
     expect(lookup[2]).toMatchObject({ windowsVerbatimArguments: true, cwd: 'C:\\vault' });
     expect(readWSLExec({ args: [...lookup[1]!] }).args.slice(3)).toEqual([
       '/bin/sh', '-c', expect.stringContaining('command -v -- "$candidate"'),
-      'claudian-cli-probe', './my bin/codex',
+      'dsh-cli-probe', './my bin/codex',
     ]);
   });
 

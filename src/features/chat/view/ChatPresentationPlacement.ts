@@ -33,12 +33,12 @@ export class ChatPresentationPlacement {
   /** Builds the view-owned footer: chip slot, navigation row host, and composer slot. */
   mount(chatPanelEl: HTMLElement): void {
     this.chatPanelEl = chatPanelEl;
-    this.inputFooterEl = chatPanelEl.createDiv({ cls: 'claudian-input-footer' });
-    this.sideChatChipHostEl = this.inputFooterEl.createDiv({ cls: 'claudian-side-chat-chip-slot' });
+    this.inputFooterEl = chatPanelEl.createDiv({ cls: 'dsh-input-footer' });
+    this.sideChatChipHostEl = this.inputFooterEl.createDiv({ cls: 'dsh-side-chat-chip-slot' });
     this.inputNavRowHostEl = this.inputFooterEl.createDiv({
-      cls: 'claudian-input-nav-row claudian-view-input-nav-row',
+      cls: 'dsh-input-nav-row dsh-chat-view-input-nav-row',
     });
-    this.activeInputSlotEl = this.inputFooterEl.createDiv({ cls: 'claudian-active-input-slot' });
+    this.activeInputSlotEl = this.inputFooterEl.createDiv({ cls: 'dsh-active-input-slot' });
     this.navRowContentEl = null;
   }
 

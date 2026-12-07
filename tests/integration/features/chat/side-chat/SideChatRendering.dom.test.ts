@@ -26,7 +26,7 @@ it('defers hidden side-chat Markdown, catches up when visible, and releases view
     const { started } = await startSideChat(harness);
     harness.backend.latest.establishChild('side-session');
     const runtime = harness.controller.runtime!;
-    const messagesEl = harness.composerEl.querySelector<HTMLElement>('.claudian-side-chat-messages')!;
+    const messagesEl = harness.composerEl.querySelector<HTMLElement>('.dsh-side-chat-messages')!;
     vi.mocked(MarkdownRenderer.render).mockClear();
     const renderedMarkdown = () => vi.mocked(MarkdownRenderer.render).mock.calls
       .filter(([, , element]) => messagesEl.contains(element)).map(([, text]) => text);
@@ -48,7 +48,7 @@ it('defers hidden side-chat Markdown, catches up when visible, and releases view
     expect(runtime.state.lastMessage?.content).toBe('Hidden output and final output');
     expect(within(messagesEl).getByText('Hidden output and final output')).toBeTruthy();
     await harness.controller.discard();
-    const sideObservers = observers.filter(observer => observer.target?.classList.contains('claudian-side-chat-messages'));
+    const sideObservers = observers.filter(observer => observer.target?.classList.contains('dsh-side-chat-messages'));
     expect(sideObservers).toHaveLength(1);
     expect(sideObservers[0].disconnect).toHaveBeenCalledTimes(1);
   } finally {

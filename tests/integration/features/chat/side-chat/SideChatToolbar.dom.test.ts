@@ -73,17 +73,17 @@ it('refreshes destination settings when the side panel collapses, expands, and i
     side.collapse();
     fireEvent.click(ui.getByRole('button', { name: 'Explore settings' }));
     expect(ui.queryByRole('button', { name: 'Permission mode: YOLO' })).not.toBeNull();
-    expect(ui.getByText('Low', { selector: '.claudian-thinking-current' })).toBeDefined();
+    expect(ui.getByText('Low', { selector: '.dsh-thinking-current' })).toBeDefined();
     expect(ui.queryByRole('button', { name: 'Permission mode: Manual' })).toBeNull();
 
     fireEvent.click(ui.getByRole('button', { name: 'Collapse' }));
     expect(ui.queryByRole('button', { name: 'Permission mode: Manual' })).not.toBeNull();
-    expect(ui.getByText('High', { selector: '.claudian-thinking-current' })).toBeDefined();
+    expect(ui.getByText('High', { selector: '.dsh-thinking-current' })).toBeDefined();
     expect(ui.queryByRole('button', { name: 'Permission mode: YOLO' })).toBeNull();
 
     fireEvent.click(ui.getByRole('button', { name: 'Explore settings' }));
     expect(ui.queryByRole('button', { name: 'Permission mode: YOLO' })).not.toBeNull();
-    expect(ui.getByText('Low', { selector: '.claudian-thinking-current' })).toBeDefined();
+    expect(ui.getByText('Low', { selector: '.dsh-thinking-current' })).toBeDefined();
     expect(ui.queryByRole('button', { name: 'Permission mode: Manual' })).toBeNull();
 
     let finishDisposal!: () => void;
@@ -98,7 +98,7 @@ it('refreshes destination settings when the side panel collapses, expands, and i
     try {
       expect(side.destination).toBe('main');
       expect(ui.queryByRole('button', { name: 'Permission mode: Manual' })).not.toBeNull();
-    expect(ui.getByText('High', { selector: '.claudian-thinking-current' })).toBeDefined();
+    expect(ui.getByText('High', { selector: '.dsh-thinking-current' })).toBeDefined();
       expect(ui.queryByRole('button', { name: 'Permission mode: YOLO' })).toBeNull();
     } finally {
       finishDisposal();

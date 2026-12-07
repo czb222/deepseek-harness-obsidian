@@ -1,0 +1,188 @@
+/* DeepSeek Harness Chat - Modern UI Theme
+   精准覆写 DeepSeek Harness 原生类名（见 src/style/components/messages.css）
+   气泡本体是 .dsh-message-user > .dsh-message-content，
+   AI 消息 .dsh-message-assistant 无气泡背景（全宽文本流）。
+*/
+
+/* ============================================
+   设计令牌
+   ============================================ */
+.dsh-container {
+  --ds-primary: #4D6BFE;
+  --ds-primary-hover: #3B5BFD;
+  --ds-primary-light: #6B85FE;
+  --ds-accent: #059669;
+
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 10px;
+  --ds-radius-lg: 16px;
+
+  --ds-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --ds-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.07);
+  --ds-shadow-glow: 0 0 0 3px rgba(77, 107, 254, 0.15);
+
+  --ds-transition-fast: 150ms ease;
+  --ds-transition-base: 220ms ease;
+  --ds-ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* ============================================
+   用户消息气泡 —— 唯一的"气泡"
+   ============================================ */
+.dsh-message-user > .dsh-message-content {
+  background: linear-gradient(135deg, var(--ds-primary) 0%, var(--ds-primary-light) 100%);
+  color: #FFFFFF;
+  border-radius: var(--ds-radius-lg);
+  border-end-end-radius: var(--ds-radius-sm);
+  padding: 10px 16px;
+  box-shadow: 0 2px 10px rgba(77, 107, 254, 0.28);
+  transition: box-shadow var(--ds-transition-base), transform var(--ds-transition-base);
+}
+
+.dsh-message-user > .dsh-message-content:hover {
+  box-shadow: 0 4px 16px rgba(77, 107, 254, 0.38);
+  transform: translateY(-1px);
+}
+
+/* 用户消息内链接/代码在白色文字下的可读性 */
+.dsh-message-user > .dsh-message-content a {
+  color: #E8EDFF;
+  text-decoration: underline;
+}
+
+.dsh-message-user > .dsh-message-content code {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  border-radius: var(--ds-radius-sm);
+  padding: 1px 6px;
+}
+
+.dsh-message-user > .dsh-message-content ::selection {
+  background: rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+}
+
+/* ============================================
+   AI 消息 —— 全宽文本流，无气泡，仅左侧细分隔线
+   ============================================ */
+.dsh-message-assistant {
+  padding: 4px 14px 4px 16px;
+  border-inline-start: 2px solid transparent;
+  transition: border-color var(--ds-transition-base), background var(--ds-transition-base);
+  border-radius: 0 var(--ds-radius-md) var(--ds-radius-md) 0;
+}
+
+.dsh-message-assistant:hover {
+  border-inline-start-color: var(--ds-primary);
+  background: rgba(77, 107, 254, 0.04);
+}
+
+/* ============================================
+   消息进入动画（只加在内容层，避免与布局冲突）
+   ============================================ */
+@keyframes dsSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dsh-message-user > .dsh-message-content,
+.dsh-message-assistant {
+  animation: dsSlideIn 240ms var(--ds-ease-spring);
+}
+
+/* ============================================
+   输入区域
+   ============================================ */
+.dsh-composer,
+.dsh-input-container {
+  border-radius: var(--ds-radius-lg);
+  transition: border-color var(--ds-transition-fast), box-shadow var(--ds-transition-fast);
+}
+
+.dsh-composer:focus-within,
+.dsh-input-container:focus-within {
+  border-color: var(--ds-primary);
+  box-shadow: var(--ds-shadow-glow);
+}
+
+/* ============================================
+   代码块
+   ============================================ */
+.dsh-message-content pre {
+  border-radius: var(--ds-radius-md);
+  border: 1px solid var(--background-modifier-border);
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+  font-size: 0.9em;
+  line-height: 1.6;
+}
+
+.dsh-container .dsh-message-content :not(pre) > code {
+  background: var(--background-primary-alt);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--ds-radius-sm);
+  padding: 1px 6px;
+  font-size: 0.88em;
+}
+
+/* 用户气泡内的行内代码（深色底上）保持对比 */
+.dsh-message-user > .dsh-message-content :not(pre) > code {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: transparent;
+  color: #FFFFFF;
+}
+
+/* ============================================
+   滚动条
+   ============================================ */
+.dsh-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dsh-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dsh-messages::-webkit-scrollbar-thumb {
+  background: var(--background-modifier-border);
+  border-radius: 999px;
+}
+
+.dsh-messages::-webkit-scrollbar-thumb:hover {
+  background: var(--ds-primary);
+}
+
+/* ============================================
+   深色模式微调
+   ============================================ */
+body.theme-dark .dsh-message-user > .dsh-message-content {
+  box-shadow: 0 2px 10px rgba(77, 107, 254, 0.4);
+}
+
+body.theme-dark .dsh-message-assistant:hover {
+  background: rgba(77, 107, 254, 0.08);
+}
+
+/* ============================================
+   无障碍
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  .dsh-message-user > .dsh-message-content,
+  .dsh-message-assistant,
+  .dsh-composer,
+  .dsh-input-container {
+    animation: none;
+    transition: none;
+  }
+}
+
+.dsh-composer:focus-visible,
+.dsh-input-container:focus-visible {
+  outline: 2px solid var(--ds-primary);
+  outline-offset: 2px;
+}

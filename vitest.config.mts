@@ -15,8 +15,6 @@ const processFiles = [
   'tests/unit/i18n/i18n.test.ts',
   // The structuredClone polyfill returns arrays in the native V8 realm.
   'tests/integration/features/chat/composer/PromptHistoryNavigation.dom.test.ts',
-  // Pending native history I/O outlives a VM context's teardown.
-  'tests/integration/providers/codex/execution/CodexExecutionBackend.protocol.test.ts',
 ];
 
 for (const file of processFiles) {
@@ -35,14 +33,13 @@ export default defineConfig({
       { find: /^@\//, replacement: `${resolve('src')}/` },
       { find: /^@test\//, replacement: `${resolve('tests')}/` },
       { find: /^obsidian$/, replacement: resolve('tests/__mocks__/obsidian.ts') },
-      { find: /^@anthropic-ai\/claude-agent-sdk(?:\/core)?$/, replacement: resolve('tests/__mocks__/claude-agent-sdk.ts') },
     ],
   },
   test: {
     globals: true,
     environment: 'node',
     maxWorkers,
-    execArgv: [`--localstorage-file=${join(tmpdir(), 'claudian-localstorage')}`],
+    execArgv: [`--localstorage-file=${join(tmpdir(), 'dsh-localstorage')}`],
     // Preserve mock history and hook registration order.
     clearMocks: false,
     sequence: { hooks: 'list' },

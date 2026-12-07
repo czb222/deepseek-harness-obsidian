@@ -149,7 +149,7 @@ describe('renderInlineEditMarkdownPreview', () => {
     });
 
     expect(container.children).toHaveLength(1);
-    expect(within(container).getByText('Use $x^2$ here.').classList.contains('claudian-inline-markdown-fallback')).toBe(true);
+    expect(within(container).getByText('Use $x^2$ here.').classList.contains('dsh-inline-markdown-fallback')).toBe(true);
     expect(container.children[0].textContent).toBe('Use $x^2$ here.');
   });
 });

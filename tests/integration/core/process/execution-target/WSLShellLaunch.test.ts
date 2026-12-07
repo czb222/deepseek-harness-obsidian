@@ -32,7 +32,7 @@ for (const { name, executable } of shells) {
       }
     }
     beforeEach(async () => {
-      root = await fs.mkdtemp(path.join(tmpdir(), 'claudian-shell-'));
+      root = await fs.mkdtemp(path.join(tmpdir(), 'dsh-shell-'));
       await writeFixture();
       noise = '';
       stderr = '';
@@ -40,7 +40,7 @@ for (const { name, executable } of shells) {
         const decoded = readWSLExec({ args: [...args!] });
         const child = spawnNative(decoded.command, decoded.args, { cwd: root, env: {
           ...spawnOptions?.env, SHELL: executable, HOME: root, ZDOTDIR: root, XDG_CONFIG_HOME: `${root}/config`,
-          CLAUDIAN_WSL_TEST_HOME: root, CLAUDIAN_WSL_TEST_NOISE: noise,
+          DSH_WSL_TEST_HOME: root, DSH_WSL_TEST_NOISE: noise,
         } });
         child.stderr.on('data', chunk => { stderr = (stderr + String(chunk)).slice(-1000); });
         return child;

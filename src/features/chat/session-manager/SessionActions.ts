@@ -110,14 +110,14 @@ const ROW_ACTION_TITLES: Readonly<Record<SessionRowActionKind, ActionText>> = {
 };
 
 const INLINE_BUTTONS: Readonly<Partial<Record<SessionRowActionKind, { cls: string; icon: string }>>> = {
-  'open-in-new-tab': { cls: 'claudian-open-new-tab-btn', icon: 'square-plus' },
-  'assign-device': { cls: 'claudian-assign-device-btn', icon: 'monitor-down' },
-  pin: { cls: 'claudian-pin-btn', icon: 'pin' },
-  unpin: { cls: 'claudian-pin-btn', icon: 'pin-off' },
+  'open-in-new-tab': { cls: 'dsh-open-new-tab-btn', icon: 'square-plus' },
+  'assign-device': { cls: 'dsh-assign-device-btn', icon: 'monitor-down' },
+  pin: { cls: 'dsh-pin-btn', icon: 'pin' },
+  unpin: { cls: 'dsh-pin-btn', icon: 'pin-off' },
   rename: { cls: '', icon: 'pencil' },
-  archive: { cls: 'claudian-archive-btn', icon: 'archive' },
-  restore: { cls: 'claudian-restore-btn', icon: 'undo-2' },
-  delete: { cls: 'claudian-delete-btn', icon: 'trash-2' },
+  archive: { cls: 'dsh-archive-btn', icon: 'archive' },
+  restore: { cls: 'dsh-restore-btn', icon: 'undo-2' },
+  delete: { cls: 'dsh-delete-btn', icon: 'trash-2' },
 };
 
 type SynchronousRowActionKind = 'rename' | 'mark-unread' | 'mark-read' | 'move-to-project';
@@ -198,7 +198,7 @@ export function resolveRowActions(
     const readAction = readStateAction(input);
     if (readAction) actions.push(readAction);
   }
-  // The ID lets the user point an agent's claudian_send_message at this session.
+  // The ID lets the user point an agent's dsh_send_message at this session.
   actions.push(action('rename'), action('copy-session-id'));
   if (mode === 'active') {
     actions.push(action('move-to-project'));
@@ -245,7 +245,7 @@ export class SessionActions {
       const presentation = INLINE_BUTTONS[rowAction.kind];
       if (!presentation) continue;
       const button = actionsEl.createEl('button', {
-        cls: ['claudian-action-btn', presentation.cls].filter(Boolean).join(' '),
+        cls: ['dsh-action-btn', presentation.cls].filter(Boolean).join(' '),
         attr: { type: 'button' },
       });
       setIcon(button, presentation.icon);

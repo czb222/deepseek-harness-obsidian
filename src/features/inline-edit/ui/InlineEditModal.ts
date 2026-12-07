@@ -116,7 +116,7 @@ function buildInlineEditInputDecorations(options: {
   const lineStart = options.doc.lineAt(options.inputPos).from;
   return Decoration.set([
     Decoration.line({
-      class: 'claudian-inline-input-line',
+      class: 'dsh-inline-input-line',
     }).range(lineStart),
     Decoration.widget({
       widget: options.widget,
@@ -168,11 +168,11 @@ const inlineEditField = StateField.define<DecorationSet>({
 function getDiffBlockClass(type: DiffOp['type']): string {
   switch (type) {
     case 'delete':
-      return 'claudian-diff-del';
+      return 'dsh-diff-del';
     case 'insert':
-      return 'claudian-diff-ins';
+      return 'dsh-diff-ins';
     default:
-      return 'claudian-diff-equal';
+      return 'dsh-diff-equal';
   }
 }
 
@@ -517,19 +517,19 @@ export class InlineEditSession {
     if (this.inputResources) this.destroyInputDOM(this.inputResources.container);
     const ownerDocument = this.getOwnerDocument();
     const container = createDiv({
-      cls: 'claudian-inline-input-container',
+      cls: 'dsh-inline-input-container',
       attr: { 'data-provider': this.#inlineEdit.providerId },
     });
     this.containerEl = container;
 
     // The widget root only spaces the card: Obsidian zeroes editor widget margins.
-    const cardEl = container.createDiv({ cls: 'claudian-inline-composer' });
-    this.agentReplyEl = cardEl.createDiv({ cls: 'claudian-inline-agent-reply claudian-hidden' });
+    const cardEl = container.createDiv({ cls: 'dsh-inline-composer' });
+    this.agentReplyEl = cardEl.createDiv({ cls: 'dsh-inline-agent-reply dsh-hidden' });
 
-    const inputWrap = cardEl.createDiv({ cls: 'claudian-inline-input-wrap' });
+    const inputWrap = cardEl.createDiv({ cls: 'dsh-inline-input-wrap' });
 
     const inputEl = inputWrap.createEl('input', {
-      cls: 'claudian-inline-input',
+      cls: 'dsh-inline-input',
       attr: {
         type: 'text',
         'aria-label': this.mode === 'cursor' ? 'Insert instructions' : 'Edit instructions',
@@ -541,12 +541,12 @@ export class InlineEditSession {
     this.inputEl = inputEl;
     inputEl.value = this.instructionDraft;
 
-    this.spinnerEl = inputWrap.createDiv({ cls: 'claudian-inline-spinner claudian-hidden' });
-    this.modelToolbarEl = inputWrap.createDiv({ cls: 'claudian-input-toolbar claudian-inline-model-toolbar' });
+    this.spinnerEl = inputWrap.createDiv({ cls: 'dsh-inline-spinner dsh-hidden' });
+    this.modelToolbarEl = inputWrap.createDiv({ cls: 'dsh-input-toolbar dsh-inline-model-toolbar' });
     const menus = new ToolbarMenuGroup();
     // Obsidian clips editor widgets, so the open model menu floats in a layer outside the editor.
     const menuLayer = ownerDocument.body.createDiv({
-      cls: 'claudian-inline-menu-layer',
+      cls: 'dsh-inline-menu-layer',
       attr: { 'data-provider': this.#inlineEdit.providerId },
     });
     const modelSelector = new ModelSelector(this.modelToolbarEl, this.#modelPickerCallbacks(), menus, menuLayer);
@@ -623,7 +623,7 @@ export class InlineEditSession {
       onModelChange: async (model) => {
         const providerId = this.#getModelProvider(model);
         if (!providerId) {
-          new Notice('Select an available model in Claudian settings.');
+          new Notice('Select an available model in settings.');
           return;
         }
         // The chip shows the pick at once; another provider starts behind it.
@@ -766,8 +766,8 @@ export class InlineEditSession {
   #showGenerating(generating: boolean): void {
     if (this.inputEl) this.inputEl.disabled = generating;
     if (generating) this.inputResources?.menus.closeOpenMenu();
-    this.spinnerEl?.toggleClass('claudian-hidden', !generating);
-    this.modelToolbarEl?.toggleClass('claudian-hidden', generating);
+    this.spinnerEl?.toggleClass('dsh-hidden', !generating);
+    this.modelToolbarEl?.toggleClass('dsh-hidden', generating);
   }
 
   destroyDiffPreviewDOM(container: HTMLElement): void {
@@ -784,19 +784,19 @@ export class InlineEditSession {
   }
 
   createDiffPreviewDOM(diffOps: DiffOp[]): HTMLElement {
-    const previewEl = createDiv({ cls: 'claudian-inline-diff-preview' });
+    const previewEl = createDiv({ cls: 'dsh-inline-diff-preview' });
     this.containerEl = previewEl;
 
-    const bodyEl = previewEl.createDiv({ cls: 'claudian-inline-diff-preview-body markdown-rendered' });
+    const bodyEl = previewEl.createDiv({ cls: 'dsh-inline-diff-preview-body markdown-rendered' });
 
-    const actionsEl = previewEl.createDiv({ cls: 'claudian-inline-preview-actions' });
+    const actionsEl = previewEl.createDiv({ cls: 'dsh-inline-preview-actions' });
     actionsEl.setAttribute('role', 'toolbar');
     actionsEl.setAttribute('aria-label', 'Inline edit actions');
-    const statsEl = actionsEl.createDiv({ cls: 'claudian-inline-diff-stats' });
+    const statsEl = actionsEl.createDiv({ cls: 'dsh-inline-diff-stats' });
     const removed = countDiffLines(diffOps, 'delete');
     const added = countDiffLines(diffOps, 'insert');
-    if (removed > 0) statsEl.createSpan({ cls: 'claudian-inline-diff-stat-del', text: `−${removed}` });
-    if (added > 0) statsEl.createSpan({ cls: 'claudian-inline-diff-stat-ins', text: `+${added}` });
+    if (removed > 0) statsEl.createSpan({ cls: 'dsh-inline-diff-stat-del', text: `−${removed}` });
+    if (added > 0) statsEl.createSpan({ cls: 'dsh-inline-diff-stat-ins', text: `+${added}` });
     statsEl.createSpan({ text: removed + added === 1 ? 'line' : 'lines' });
     actionsEl.appendChild(this.#createPreviewActionButton('Reject', 'reject', 'Esc', () => this.reject()));
     actionsEl.appendChild(this.#createPreviewActionButton('Accept', 'accept', '↵', () => this.accept()));
@@ -812,7 +812,7 @@ export class InlineEditSession {
     onClick: () => void
   ): HTMLButtonElement {
     const button = createEl('button', {
-      cls: `claudian-inline-preview-action ${variant}`,
+      cls: `dsh-inline-preview-action ${variant}`,
       text: label,
       attr: {
         type: 'button',
@@ -820,7 +820,7 @@ export class InlineEditSession {
         'aria-keyshortcuts': variant === 'accept' ? 'Enter' : 'Escape',
       },
     });
-    button.createEl('kbd', { cls: 'claudian-inline-preview-key', text: keyHint, attr: { 'aria-hidden': 'true' } });
+    button.createEl('kbd', { cls: 'dsh-inline-preview-key', text: keyHint, attr: { 'aria-hidden': 'true' } });
     button.addEventListener('click', (event: MouseEvent) => {
       event.preventDefault?.();
       event.stopPropagation?.();
@@ -855,7 +855,7 @@ export class InlineEditSession {
       if (this.settled || !this.containerEl?.contains(container)) return;
       if (!document.markdown) continue;
 
-      const opEl = container.createDiv({ cls: `claudian-diff-block ${getDiffBlockClass(document.type)}` });
+      const opEl = container.createDiv({ cls: `dsh-diff-block ${getDiffBlockClass(document.type)}` });
       await this.#renderMarkdownPreview(opEl, document.markdown);
     }
   }
@@ -967,7 +967,7 @@ export class InlineEditSession {
     this.releasePreviews(replyEl);
     const renderedEl = this.agentReplyEl.createDiv();
 
-    replyEl.removeClass('claudian-hidden');
+    replyEl.removeClass('dsh-hidden');
     replyEl.empty();
     void this.#renderMarkdownPreview(renderedEl, message, replyEl).then(() => {
       if (renderVersion !== this.agentReplyRenderVersion || replyEl !== this.agentReplyEl) {

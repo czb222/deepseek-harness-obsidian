@@ -63,5 +63,8 @@
 /* Accessibility */
 @import url("./accessibility.css");
 
+/* Custom theme overrides */
+@import url("./custom/theme.css");
+
 /* Utilities imported last to preserve cascade priority without importance flags */
 @import url("./base/visibility.css");

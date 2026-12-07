@@ -1,5 +1,5 @@
 {
-  "name": "claudian-mutation-tools",
+  "name": "dsh-mutation-tools",
   "private": true,
   "type": "module",
   "dependencies": {

@@ -40,7 +40,7 @@ export class EnvSnippetModal extends AccessibleModal {
     const { contentEl } = this;
     this.setTitle(this.snippet ? t('settings.envSnippets.modal.titleEdit') : t('settings.envSnippets.modal.titleSave'));
 
-    this.modalEl.addClass('claudian-env-snippet-modal');
+    this.modalEl.addClass('dsh-env-snippet-modal');
 
     let nameEl: HTMLInputElement;
     let descEl: HTMLInputElement;
@@ -102,7 +102,7 @@ export class EnvSnippetModal extends AccessibleModal {
 
       saving = true;
       const controls = contentEl.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLButtonElement>(
-        'input, textarea, button:not(.claudian-cancel-btn)',
+        'input, textarea, button:not(.dsh-cancel-btn)',
       );
       for (const control of controls) control.disabled = true;
       try {
@@ -132,14 +132,14 @@ export class EnvSnippetModal extends AccessibleModal {
       const uniqueModelIds = ProviderRegistry.getCustomModelIds(envVars);
 
       if (uniqueModelIds.size === 0) {
-        contextLimitsContainer.addClass('claudian-hidden');
+        contextLimitsContainer.addClass('dsh-hidden');
         return;
       }
 
-      contextLimitsContainer.removeClass('claudian-hidden');
+      contextLimitsContainer.removeClass('dsh-hidden');
 
       const existingLimits = this.snippet?.contextLimits ?? this.plugin.settings.customContextLimits ?? {};
-      const existingAliases = this.snippet?.modelAliases ?? (ProviderRegistry.getChatUIConfig('claude').customModelAliases?.get(this.plugin.settings) ?? {});
+      const existingAliases = this.snippet?.modelAliases ?? (ProviderRegistry.getChatUIConfig('deepseek').customModelAliases?.get(this.plugin.settings) ?? {});
 
       contextLimitsContainer.createDiv({
         text: t('settings.customModelOverrides.name'),
@@ -151,14 +151,14 @@ export class EnvSnippetModal extends AccessibleModal {
       });
 
       for (const modelId of uniqueModelIds) {
-        const row = contextLimitsContainer.createDiv({ cls: 'claudian-snippet-limit-row' });
-        row.createSpan({ text: modelId, cls: 'claudian-snippet-limit-model' });
-        row.createSpan({ cls: 'claudian-snippet-limit-spacer' });
+        const row = contextLimitsContainer.createDiv({ cls: 'dsh-snippet-limit-row' });
+        row.createSpan({ text: modelId, cls: 'dsh-snippet-limit-model' });
+        row.createSpan({ cls: 'dsh-snippet-limit-spacer' });
 
         const aliasInput = row.createEl('input', {
           type: 'text',
           placeholder: t('settings.customModelAliases.placeholder'),
-          cls: 'claudian-snippet-alias-input',
+          cls: 'dsh-snippet-alias-input',
         });
         aliasInput.value = draftAliases.get(modelId)
           ?? (Object.prototype.hasOwnProperty.call(existingAliases, modelId) ? existingAliases[modelId] : '');
@@ -169,7 +169,7 @@ export class EnvSnippetModal extends AccessibleModal {
         const input = row.createEl('input', {
           type: 'text',
           placeholder: '200k',
-          cls: 'claudian-snippet-limit-input',
+          cls: 'dsh-snippet-limit-input',
         });
         input.value = draftLimits.get(modelId)
           ?? (Object.prototype.hasOwnProperty.call(existingLimits, modelId) ? formatContextLimit(existingLimits[modelId]) : '');
@@ -209,24 +209,24 @@ export class EnvSnippetModal extends AccessibleModal {
         text.inputEl.rows = 8;
         text.inputEl.addEventListener('blur', () => renderContextLimitFields());
       });
-    envVarsSetting.settingEl.addClass('claudian-env-snippet-setting');
-    envVarsSetting.controlEl.addClass('claudian-env-snippet-control');
+    envVarsSetting.settingEl.addClass('dsh-env-snippet-setting');
+    envVarsSetting.controlEl.addClass('dsh-env-snippet-control');
 
-    contextLimitsContainer = contentEl.createDiv({ cls: 'claudian-snippet-context-limits' });
+    contextLimitsContainer = contentEl.createDiv({ cls: 'dsh-snippet-context-limits' });
     renderContextLimitFields();
 
-    const buttonContainer = contentEl.createDiv({ cls: 'claudian-snippet-buttons' });
+    const buttonContainer = contentEl.createDiv({ cls: 'dsh-snippet-buttons' });
 
     const cancelBtn = buttonContainer.createEl('button', {
       text: t('settings.envSnippets.modal.cancel'),
-      cls: 'claudian-cancel-btn',
+      cls: 'dsh-cancel-btn',
       attr: { type: 'button' },
     });
     cancelBtn.addEventListener('click', () => this.close());
 
     const saveBtn = buttonContainer.createEl('button', {
       text: this.snippet ? t('settings.envSnippets.modal.update') : t('settings.envSnippets.modal.save'),
-      cls: 'claudian-save-btn',
+      cls: 'dsh-save-btn',
       attr: { type: 'button' },
     });
     saveBtn.addEventListener('click', () => { void saveSnippet(); });
@@ -263,18 +263,18 @@ export class EnvSnippetManager {
   private render() {
     this.containerEl.empty();
 
-    const headerEl = this.containerEl.createDiv({ cls: 'claudian-snippet-header' });
-    headerEl.createSpan({ text: t('settings.envSnippets.name'), cls: 'claudian-snippet-label' });
+    const headerEl = this.containerEl.createDiv({ cls: 'dsh-snippet-header' });
+    headerEl.createSpan({ text: t('settings.envSnippets.name'), cls: 'dsh-snippet-label' });
 
     const snippets = this.plugin.settings.envSnippets.filter((snippet) => this.#shouldDisplaySnippet(snippet));
 
     // The empty state is itself the save action, so the header button only appears beside a list.
     if (snippets.length === 0) {
       const emptyBtn = this.containerEl.createEl('button', {
-        cls: 'claudian-snippet-empty',
+        cls: 'dsh-snippet-empty',
         attr: { type: 'button' },
       });
-      setIcon(emptyBtn.createSpan({ cls: 'claudian-snippet-empty-icon' }), 'plus');
+      setIcon(emptyBtn.createSpan({ cls: 'dsh-snippet-empty-icon' }), 'plus');
       emptyBtn.createSpan({ text: t('settings.envSnippets.saveCurrent') });
       emptyBtn.addEventListener('click', () => {
         void this.#saveCurrentEnv();
@@ -283,7 +283,7 @@ export class EnvSnippetManager {
     }
 
     const saveBtn = headerEl.createEl('button', {
-      cls: 'claudian-settings-action-btn',
+      cls: 'dsh-settings-action-btn',
       attr: { type: 'button', 'aria-label': t('settings.envSnippets.addBtn') },
     });
     setIcon(saveBtn, 'plus');
@@ -291,25 +291,25 @@ export class EnvSnippetManager {
       void this.#saveCurrentEnv();
     });
 
-    const listEl = this.containerEl.createDiv({ cls: 'claudian-snippet-list' });
+    const listEl = this.containerEl.createDiv({ cls: 'dsh-snippet-list' });
 
     for (const snippet of snippets) {
-      const itemEl = listEl.createDiv({ cls: 'claudian-snippet-item' });
+      const itemEl = listEl.createDiv({ cls: 'dsh-snippet-item' });
 
-      const infoEl = itemEl.createDiv({ cls: 'claudian-snippet-info' });
+      const infoEl = itemEl.createDiv({ cls: 'dsh-snippet-info' });
 
-      const nameEl = infoEl.createDiv({ cls: 'claudian-snippet-name' });
+      const nameEl = infoEl.createDiv({ cls: 'dsh-snippet-name' });
       nameEl.setText(snippet.name);
 
       if (snippet.description) {
-        const descEl = infoEl.createDiv({ cls: 'claudian-snippet-description' });
+        const descEl = infoEl.createDiv({ cls: 'dsh-snippet-description' });
         descEl.setText(snippet.description);
       }
 
-      const actionsEl = itemEl.createDiv({ cls: 'claudian-snippet-actions' });
+      const actionsEl = itemEl.createDiv({ cls: 'dsh-snippet-actions' });
 
       const restoreBtn = actionsEl.createEl('button', {
-        cls: 'claudian-settings-action-btn',
+        cls: 'dsh-settings-action-btn',
         attr: { type: 'button', 'aria-label': t('settings.envSnippets.insert') },
       });
       setIcon(restoreBtn, 'clipboard-paste');
@@ -324,7 +324,7 @@ export class EnvSnippetManager {
       });
 
       const editBtn = actionsEl.createEl('button', {
-        cls: 'claudian-settings-action-btn',
+        cls: 'dsh-settings-action-btn',
         attr: { type: 'button', 'aria-label': t('common.edit') },
       });
       setIcon(editBtn, 'pencil');
@@ -333,7 +333,7 @@ export class EnvSnippetManager {
       });
 
       const deleteBtn = actionsEl.createEl('button', {
-        cls: 'claudian-settings-action-btn claudian-settings-delete-btn',
+        cls: 'dsh-settings-action-btn dsh-settings-delete-btn',
         attr: { type: 'button', 'aria-label': t('common.delete') },
       });
       setIcon(deleteBtn, 'trash-2');
@@ -401,7 +401,7 @@ export class EnvSnippetManager {
       // Explicit empty aliases clear the aliases for this snippet's model IDs.
       if (snippet.modelAliases) {
         const modelIds = ProviderRegistry.getCustomModelIds(parseEnvironmentVariables(snippet.envVars));
-        const modelAliases = ProviderRegistry.getChatUIConfig('claude').customModelAliases;
+        const modelAliases = ProviderRegistry.getChatUIConfig('deepseek').customModelAliases;
         const nextAliases = new Map(Object.entries(modelAliases?.get(settings) ?? {}));
         for (const modelId of modelIds) {
           const alias = Object.prototype.hasOwnProperty.call(snippet.modelAliases, modelId)
@@ -417,7 +417,7 @@ export class EnvSnippetManager {
     });
 
     this.onContextLimitsChange?.();
-    if (snippet.modelAliases) this.plugin.notifyProviderChatOptionsChanged('claude');
+    if (snippet.modelAliases) this.plugin.notifyProviderChatOptionsChanged('deepseek');
   }
 
   #editSnippet(snippet: EnvSnippet) {
@@ -467,7 +467,7 @@ export class EnvSnippetManager {
   }
 
   #syncTextareaValue(scope: EnvironmentScope, value: string): void {
-    const selector = `.claudian-settings-env-textarea[data-env-scope="${scope}"]`;
+    const selector = `.dsh-settings-env-textarea[data-env-scope="${scope}"]`;
     const envTextarea = (this.containerEl.ownerDocument ?? window.document).querySelector<HTMLTextAreaElement>(selector);
     if (envTextarea) {
       envTextarea.value = value;

@@ -118,8 +118,8 @@ describe('ResumeSessionDropdown', () => {
         containerEl, inputEl, [], null, callbacks
       );
 
-      const dropdownEl = containerEl.querySelector<HTMLElement>('.claudian-resume-dropdown')!;
-      const emptyEl = dropdownEl?.querySelector('.claudian-resume-empty');
+      const dropdownEl = containerEl.querySelector<HTMLElement>('.dsh-resume-dropdown')!;
+      const emptyEl = dropdownEl?.querySelector('.dsh-resume-empty');
       expect(emptyEl).toBeDefined();
       expect(emptyEl?.textContent).toBe('No conversations');
 
@@ -131,7 +131,7 @@ describe('ResumeSessionDropdown', () => {
         containerEl, inputEl, conversations, null, callbacks
       );
 
-      const dropdownEl = containerEl.querySelector<HTMLElement>('.claudian-resume-dropdown')!;
+      const dropdownEl = containerEl.querySelector<HTMLElement>('.dsh-resume-dropdown')!;
       expect(dropdownEl).toBeDefined();
       expect(dropdownEl.hasClass('visible')).toBe(true);
       expect(dropdown.isVisible()).toBe(true);
@@ -173,7 +173,7 @@ describe('ResumeSessionDropdown', () => {
       );
 
       // Hide it first
-      const dropdownEl = containerEl.querySelector<HTMLElement>('.claudian-resume-dropdown')!;
+      const dropdownEl = containerEl.querySelector<HTMLElement>('.dsh-resume-dropdown')!;
       dropdownEl.removeClass('visible');
 
       const event = key('ArrowDown');
@@ -336,7 +336,7 @@ describe('ResumeSessionDropdown', () => {
         containerEl, inputEl, conversations, 'conv-1', callbacks
       );
 
-      const dropdownEl = containerEl.querySelector<HTMLElement>('.claudian-resume-dropdown')!;
+      const dropdownEl = containerEl.querySelector<HTMLElement>('.dsh-resume-dropdown')!;
       const items = within(dropdownEl).getAllByRole('option');
       // Find a non-current item (conv-2 is first, conv-1 is current)
       const nonCurrentItem = items.find(item => within(item).queryByText('Current session') === null);
@@ -352,7 +352,7 @@ describe('ResumeSessionDropdown', () => {
         containerEl, inputEl, conversations, 'conv-2', callbacks
       );
 
-      const dropdownEl = containerEl.querySelector<HTMLElement>('.claudian-resume-dropdown')!;
+      const dropdownEl = containerEl.querySelector<HTMLElement>('.dsh-resume-dropdown')!;
       const items = within(dropdownEl).getAllByRole('option');
       // conv-2 is first after sorting and is current
       const currentItem = items.find(item => within(item).queryByText('Current session') !== null);

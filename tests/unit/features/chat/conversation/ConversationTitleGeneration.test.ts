@@ -1,13 +1,13 @@
 import '@/providers';
 
 import { claudeCatalogFixture } from '@test/helpers/claudeModels';
-import { DEFAULT_CLAUDIAN_SETTINGS } from '@test/helpers/defaultSettings';
+import { DEFAULT_DSH_SETTINGS } from '@test/helpers/defaultSettings';
 import { testDate } from '@test/helpers/testClock';
 import { Notice } from 'obsidian';
 import type { Mock } from 'vitest';
 
 import type { TitleGenerationService } from '@/core/providers/types';
-import type { ClaudianSettings } from '@/core/types';
+import type { DshSettings } from '@/core/types';
 import {
   ConversationTitleGeneration,
   fallbackConversationTitle,
@@ -37,7 +37,7 @@ describe('fallbackConversationTitle', () => {
 
 describe('ConversationTitleGeneration', () => {
   let host: {
-    settings: ClaudianSettings;
+    settings: DshSettings;
     getConversationById: Mock;
     renameConversation: Mock;
     completeConversationTitleGeneration: Mock;
@@ -54,7 +54,7 @@ describe('ConversationTitleGeneration', () => {
     vi.clearAllMocks();
     host = {
       settings: {
-        ...DEFAULT_CLAUDIAN_SETTINGS,
+        ...DEFAULT_DSH_SETTINGS,
         enableAutoTitleGeneration: true,
         titleGenerationModel: 'haiku',
         providerConfigs: { claude: claudeCatalogFixture(['haiku']) },

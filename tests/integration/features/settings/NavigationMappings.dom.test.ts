@@ -8,7 +8,7 @@ import { createFeatureHostFixture } from '@test/helpers/FeatureHostFixture';
 import { createObsidianPlugin } from '@test/helpers/ObsidianSettingsHost';
 import { fireEvent, within } from '@testing-library/dom';
 
-import { ClaudianSettingTab } from '@/features/settings/ClaudianSettings';
+import { DshSettingTab } from '@/features/settings/DshSettingsTab';
 import { buildNavMappingText } from '@/features/settings/keyboardNavigation';
 import { t } from '@/i18n/i18n';
 
@@ -26,7 +26,7 @@ it('keeps and then persists the newer navigation draft when an older save comple
       if (saved.length === 1) await gate;
     },
   });
-  const tab = new ClaudianSettingTab(host.app, createObsidianPlugin(host.app), host);
+  const tab = new DshSettingTab(host.app, createObsidianPlugin(host.app), host);
   const container = document.body.createDiv();
   try {
     tab['renderGeneralTab'](container);

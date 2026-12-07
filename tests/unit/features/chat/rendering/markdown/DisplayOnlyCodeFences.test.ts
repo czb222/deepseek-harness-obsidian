@@ -38,20 +38,20 @@ describe('DisplayOnlyCodeFences', () => {
     const prepared = prepareDisplayOnlyCodeFences(markdown);
 
     expect(prepared.markdown).toBe([
-      '> ```claudian-display-only-fence-0',
+      '> ```dsh-display-only-fence-0',
       '> TABLE file.name',
       '> ```',
-      '- ~~~claudian-display-only-fence-1 title="sample"',
+      '- ~~~dsh-display-only-fence-1 title="sample"',
       '  const value = 1;',
       '  ~~~',
     ].join('\n'));
     expect(prepared.fences).toEqual([
       {
-        placeholderLanguage: 'claudian-display-only-fence-0',
+        placeholderLanguage: 'dsh-display-only-fence-0',
         originalLanguage: 'dataview',
       },
       {
-        placeholderLanguage: 'claudian-display-only-fence-1',
+        placeholderLanguage: 'dsh-display-only-fence-1',
         originalLanguage: 'typescript',
       },
     ]);
@@ -69,7 +69,7 @@ describe('DisplayOnlyCodeFences', () => {
     const prepared = prepareDisplayOnlyCodeFences(markdown);
 
     expect(prepared.markdown).toBe([
-      '````claudian-display-only-fence-0',
+      '````dsh-display-only-fence-0',
       '```dataview',
       'TABLE file.name',
       '```',
@@ -96,7 +96,7 @@ describe('DisplayOnlyCodeFences', () => {
       '```',
       'plain code',
       '```',
-      '```claudian-display-only-fence-0',
+      '```dsh-display-only-fence-0',
       'TABLE file.name',
     ].join('\n'));
     expect(prepared.fences).toHaveLength(1);

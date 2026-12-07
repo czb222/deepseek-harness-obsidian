@@ -16,11 +16,11 @@ const args = process.argv.slice(2);
 const patchPath = args[args.indexOf('--patch') + 1];
 const patch = JSON.parse(readFileSync(patchPath, 'utf8'));
 const rows = patch.flatMap(row => row.insert ?? []);
-const preset = rows.find(row => row.config?.id === 'claudian');
-const compatibility = preset.config.plugins.find(row => row.id === 'claudian-compatibility');
-const sessions = preset.config.plugins.find(row => row.id === 'claudian-sessions');
-const ephemeral = rows.find(row => row.id === 'claudian-ephemeral');
-const lifecycle = rows.find(row => row.id === 'claudian-lifecycle');
+const preset = rows.find(row => row.config?.id === 'dsh-chat');
+const compatibility = preset.config.plugins.find(row => row.id === 'dsh-compatibility');
+const sessions = preset.config.plugins.find(row => row.id === 'dsh-sessions');
+const ephemeral = rows.find(row => row.id === 'dsh-ephemeral');
+const lifecycle = rows.find(row => row.id === 'dsh-lifecycle');
 await import(pathToFileURL(ephemeral.name).href);
 // Exercise Linux access to all generated ephemeral paths without claiming native guard semantics.
 readFileSync(ephemeral.config.stateFile, 'utf8');
@@ -91,7 +91,7 @@ async function call(method, args) {
     return {
       platform: process.platform, executable: process.execPath, cwd: process.cwd(), args, patchPath,
       plugins: preset.config.plugins.map(row => row.id), httpAuth, websocketAuth,
-      relayHasCredentials: !!JSON.parse(process.env.CLAUDIAN_DEEPSEEK_SESSION_RELAY ?? '{}').env?.CLAUDIAN_SESSION_TOOL_ROUTE,
+      relayHasCredentials: !!JSON.parse(process.env.DSH_DEEPSEEK_SESSION_RELAY ?? '{}').env?.DSH_OBSIDIAN_SESSION_TOOL_ROUTE,
       prompt: native.sections[0].text({ agent }), presentation: native.log,
       promptFile: join(compatibility.config.promptDirectory, createHash('sha256').update('root').digest('hex') + '.txt'),
       forks: JSON.parse(readFileSync(ephemeral.config.stateFile, 'utf8')).forks,

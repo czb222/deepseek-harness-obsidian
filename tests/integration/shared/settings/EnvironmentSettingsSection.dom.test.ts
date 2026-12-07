@@ -37,7 +37,7 @@ it.each([
   const applyEnvironmentVariables = vi.spyOn(host, 'applyEnvironmentVariables');
   const applyEnvironmentVariablesBatch = vi.spyOn(host, 'applyEnvironmentVariablesBatch');
   const mutateSettings = vi.spyOn(host, 'mutateSettings');
-  const root = document.body.createDiv({ cls: 'claudian-settings' });
+  const root = document.body.createDiv({ cls: 'dsh-settings' });
   const general = root.createDiv();
   const specific = root.createDiv();
   const sharedRefresh = vi.fn();
@@ -59,7 +59,7 @@ it.each([
   expect((within(general).getByRole('textbox', { name: 'Shared environment' }) as HTMLTextAreaElement).value).toBe(shared);
   const message = within(general).queryByText(/^Review environment ownership/);
   expect(message?.textContent ?? null).toBe(warning);
-  expect(message?.classList.contains('claudian-hidden') ?? false).toBe(false);
+  expect(message?.classList.contains('dsh-hidden') ?? false).toBe(false);
   expect(within(specific).queryByText(/^Review environment ownership/)).toBeNull();
   expect(await axe(root)).toHaveNoViolations();
 });
@@ -75,7 +75,7 @@ it('shows the generic environment update notice when the detached update fails',
   );
   const { host } = await createProviderHostFixture({ overrides: { applyEnvironmentVariables } });
 
-  const root = document.body.createDiv({ cls: 'claudian-settings' });
+  const root = document.body.createDiv({ cls: 'dsh-settings' });
   const general = root.createDiv();
   renderEnvironmentSettingsSection({
     container: general,
@@ -112,7 +112,7 @@ it('refreshes the rendered CLI installation after a successful environment updat
   const inspect = vi.fn(async () => installation);
   const { host } = await createProviderHostFixture({ overrides: { applyEnvironmentVariables } });
 
-  const root = document.body.createDiv({ cls: 'claudian-settings' });
+  const root = document.body.createDiv({ cls: 'dsh-settings' });
   const general = root.createDiv();
   renderEnvironmentSettingsSection({
     container: general,
@@ -161,7 +161,7 @@ it('recovers with a refreshed installation when a later environment update succe
   const renderCustomContextLimits = vi.fn();
   const { host } = await createProviderHostFixture({ overrides: { applyEnvironmentVariables } });
 
-  const root = document.body.createDiv({ cls: 'claudian-settings' });
+  const root = document.body.createDiv({ cls: 'dsh-settings' });
   const general = root.createDiv();
   renderEnvironmentSettingsSection({
     container: general,
@@ -236,7 +236,7 @@ it.each(applyFailureCases)('shows only generic feedback without leakage for a $l
   );
   const { host } = await createProviderHostFixture({ overrides: { applyEnvironmentVariables } });
 
-  const root = document.body.createDiv({ cls: 'claudian-settings' });
+  const root = document.body.createDiv({ cls: 'dsh-settings' });
   const general = root.createDiv();
   renderEnvironmentSettingsSection({
     container: general,

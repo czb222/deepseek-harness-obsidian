@@ -16,8 +16,8 @@
   "chat": {
     "promptSuggestionHint": "按 Tab 接受",
     "selectAvailableModel": "请先选择可用的模型再发送。",
-    "reloadingHistory": "此对话在 Claudian 之外发生了变化，正在重新加载。加载完成后请重新发送。",
-    "selectAvailableTitleModel": "请在 Claudian 设置中选择可用的标题生成模型。",
+    "reloadingHistory": "此对话在 DeepSeek Harness 之外发生了变化，正在重新加载。加载完成后请重新发送。",
+    "selectAvailableTitleModel": "请在 DeepSeek Harness 设置中选择可用的标题生成模型。",
     "rewind": {
       "confirmMessage": "回退到此处？此消息之后的文件更改可能被覆盖或删除。此操作无法撤销。",
       "confirmMessageConflicts": "回退到此处？检测到 {count} 个文件在代理之外被修改，继续操作将覆盖这些更改：\n{files}",
@@ -82,7 +82,7 @@
       "busySide": "侧边对话仍在回复，请等待其完成。"
     },
     "zen": {
-      "regionLabel": "Claudian 聊天",
+      "regionLabel": "DeepSeek Harness 聊天",
       "showHistory": "显示对话",
       "move": "移动聊天面板",
       "working": "处理中…",
@@ -110,7 +110,7 @@
     "copyMessage": "复制消息",
     "showEarlierMessages": "显示更早的消息",
     "renderFailed": "消息内容渲染失败。",
-    "interruptedHint": "· 你希望 Claudian 改做什么？",
+    "interruptedHint": "· 你希望 DeepSeek Harness 改做什么？",
     "sessions": {
       "empty": "暂无对话",
       "noMatch": "没有匹配的会话",
@@ -226,26 +226,7 @@
     "permissionMode": {
       "label": "权限模式",
       "current": "权限模式：{mode}",
-      "changeFailed": "切换权限模式失败",
-      "claude": {
-        "auto": "自动",
-        "manual": "手动",
-        "acceptEdits": "接受编辑",
-        "yolo": "YOLO",
-        "autoDesc": "由 Claude 决定是否授权",
-        "manualDesc": "修改前始终询问",
-        "acceptEditsDesc": "自动接受所有文件编辑",
-        "yoloDesc": "无需询问，允许所有操作"
-      },
-      "codex": {
-        "autoReview": "代我审批",
-        "normal": "请求审批",
-        "yolo": "完全访问",
-        "autoReviewDesc": "自动审核额外访问权限。",
-        "readOnlyDesc": "编辑或联网前询问。",
-        "normalDesc": "额外访问前询问。",
-        "yoloDesc": "不限制文件和网络访问。"
-      }
+      "changeFailed": "切换权限模式失败"
     },
     "thinking": {
       "active": "思考中，已用时 {seconds} 秒…",
@@ -452,7 +433,7 @@
     "responses": "回复",
     "experimental": "实验性功能",
     "userName": {
-      "name": "Claudian 应该如何称呼你？",
+      "name": "DeepSeek Harness 应该如何称呼你？",
       "desc": "用于个性化问候的用户名（留空使用通用问候）"
     },
     "excludedTags": {
@@ -461,7 +442,7 @@
     },
     "mediaFolder": {
       "name": "媒体文件夹",
-      "desc": "存放附件/图片的文件夹。当笔记使用 ![[image.jpg]] 时，Claude 会在此查找。留空使用仓库根目录。"
+      "desc": "存放附件/图片的文件夹。当笔记使用 ![[image.jpg]] 时，DeepSeek Harness 会在此查找。留空使用仓库根目录。"
     },
     "systemPrompt": {
       "name": "自定义系统提示词",
@@ -492,8 +473,8 @@
     },
     "safety": "安全",
     "loadUserSettings": {
-      "name": "加载用户 Claude Code 设置",
-      "desc": "从 ~/.claude 加载用户级 Claude Code 配置：settings.json、技能、命令、智能体和插件。禁用时仅可使用仓库级配置。启用后，用户的权限规则可能绕过安全模式。"
+      "name": "加载用户 DeepSeek Harness 设置",
+      "desc": "从 ~/.dsh 加载用户级 DeepSeek Harness 配置：settings.json、技能、命令、智能体和插件。禁用时仅可使用仓库级配置。启用后，用户的权限规则可能绕过安全模式。"
     },
     "codexSandbox": {
       "name": "沙盒",
@@ -506,7 +487,7 @@
     },
     "customVariables": {
       "name": "自定义变量",
-      "desc": "仅限 Claude Code 拥有的运行时变量。用于 ANTHROPIC_* 和 Claude Code 专属开关。"
+      "desc": "仅限 DeepSeek Harness 拥有的运行时变量。用于 DSH_* 和 DeepSeek Harness 专属开关。"
     },
     "envSnippets": {
       "name": "片段",
@@ -545,7 +526,7 @@
     },
     "enableChrome": {
       "name": "启用 Chrome 扩展",
-      "desc": "允许 Claude Code 通过 claude-in-chrome 扩展与 Chrome 交互。需要安装该扩展。需要重启会话。"
+      "desc": "允许 DeepSeek Harness 通过 DeepSeek Harness 扩展与 Chrome 交互。需要安装该扩展。需要重启会话。"
     },
     "enableDualPane": {
       "name": "启用双栏模式",
@@ -572,7 +553,7 @@
     },
     "enableAutoScroll": {
       "name": "流式传输时自动滚动",
-      "desc": "在 Claude 流式传输响应时自动滚动到底部。禁用后将停留在顶部，从头开始阅读。"
+      "desc": "在 DeepSeek Harness 流式传输响应时自动滚动到底部。禁用后将停留在顶部，从头开始阅读。"
     },
     "showMessageTimestamps": {
       "name": "显示消息时间戳",
@@ -591,7 +572,7 @@
       "desc": "Write 和 Edit diff 首次出现时以展开状态显示。"
     },
     "chatViewPlacement": {
-      "name": "Claudian 打开位置",
+      "name": "DeepSeek Harness 打开位置",
       "desc": "选择新建聊天面板时的打开位置",
       "rightSidebar": "右侧边栏",
       "leftSidebar": "左侧边栏",
@@ -613,7 +594,7 @@
       "saveFailed": "无法保存路径，请重试。"
     },
     "cliPath": {
-      "name": "Claude Code CLI 路径",
+      "name": "DeepSeek Harness CLI 路径",
       "genericName": "CLI 路径",
       "validation": {
         "notExist": "路径不存在",
@@ -630,7 +611,7 @@
     },
     "providerEnablement": {
       "name": "启用 {provider}",
-      "lastProviderWarning": "至少需要启用一个提供商，Claudian 才能正常工作。",
+      "lastProviderWarning": "至少需要启用一个提供商，DeepSeek Harness 才能正常工作。",
       "noModelsWarning": "未启用任何 {provider} 模型。请前往下方的“模型”部分并至少启用一个模型。"
     },
     "modelPicker": {
@@ -661,59 +642,6 @@
       "emptyCatalog": "{provider} 未报告任何模型。请检查配置并点击“发现”。",
       "loadingCatalog": "正在加载 {provider} 模型…",
       "stale": "{provider} 模型目录已过期。点击“发现”以刷新。"
-    },
-    "claude": {
-      "promptSuggestions": {
-        "name": "提示词建议",
-        "desc": "在空白输入框中显示 Claude 预测的下一条提示词。每条建议都会在每轮对话后额外发起一次 Claude 请求，可能更快耗尽用量额度。"
-      },
-      "configuration": "配置",
-      "responseStyle": {
-        "name": "回复风格",
-        "desc": "Claude Code 回复所用的输出风格，包括自定义风格。“Claude Code 设置”沿用你的 Claude Code 配置。刷新模型或开始聊天时会更新列表。",
-        "default": "默认",
-        "inherit": "Claude Code 设置"
-      }
-    },
-    "codex": {
-      "cliPath": {
-        "name": "Codex CLI 路径"
-      },
-      "safeMode": {
-        "workspaceWrite": "工作区可写",
-        "readOnly": "只读"
-      },
-      "responseStyle": {
-        "name": "回复风格",
-        "desc": "选择支持此功能的模型中 Codex 的沟通风格。",
-        "pragmatic": "务实",
-        "friendly": "友好",
-        "neutral": "中性"
-      },
-      "responseVerbosity": {
-        "name": "回复详细程度",
-        "desc": "选择支持此功能的模型的回复详细程度。默认使用 Codex 配置。",
-        "default": "默认",
-        "low": "低",
-        "medium": "中",
-        "high": "高"
-      },
-      "reasoningSummary": {
-        "name": "推理摘要",
-        "desc": "在思考块中显示模型推理过程的摘要。",
-        "auto": "自动",
-        "concise": "简洁",
-        "detailed": "详细",
-        "off": "关闭"
-      },
-      "ultraEffort": {
-        "name": "启用 Ultra 推理强度",
-        "desc": "在支持 Ultra 的 Codex 模型的推理强度选择器中显示此选项。Ultra 使用最高推理强度并自动委派任务。"
-      },
-      "environment": {
-        "name": "Codex 环境",
-        "desc": "仅限 Codex 拥有的运行时变量。用于 OPENAI_* 和 CODEX_* 设置。如果 Codex 自动检测需要帮助，请把安装目录添加到共享 PATH，而不是此提供商环境。"
-      }
     },
     "agentSkills": {
       "sharedExpectation": "为兼容的服务商管理 .agents/skills/ 中的共享技能。",
@@ -752,38 +680,6 @@
         "confirm": "移到回收站"
       }
     },
-    "opencode": {
-      "emptyModels": "OpenCode 服务端没有为此仓库返回已启用的模型。请检查仓库的 .opencode/opencode.json 和 OpenCode 日志（运行 opencode debug paths 查看位置）。使用 OpenCode v2 时，配置的 V1 插件可能不兼容。请在仓库中运行 opencode models --standalone 对比，然后点击“发现”。",
-      "environment": {
-        "name": "OpenCode 环境变量",
-        "desc": "传递给 OpenCode 的额外环境变量。"
-      },
-      "migrationNotice": {
-        "text": "OpenCode v1 已不再受支持。请更新到 OpenCode v2 以在 Claudian 中使用。",
-        "link": "迁移到 OpenCode v2"
-      }
-    },
-    "pi": {
-      "environment": {
-        "name": "Pi 环境变量",
-        "desc": "仅传递给 Pi 的环境变量。"
-      },
-      "models": {
-        "desc": "Claudian 维护独立于 Pi enabledModels 的模型列表。Discover 会列出 Pi 在当前环境中可认证的所有模型，并按 Pi 实际调用的提供商路由分组。路由决定凭据和计费。"
-      }
-    },
-    "grok": {
-      "environment": {
-        "name": "Grok Build 环境变量",
-        "desc": "仅传递给 Grok Build 的环境变量。自定义模型的密钥保留在此提供商范围内，并在原生配置中通过 env_key 引用。"
-      }
-    },
-    "antigravity": {
-      "environment": {
-        "name": "Antigravity 环境变量",
-        "desc": "仅传递给 Antigravity（agy）的环境变量，例如 GEMINI_API_KEY。"
-      }
-    },
     "deepseek": {
       "installation": {
         "desc": "自动模式优先使用 dsh，其次检测 macOS 或 Windows 上的 Desktop。两者都已安装时，输入 Desktop 的 .app 路径或 Windows 安装文件夹即可选择它。请先打开 Desktop 完成初始设置。",
@@ -796,7 +692,7 @@
       },
       "presetPlugins": {
         "name": "附加预设插件",
-        "desc": "高级。追加到 Claudian 聊天预设的原生 dsh 插件行 YAML 列表（dsh 格式），每行需有自己的 \"id\" 和 \"name\"。这些行不能替换 Claudian 自己的行。保存会重启 DeepSeek Harness，并停止正在进行的轮次。Claudian 没有界面支持的插件（如计划模式）可能无法正常工作。"
+        "desc": "高级。追加到 DeepSeek Harness 聊天预设的原生 dsh 插件行 YAML 列表（dsh 格式），每行需有自己的 \"id\" 和 \"name\"。这些行不能替换 DeepSeek Harness 自己的行。保存会重启 DeepSeek Harness，并停止正在进行的轮次。DeepSeek Harness 没有界面支持的插件（如计划模式）可能无法正常工作。"
       },
       "presetPreview": "预设预览",
       "environment": {
@@ -806,11 +702,9 @@
     },
     "skills": {
       "subTabs": {
-        "claude": "Claude Code",
-        "shared": "其他服务商"
+        "shared": "共享"
       },
-      "claudeHelp": ".claude/skills/ 中的 Claude Code 技能和 .claude/commands/ 中的命令。",
-      "sharedHelp": ".agents/skills/ 中供 Codex、OpenCode、Pi、Grok Build 和 DeepSeek Harness 使用的共享技能。",
+      "sharedHelp": "供 DeepSeek Harness 使用的 .agents/skills/ 共享技能。",
       "status": {
         "error": "无法读取技能文件夹:{message}"
       },
@@ -820,14 +714,14 @@
         "resync": "重新同步"
       },
       "commands": {
-        "title": "Claude Code 命令",
-        "hint": "命令仅在 Claude Code 中可用。建议将其转换为技能。",
+        "title": "命令",
+        "hint": "命令仅在代理中可用。建议将其转换为技能。",
         "badge": "命令",
-        "empty": ".claude/commands 中没有命令。",
+        "empty": ".agents/commands 中没有命令。",
         "convert": "转换为技能",
         "editTitle": "编辑命令",
         "convertTitle": "将命令转换为技能",
-        "nameDesc": ".claude/commands 下不含 .md 的路径;嵌套命令使用 /",
+        "nameDesc": ".agents/commands 下不含 .md 的路径;嵌套命令使用 /",
         "descriptionDesc": "显示在命令菜单中的可选描述",
         "updated": "已更新命令“{name}”。",
         "converted": "已将命令转换为技能“{name}”。",
@@ -846,14 +740,13 @@
         "title": "同步技能",
         "repairTitle": "修复技能链接",
         "loading": "正在检查技能文件夹...",
-        "intro": "同步会把 Claude Code 的技能和命令合并到 .agents/skills,并将 .claude/skills 链接到那里。",
+        "intro": "同步会把 .dsh 中的技能和命令合并到 .agents/skills，并将 .agents/skills 链接到那里。",
         "pros": {
           "oneList": "所有服务商共用一个列表。",
           "newSkills": "新技能在所有地方可用。"
         },
         "cons": {
-          "dropped": "仅保留名称和描述;服务商专属的设置会被移除,行为可能改变。",
-          "claudeSyntax": "仅 Claude Code 支持的语法在其他服务商中无效:{names}"
+          "dropped": "仅保留名称和描述;服务商专属的设置会被移除,行为可能改变。"
         },
         "attentionTitle": "需要处理",
         "nothingNeedsAttention": "没有需要处理的项目。",
@@ -875,11 +768,11 @@
           "keep": "保留为命令"
         },
         "continue": "继续",
-        "confirmTitle": "用链接替换 .claude/skills?",
-        "confirmBody": ".claude/skills 将被替换为指向 .agents/skills 的链接。此操作无法撤销。",
-        "repairBody": ".claude/skills 将被替换为指向 .agents/skills 的链接。它当前指向的文件夹不会被修改。",
-        "linkBody": "将 .claude/skills 创建为指向 .agents/skills 的链接,让 Claude Code 使用共享技能。不会移动任何文件。",
-        "linkWithItemsBody": "命令将变成技能,随后 .claude/skills 被创建为指向 .agents/skills 的链接。此操作无法撤销。",
+        "confirmTitle": "用链接替换 .agents/skills?",
+        "confirmBody": ".agents/skills 将被替换为指向 .agents/skills 的链接。此操作无法撤销。",
+        "repairBody": ".agents/skills 将被替换为指向 .agents/skills 的链接。它当前指向的文件夹不会被修改。",
+        "linkBody": "将 .agents/skills 创建为指向 .agents/skills 的链接，让代理使用共享技能。不会移动任何文件。",
+        "linkWithItemsBody": "命令将变成技能,随后 .agents/skills 被创建为指向 .agents/skills 的链接。此操作无法撤销。",
         "devicesWarning": "此库在多台设备间同步?链接可能不会同步,请在每台设备上执行同步。",
         "confirm": "同步并链接",
         "partial": "同步在创建链接前停止。请修复以下项目后重新同步。",
@@ -890,7 +783,7 @@
     "executionTarget": {
       "installationMethod": {
         "name": "安装方式",
-        "desc": "Claudian 在 Windows 上启动 {provider} 的方式。原生 Windows 使用 Windows 可执行文件路径；WSL 会在所选发行版内启动 Linux CLI。",
+        "desc": "DeepSeek Harness 在 Windows 上启动 {provider} 的方式。原生 Windows 使用 Windows 可执行文件路径；WSL 会在所选发行版内启动 Linux CLI。",
         "nativeWindows": "原生 Windows",
         "wsl": "WSL"
       },

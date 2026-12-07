@@ -42,11 +42,11 @@ describe('DeepSeek additional preset plugins', () => {
     ['a row without an id', '- name: b\n', /row 1.*id/],
     ['a row without a module name', '- id: a\n', /"a".*name/],
     ['duplicate ids', '- { id: a, name: b }\n- { id: a, name: c }\n', /"a".*more than once/],
-    // Claudian's own rows (bridge, tool policy and interactive tools Claudian renders) cannot be replaced or shadowed.
-    ['Claudian\'s compatibility bridge', '- { id: claudian-compatibility, name: x }\n', /"claudian-compatibility".*Claudian/],
-    ['Claudian sessions bridge', '- { id: claudian-sessions, name: x }\n', /"claudian-sessions".*Claudian/],
-    ['a built-in tool row', '- { id: tool-fs, name: "@deepseek-ai/dsh-tool-fs" }\n', /"tool-fs".*Claudian/],
-    ['a row nested in Claudian\'s compaction group', '- { id: compaction, name: "cordis:group" }\n', /"compaction".*Claudian/],
+    // DeepSeek Harness's own rows (bridge, tool policy and interactive tools DeepSeek Harness renders) cannot be replaced or shadowed.
+    ['DeepSeek Harness\'s compatibility bridge', '- { id: dsh-compatibility, name: x }\n', /"dsh-compatibility".*DeepSeek Harness/],
+    ['DeepSeek Harness sessions bridge', '- { id: dsh-sessions, name: x }\n', /"dsh-sessions".*DeepSeek Harness/],
+    ['a built-in tool row', '- { id: tool-fs, name: "@deepseek-ai/dsh-tool-fs" }\n', /"tool-fs".*DeepSeek Harness/],
+    ['a row nested in DeepSeek Harness\'s compaction group', '- { id: compaction, name: "cordis:group" }\n', /"compaction".*DeepSeek Harness/],
   ])('rejects %s with an actionable message', (_case, text, message) => {
     expect(() => parseDeepSeekPresetPlugins(text)).toThrow(message);
   });
@@ -58,10 +58,10 @@ describe('DeepSeek additional preset plugins', () => {
       Object.defineProperty(process, 'platform', { value: platform });
       try {
         const paths = { sessions: '/s.mjs', sessionToolsFile: '/endpoint', compatibility: '/c.mjs', codeModeFile: '/code-mode', promptDirectory: '/prompts' };
-        const ids = buildDeepSeekPresetPlugins('claudian', paths).map(row => row.id);
+        const ids = buildDeepSeekPresetPlugins('dsh-chat', paths).map(row => row.id);
         expect(ids).toContain(shell);
         expect(ids).not.toContain(other);
-        expect(() => parseDeepSeekPresetPlugins(`- { id: ${shell}, name: x }\n`)).toThrow(new RegExp(`"${shell}".*Claudian`));
+        expect(() => parseDeepSeekPresetPlugins(`- { id: ${shell}, name: x }\n`)).toThrow(new RegExp(`"${shell}".*DeepSeek Harness`));
       } finally { Object.defineProperty(process, 'platform', original); }
     });
 
@@ -71,32 +71,32 @@ describe('DeepSeek additional preset plugins', () => {
     // Expressions read back in dsh's own notation.
     expect(text).toContain('disabled: !!js 1 > 2');
     const preview = parse(text.replace('!!js 1 > 2', 'false')) as Array<Record<string, unknown>>;
-    expect(preview[0]).toEqual({ id: 'claudian-compatibility', name: '<claudian-compatibility.mjs>', config: { promptDirectory: '<session prompts>', codeModeFile: '<code mode>', listAgents: true } });
+    expect(preview[0]).toEqual({ id: 'dsh-compatibility', name: '<dsh-compatibility.mjs>', config: { promptDirectory: '<session prompts>', codeModeFile: '<code mode>', listAgents: true } });
     // dsh-tool-fs registers apply_patch only on request.
     expect(preview.find(row => row.id === 'tool-fs')).toEqual({ id: 'tool-fs', name: '@deepseek-ai/dsh-tool-fs', config: { applyPatch: true } });
     expect(preview.at(-1)).toEqual({ id: 'tool-todo', name: '@deepseek-ai/dsh-tool-todo', disabled: false });
     const shell = process.platform === 'win32' ? 'tool-pwsh' : 'tool-bash';
     expect(preview.map(row => row.id)).toEqual(expect.arrayContaining([shell, 'tool-ask-user', 'compaction']));
-    expect(text).not.toMatch(/claudian-deepseek-|\/tmp\/|\\\\/);
+    expect(text).not.toMatch(/dsh-deepseek-|\/tmp\/|\\\\/);
     expect((parse(renderDeepSeekPresetPreview([])) as Array<{ id: string }>).at(-1)!.id).toBe('compaction');
   });
 });
 
-it.each(['claudian', 'claudian-code'] as const)('places the sessions bridge in %s before user plugins', preset => {
+it.each(['dsh-chat', 'dsh-chat-code'] as const)('places the sessions bridge in %s before user plugins', preset => {
   const paths = { compatibility: '/c.mjs', codeModeFile: '/mode', promptDirectory: '/prompts', sessions: '/sessions.mjs', sessionToolsFile: '/endpoint.json' };
   const rows = buildDeepSeekPresetPlugins(preset, paths, [{ id: 'custom', name: 'custom' }]);
-  const sessions = rows.find(row => row.id === 'claudian-sessions');
-  expect(sessions).toEqual({ id: 'claudian-sessions', name: '/sessions.mjs', config: expect.objectContaining({ endpointFile: '/endpoint.json' }) });
+  const sessions = rows.find(row => row.id === 'dsh-sessions');
+  expect(sessions).toEqual({ id: 'dsh-sessions', name: '/sessions.mjs', config: expect.objectContaining({ endpointFile: '/endpoint.json' }) });
   expect(rows.indexOf(sessions!)).toBeLessThan(rows.findIndex(row => row.id === 'custom'));
 });
 
-it.each(['claudian-passive', 'claudian-read-only'] as const)('keeps session tools out of %s', preset => {
+it.each(['dsh-chat-passive', 'dsh-chat-read-only'] as const)('keeps session tools out of %s', preset => {
   const paths = { compatibility: '/c.mjs', codeModeFile: '/mode', promptDirectory: '/prompts', sessions: '/sessions.mjs', sessionToolsFile: '/endpoint.json' };
-  expect(buildDeepSeekPresetPlugins(preset, paths).map(row => row.id)).not.toContain('claudian-sessions');
+  expect(buildDeepSeekPresetPlugins(preset, paths).map(row => row.id)).not.toContain('dsh-sessions');
 });
 
 // Native tool-skill injects a user's `/name` gesture in its pre-step; Inline Edit (read-only) offers skills like chat.
-it.each([['claudian', true], ['claudian-read-only', true], ['claudian-passive', false]] as const)('mounts user-invocable skills in %s: %s', (preset, mounted) => {
+it.each([['dsh-chat', true], ['dsh-chat-read-only', true], ['dsh-chat-passive', false]] as const)('mounts user-invocable skills in %s: %s', (preset, mounted) => {
   const paths = { compatibility: '/c.mjs', codeModeFile: '/mode', promptDirectory: '/prompts', sessions: '/sessions.mjs', sessionToolsFile: '/endpoint.json' };
   const ids = buildDeepSeekPresetPlugins(preset, paths).map(row => row.id);
   expect(ids.includes('skill-filesystem') && ids.includes('tool-skill')).toBe(mounted);

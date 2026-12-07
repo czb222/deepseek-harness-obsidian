@@ -11,7 +11,6 @@ import spawn from 'cross-spawn';
 
 import { getInstallationKey } from '@/core/device/InstallationKey';
 import { registerProviderModules } from '@/core/providers/registerProviderModules';
-import { claudeProviderRegistration } from '@/providers/claude/registration';
 import { createDeepSeekWorkspaceServices } from '@/providers/deepseek/app/DeepSeekWorkspaceServices';
 import { deepseekProviderRegistration } from '@/providers/deepseek/registration';
 import { DeepSeekCLIResolver } from '@/providers/deepseek/runtime/DeepSeekCLIResolver';
@@ -19,7 +18,7 @@ import { createDeepSeekModels } from '@/providers/deepseek/runtime/DeepSeekModel
 import { getDeepSeekProviderSettings } from '@/providers/deepseek/settings';
 import { createDeepSeekSettingsTabRenderer } from '@/providers/deepseek/ui/DeepSeekSettingsTab';
 
-registerProviderModules([claudeProviderRegistration, deepseekProviderRegistration]);
+registerProviderModules([deepseekProviderRegistration]);
 
 vi.mock('cross-spawn', () => ({ default: vi.fn() }));
 
@@ -65,7 +64,7 @@ it('switches to Linux WSL discovery in the vault distro, reserving Linux preset 
   expect(cli).toHaveProperty('placeholder', 'dsh');
 
   // The refreshed card probes dsh, Linux Node and the npm entry inside the distro inferred from the vault.
-  const card = cli.closest<HTMLElement>('.claudian-cli-installation')!;
+  const card = cli.closest<HTMLElement>('.dsh-cli-installation')!;
   await waitFor(() => expect(within(card).getByText('/usr/bin/dsh')).toBeTruthy());
   expect(within(card).getByText('v0.2.0')).toBeTruthy();
   expect(probesFor('Ubuntu').map(lookup)).toEqual([
@@ -77,7 +76,7 @@ it('switches to Linux WSL discovery in the vault distro, reserving Linux preset 
   const plugins = ui.getByRole('textbox', { name: 'Additional preset plugins' });
   fireEvent.change(plugins, { target: { value: '- id: tool-bash\n  name: custom-shell' } });
   expect(plugins.getAttribute('aria-invalid')).toBe('true');
-  expect(ui.getAllByRole('alert').find(alert => alert.id === plugins.getAttribute('aria-describedby'))?.textContent).toMatch(/already part of Claudian/);
+  expect(ui.getAllByRole('alert').find(alert => alert.id === plugins.getAttribute('aria-describedby'))?.textContent).toMatch(/already part of DeepSeek Harness/);
   expect(getDeepSeekProviderSettings(fixture.settings).presetPlugins).toBe('');
 
   const distro = ui.getByRole('textbox', { name: 'WSL distro override' });

@@ -96,10 +96,10 @@ function createSessionHeaderButton(
   label: string,
 ): HTMLElement {
   const control = parent.createEl('button', {
-    cls: 'claudian-session-header-btn',
+    cls: 'dsh-session-header-btn',
     attr: { type: 'button', 'aria-label': label },
   });
-  const iconEl = control.createDiv({ cls: 'claudian-session-header-icon' });
+  const iconEl = control.createDiv({ cls: 'dsh-session-header-icon' });
   if (typeof icon === 'string') {
     setIcon(iconEl, icon);
   } else {
@@ -154,7 +154,7 @@ export function bindMenuToggle(button: HTMLElement, show: (event?: MouseEvent) =
 export function setControlAvailability(button: HTMLElement | null, isAvailable: boolean): void {
   if (!button) return;
 
-  button.toggleClass('claudian-hidden', !isAvailable);
+  button.toggleClass('dsh-hidden', !isAvailable);
   if (isAvailable) {
     button.removeAttribute('aria-disabled');
     button.removeAttribute('aria-hidden');
@@ -187,7 +187,7 @@ export function beginInlineRenameNextFrame(
   scheduleAnimationFrame(() => {
     if (options.isCurrent && !options.isCurrent()) return;
     const targetItem = Array.from(
-      container.querySelectorAll<HTMLElement>('.claudian-history-item'),
+      container.querySelectorAll<HTMLElement>('.dsh-history-item'),
     ).find(item => item.getAttribute('data-conversation-id') === conversationId);
     if (!targetItem) return;
 

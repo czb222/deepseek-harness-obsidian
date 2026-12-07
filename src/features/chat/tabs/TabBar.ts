@@ -64,7 +64,7 @@ export class TabBar {
 
   /** Builds the tab bar UI. */
   private build(): void {
-    this.containerEl.addClass('claudian-tab-badges');
+    this.containerEl.addClass('dsh-tab-badges');
     this.containerEl.addEventListener('scroll', this.handleScroll);
   }
 
@@ -148,9 +148,9 @@ export class TabBar {
     const badgeEl = this.badgeEls.get(tabId);
     if (!badgeEl) return false;
 
-    const editorEl = this.containerEl.createDiv({ cls: 'claudian-tab-label-editor' });
+    const editorEl = this.containerEl.createDiv({ cls: 'dsh-tab-label-editor' });
     const inputEl = editorEl.createEl('input', {
-      cls: 'claudian-tab-label-input',
+      cls: 'dsh-tab-label-input',
       attr: {
         type: 'text',
         'aria-label': 'Tab name',
@@ -235,20 +235,20 @@ export class TabBar {
   /** Applies a tab's state and display to its badge. */
   #applyBadgeState(badgeEl: HTMLElement, item: TabBarItem): void {
     // Determine state class (priority: active > action required > working > review > idle)
-    let stateClass = 'claudian-tab-badge-idle';
+    let stateClass = 'dsh-tab-badge-idle';
     if (item.isActive) {
-      stateClass = 'claudian-tab-badge-active';
+      stateClass = 'dsh-tab-badge-active';
     } else if (item.attention?.kind === 'action-required') {
-      stateClass = 'claudian-tab-badge-action-required';
+      stateClass = 'dsh-tab-badge-action-required';
     } else if (item.isWorking) {
-      stateClass = 'claudian-tab-badge-streaming';
+      stateClass = 'dsh-tab-badge-streaming';
     } else if (item.attention?.kind === 'review') {
       stateClass = item.attention.outcome === 'error'
-        ? 'claudian-tab-badge-review-error'
-        : 'claudian-tab-badge-review';
+        ? 'dsh-tab-badge-review-error'
+        : 'dsh-tab-badge-review';
     }
 
-    badgeEl.className = `claudian-tab-badge ${stateClass}`;
+    badgeEl.className = `dsh-tab-badge ${stateClass}`;
     this.#applyBadgeDisplay(badgeEl, item);
   }
 
@@ -259,7 +259,7 @@ export class TabBar {
     badgeEl.textContent = isTitleExpanded
       ? label ?? this.#truncateExpandedTitle(item.title)
       : String(item.index);
-    badgeEl.toggleClass('claudian-tab-badge-expanded', isTitleExpanded);
+    badgeEl.toggleClass('dsh-tab-badge-expanded', isTitleExpanded);
     badgeEl.setAttribute('data-title-expanded', isTitleExpanded ? 'true' : 'false');
     // Obsidian uses aria-label for hover tooltips here; adding title causes duplicate tooltip text.
     const name = label === undefined ? item.title : `${label} (${item.title})`;
@@ -393,7 +393,7 @@ export class TabBar {
     this.labelEditor?.listeners.abort();
     this.labelEditor = null;
     this.containerEl.empty();
-    this.containerEl.removeClass('claudian-tab-badges');
+    this.containerEl.removeClass('dsh-tab-badges');
     this.containerEl.removeEventListener('scroll', this.handleScroll);
     this.expandedTitleTabIds.clear();
     this.badgeEls.clear();

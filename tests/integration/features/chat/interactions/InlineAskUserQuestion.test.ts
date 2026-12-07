@@ -42,7 +42,7 @@ function findRoot(container: HTMLElement): HTMLElement {
 }
 
 function findItems(container: HTMLElement): HTMLElement[] {
-  return Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-item'));
+  return Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-item'));
 }
 
 describe('InlineAskUserQuestion', () => {
@@ -67,7 +67,7 @@ describe('InlineAskUserQuestion', () => {
         { question: 'First question?', options: ['A'] },
         { question: 'Second question?', options: ['B'] },
       ]));
-      const tabs = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-tab')) as HTMLElement[];
+      const tabs = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-tab')) as HTMLElement[];
       expect(tabs.map(tab => tab.getAttribute('title'))).toEqual([null, null, null]);
     });
 
@@ -79,8 +79,8 @@ describe('InlineAskUserQuestion', () => {
       const { container, resolve } = renderWidget(input);
       // Should render — Q2 is valid
       expect(resolve).not.toHaveBeenCalled();
-      expect(Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-tab'))).toHaveLength(2);
-      expect(container.querySelector<HTMLElement>('.claudian-ask-question-text')?.textContent).toBe('Q2');
+      expect(Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-tab'))).toHaveLength(2);
+      expect(container.querySelector<HTMLElement>('.dsh-ask-question-text')?.textContent).toBe('Q2');
       findItems(container)[0]?.click();
       findItems(container)[0]?.click();
       expect(resolve).toHaveBeenCalledWith({ Q2: 'A' });
@@ -111,7 +111,7 @@ describe('InlineAskUserQuestion', () => {
       const { container, resolve } = renderWidget(input);
 
       expect(resolve).not.toHaveBeenCalled();
-      expect(container.querySelector<HTMLElement>('.claudian-ask-custom-item')).not.toBeNull();
+      expect(container.querySelector<HTMLElement>('.dsh-ask-custom-item')).not.toBeNull();
     });
 
     it('filters out entries missing required fields', () => {
@@ -126,8 +126,8 @@ describe('InlineAskUserQuestion', () => {
       const { container, resolve } = renderWidget(input);
       // Only "Valid" survives — widget should render
       expect(resolve).not.toHaveBeenCalled();
-      expect(Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-tab'))).toHaveLength(2);
-      expect(container.querySelector<HTMLElement>('.claudian-ask-question-text')?.textContent).toBe('Valid');
+      expect(Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-tab'))).toHaveLength(2);
+      expect(container.querySelector<HTMLElement>('.dsh-ask-question-text')?.textContent).toBe('Valid');
       findItems(container)[0]?.click();
       findItems(container)[0]?.click();
       expect(resolve).toHaveBeenCalledWith({ Valid: 'A' });
@@ -139,12 +139,12 @@ describe('InlineAskUserQuestion', () => {
       ]);
       const { container } = renderWidget(input);
       // Find option items (excluding custom input row)
-      const items = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-item'));
+      const items = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-item'));
       // 2 unique options + 1 custom input row = 3
       const optionLabels = items
-        .filter((item) => !item.hasClass('claudian-ask-custom-item'))
+        .filter((item) => !item.hasClass('dsh-ask-custom-item'))
         .map((item) => {
-          const labelEl = item.querySelector<HTMLElement>('.claudian-ask-item-label');
+          const labelEl = item.querySelector<HTMLElement>('.dsh-ask-item-label');
           return labelEl?.textContent;
         });
       expect(optionLabels).toEqual(['A', 'B']);
@@ -156,7 +156,7 @@ describe('InlineAskUserQuestion', () => {
         { question: 'Second', options: ['B'] },
       ]);
       const { container } = renderWidget(input);
-      const tabLabels = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-tab-label'));
+      const tabLabels = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-tab-label'));
       // Tab labels: MyHeader, Q2, Submit
       expect(tabLabels[0]?.textContent).toBe('MyHeader');
       expect(tabLabels[1]?.textContent).toBe('Q2');
@@ -171,11 +171,11 @@ describe('InlineAskUserQuestion', () => {
       const { container } = renderWidget(input);
 
       const items = findItems(container).filter(
-        (i) => !i.hasClass('claudian-ask-custom-item'),
+        (i) => !i.hasClass('dsh-ask-custom-item'),
       );
       items[0]?.click();
 
-      expect(container.querySelector<HTMLElement>('.claudian-ask-review-title')?.textContent).toBe('Review your answers');
+      expect(container.querySelector<HTMLElement>('.dsh-ask-review-title')?.textContent).toBe('Review your answers');
     });
 
     it('truncates header to 12 characters', () => {
@@ -183,7 +183,7 @@ describe('InlineAskUserQuestion', () => {
         { question: 'Q', options: ['A'], header: 'VeryLongHeaderText' },
       ]);
       const { container } = renderWidget(input);
-      const tabLabels = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-tab-label'));
+      const tabLabels = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-tab-label'));
       expect(tabLabels[0]?.textContent).toBe('VeryLongHead');
     });
   });
@@ -192,7 +192,7 @@ describe('InlineAskUserQuestion', () => {
     it('handles string options', () => {
       const input = makeInput([{ question: 'Q', options: ['Yes', 'No'] }]);
       const { container } = renderWidget(input);
-      const labels = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-item-label'))
+      const labels = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-item-label'))
         .map((el) => el.textContent);
       expect(labels).toContain('Yes');
       expect(labels).toContain('No');
@@ -211,7 +211,7 @@ describe('InlineAskUserQuestion', () => {
         },
       ]);
       const { container } = renderWidget(input);
-      const labels = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-item-label'))
+      const labels = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-item-label'))
         .map((el) => el.textContent);
       expect(labels).toContain('Option A');
       expect(labels).toContain('Option B');
@@ -224,14 +224,14 @@ describe('InlineAskUserQuestion', () => {
         { question: 'Q', options: [{ label: 'A', description: 'Some desc' }] },
       ]);
       const { container } = renderWidget(input);
-      const descEl = container.querySelector<HTMLElement>('.claudian-ask-item-desc');
+      const descEl = container.querySelector<HTMLElement>('.dsh-ask-item-desc');
       expect(descEl?.textContent).toBe('Some desc');
     });
 
     it('coerces non-string/non-object options to string', () => {
       const input = makeInput([{ question: 'Q', options: [42] }]);
       const { container } = renderWidget(input);
-      const labels = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-item-label'))
+      const labels = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-item-label'))
         .map((el) => el.textContent);
       expect(labels).toContain('42');
     });
@@ -244,7 +244,7 @@ describe('InlineAskUserQuestion', () => {
         },
       ]);
       const { container, resolve } = renderWidget(input);
-      const labels = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-item-label'))
+      const labels = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-item-label'))
         .map((el) => el.textContent);
       expect(labels).toContain('Approve and remember');
       findItems(container)[0]?.click();
@@ -262,15 +262,15 @@ describe('InlineAskUserQuestion', () => {
 
       // Click first option
       const items = findItems(container).filter(
-        (i) => !i.hasClass('claudian-ask-custom-item'),
+        (i) => !i.hasClass('dsh-ask-custom-item'),
       );
       items[0]?.click();
       vi.advanceTimersByTime(200);
 
       // Auto-advanced to submit tab — now submit
-      const submitItems = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-item'));
+      const submitItems = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-item'));
       const submitRow = submitItems.find(
-        (i) => !i.hasClass('claudian-ask-custom-item'),
+        (i) => !i.hasClass('dsh-ask-custom-item'),
       );
       submitRow?.click();
 
@@ -284,20 +284,20 @@ describe('InlineAskUserQuestion', () => {
       const { container } = renderWidget(input);
 
       const items = findItems(container).filter(
-        (i) => !i.hasClass('claudian-ask-custom-item'),
+        (i) => !i.hasClass('dsh-ask-custom-item'),
       );
       // Select X and Y
       items[0]?.click();
       items[1]?.click();
 
       // Check marks for multi-select
-      const checks = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-check'));
+      const checks = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-check'));
       const checkedCount = checks.filter((c) => c.hasClass('is-checked')).length;
       expect(checkedCount).toBe(2);
 
       // Deselect X
       items[0]?.click();
-      const checksAfter = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-check'));
+      const checksAfter = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-check'));
       const checkedAfter = checksAfter.filter((c) => c.hasClass('is-checked')).length;
       expect(checkedAfter).toBe(1);
     });
@@ -334,22 +334,22 @@ describe('InlineAskUserQuestion', () => {
 
       // Select "Red" for Q1
       const items = findItems(container).filter(
-        (i) => !i.hasClass('claudian-ask-custom-item'),
+        (i) => !i.hasClass('dsh-ask-custom-item'),
       );
       items[0]?.click();
       vi.advanceTimersByTime(200);
 
       // Now on Q2 — select "M" (index 1)
       const q2Items = findItems(container).filter(
-        (i) => !i.hasClass('claudian-ask-custom-item'),
+        (i) => !i.hasClass('dsh-ask-custom-item'),
       );
       q2Items[1]?.click();
       vi.advanceTimersByTime(200);
 
       // Now on submit tab — click submit
-      const submitItems = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-item'));
+      const submitItems = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-item'));
       const submitRow = submitItems.find(
-        (i) => !i.hasClass('claudian-ask-custom-item'),
+        (i) => !i.hasClass('dsh-ask-custom-item'),
       );
       submitRow?.click();
 
@@ -366,7 +366,7 @@ describe('InlineAskUserQuestion', () => {
       const { container, resolve } = renderWidget(input);
 
       const items = findItems(container).filter(
-        (i) => !i.hasClass('claudian-ask-custom-item'),
+        (i) => !i.hasClass('dsh-ask-custom-item'),
       );
       items[0]?.click();
       items[1]?.click();
@@ -387,13 +387,13 @@ describe('InlineAskUserQuestion', () => {
         questions: [{ question: 'Pick one', options: ['A', 'B'], isOther: false }],
       };
       const { container: noOther } = renderWidget(disallowOtherInput);
-      expect(Array.from(noOther.querySelectorAll<HTMLElement>('.claudian-ask-custom-item'))).toHaveLength(0);
+      expect(Array.from(noOther.querySelectorAll<HTMLElement>('.dsh-ask-custom-item'))).toHaveLength(0);
 
       const allowOtherInput = {
         questions: [{ question: 'Pick one', options: ['A', 'B'], isOther: true }],
       };
       const { container: withOther } = renderWidget(allowOtherInput);
-      expect(Array.from(withOther.querySelectorAll<HTMLElement>('.claudian-ask-custom-item'))).toHaveLength(1);
+      expect(Array.from(withOther.querySelectorAll<HTMLElement>('.dsh-ask-custom-item'))).toHaveLength(1);
     });
   });
 
@@ -409,22 +409,22 @@ describe('InlineAskUserQuestion', () => {
 
       // Select "Red" for Q1
       const items = findItems(container).filter(
-        (i) => !i.hasClass('claudian-ask-custom-item'),
+        (i) => !i.hasClass('dsh-ask-custom-item'),
       );
       items[0]?.click();
       vi.advanceTimersByTime(200);
 
       // Select "M" for Q2
       const q2Items = findItems(container).filter(
-        (i) => !i.hasClass('claudian-ask-custom-item'),
+        (i) => !i.hasClass('dsh-ask-custom-item'),
       );
       q2Items[1]?.click();
       vi.advanceTimersByTime(200);
 
       // Submit
-      const submitItems = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-item'));
+      const submitItems = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-item'));
       const submitRow = submitItems.find(
-        (i) => !i.hasClass('claudian-ask-custom-item'),
+        (i) => !i.hasClass('dsh-ask-custom-item'),
       );
       submitRow?.click();
 
@@ -576,7 +576,7 @@ describe('InlineAskUserQuestion', () => {
       fireKeyDown(root, 'Tab');
 
       // Should now be on Q2 — check tab bar
-      const tabs = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-tab'));
+      const tabs = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-tab'));
       expect(tabs[1]?.hasClass('is-active')).toBe(true);
     });
 
@@ -592,7 +592,7 @@ describe('InlineAskUserQuestion', () => {
       fireKeyDown(root, 'Tab');
       fireKeyDown(root, 'Tab', { shiftKey: true });
 
-      const tabs = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-tab'));
+      const tabs = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-tab'));
       expect(tabs[0]?.hasClass('is-active')).toBe(true);
     });
 
@@ -606,7 +606,7 @@ describe('InlineAskUserQuestion', () => {
 
       fireKeyDown(root, 'ArrowRight');
 
-      const tabs = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-tab'));
+      const tabs = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-tab'));
       expect(tabs[1]?.hasClass('is-active')).toBe(true);
     });
 
@@ -617,7 +617,7 @@ describe('InlineAskUserQuestion', () => {
 
       // Select option A
       const items = findItems(container).filter(
-        (i) => !i.hasClass('claudian-ask-custom-item'),
+        (i) => !i.hasClass('dsh-ask-custom-item'),
       );
       items[0]?.click();
       vi.advanceTimersByTime(200);
@@ -635,7 +635,7 @@ describe('InlineAskUserQuestion', () => {
 
       // Select A and auto-advance to submit
       const items = findItems(container).filter(
-        (i) => !i.hasClass('claudian-ask-custom-item'),
+        (i) => !i.hasClass('dsh-ask-custom-item'),
       );
       items[0]?.click();
       vi.advanceTimersByTime(200);
@@ -657,7 +657,7 @@ describe('InlineAskUserQuestion', () => {
       vi.advanceTimersByTime(200);
 
       // After auto-advance we should be on submit tab
-      const tabs = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-tab'));
+      const tabs = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-tab'));
       const submitTab = tabs[tabs.length - 1];
       expect(submitTab?.hasClass('is-active')).toBe(true);
 
@@ -668,7 +668,7 @@ describe('InlineAskUserQuestion', () => {
       const { container } = renderWidget(input);
 
       const items = findItems(container);
-      const customItem = items.find((i) => i.hasClass('claudian-ask-custom-item'));
+      const customItem = items.find((i) => i.hasClass('dsh-ask-custom-item'));
       customItem?.click();
 
       expect(customItem?.hasClass('is-focused')).toBe(true);
@@ -680,7 +680,7 @@ describe('InlineAskUserQuestion', () => {
       const root = findRoot(container);
 
       const items = findItems(container);
-      const customItem = items.find((i) => i.hasClass('claudian-ask-custom-item'));
+      const customItem = items.find((i) => i.hasClass('dsh-ask-custom-item'));
       // Simulate click on custom row (focusedItemIndex = options.length, isInputFocused = true)
       customItem?.click();
 
@@ -689,7 +689,7 @@ describe('InlineAskUserQuestion', () => {
       // Focus should move to the last regular option (index = options.length - 1)
       const updatedItems = findItems(container);
       const lastOption = updatedItems.filter(
-        (i) => !i.hasClass('claudian-ask-custom-item'),
+        (i) => !i.hasClass('dsh-ask-custom-item'),
       );
       expect(lastOption[lastOption.length - 1]?.hasClass('is-focused')).toBe(true);
       expect(customItem?.hasClass('is-focused')).toBe(false);
@@ -709,12 +709,12 @@ describe('InlineAskUserQuestion', () => {
 
       // First Enter activates input
       fireKeyDown(root, 'Enter');
-      expect(Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-tab'))[0]?.hasClass('is-active')).toBe(true);
+      expect(Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-tab'))[0]?.hasClass('is-active')).toBe(true);
       // Second Enter advances
       fireKeyDown(root, 'Enter');
 
       // Should be on Q2 tab now
-      const tabs = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-tab'));
+      const tabs = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-tab'));
       expect(tabs[1]?.hasClass('is-active')).toBe(true);
     });
 
@@ -724,7 +724,7 @@ describe('InlineAskUserQuestion', () => {
       const root = findRoot(container);
 
       const items = findItems(container);
-      const customItem = items.find((i) => i.hasClass('claudian-ask-custom-item'));
+      const customItem = items.find((i) => i.hasClass('dsh-ask-custom-item'));
       customItem?.click();
 
       fireKeyDown(root, 'ArrowDown');
@@ -752,12 +752,12 @@ describe('InlineAskUserQuestion', () => {
       expect(resolve).not.toHaveBeenCalled();
 
       // Should still be on Q1 tab
-      const tabs = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-tab'));
+      const tabs = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-tab'));
       expect(tabs[0]?.hasClass('is-active')).toBe(true);
 
       // Custom row should still be focused in navigation mode
       const items = findItems(container);
-      const customItem = items.find((i) => i.hasClass('claudian-ask-custom-item'));
+      const customItem = items.find((i) => i.hasClass('dsh-ask-custom-item'));
       expect(customItem?.hasClass('is-focused')).toBe(true);
     });
 
@@ -781,7 +781,7 @@ describe('InlineAskUserQuestion', () => {
       fireKeyDown(root, 'Enter');
 
       // Should be on Q2 tab
-      const tabs = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-tab'));
+      const tabs = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-tab'));
       expect(tabs[1]?.hasClass('is-active')).toBe(true);
     });
 
@@ -793,13 +793,13 @@ describe('InlineAskUserQuestion', () => {
       const { container } = renderWidget(input);
       const root = findRoot(container);
       const customItem = findItems(container).find((item) =>
-        item.hasClass('claudian-ask-custom-item'),
+        item.hasClass('dsh-ask-custom-item'),
       );
 
       customItem?.click();
       fireKeyDown(root, 'Enter', { isComposing: true });
 
-      const tabs = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-tab'));
+      const tabs = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-tab'));
       expect(tabs[0]?.hasClass('is-active')).toBe(true);
       expect(document.activeElement).toBe(within(container).getByRole('textbox', { name: 'Q1' }));
     });
@@ -835,14 +835,14 @@ describe('InlineAskUserQuestion - immediateSelect mode', () => {
       const { container, resolve } = renderImmediateWidget(input);
 
       // Should render tab bar (immediateSelect disabled due to multi-question)
-      const tabBar = container.querySelector<HTMLElement>('.claudian-ask-tab-bar');
+      const tabBar = container.querySelector<HTMLElement>('.dsh-ask-tab-bar');
       expect(tabBar).not.toBeNull();
-      const tabs = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-tab'));
+      const tabs = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-tab'));
       expect(tabs.length).toBeGreaterThan(0);
 
       // Should NOT resolve immediately on click (normal multi-tab flow)
       const items = findItems(container).filter(
-        (i) => !i.hasClass('claudian-ask-custom-item'),
+        (i) => !i.hasClass('dsh-ask-custom-item'),
       );
       items[0]?.click();
       expect(resolve).not.toHaveBeenCalled();
@@ -853,36 +853,36 @@ describe('InlineAskUserQuestion - immediateSelect mode', () => {
     it('does not render tab bar', () => {
       const input = makeInput([{ question: 'Pick', options: ['A', 'B'] }]);
       const { container } = renderImmediateWidget(input);
-      const tabBar = container.querySelector<HTMLElement>('.claudian-ask-tab-bar');
+      const tabBar = container.querySelector<HTMLElement>('.dsh-ask-tab-bar');
       expect(tabBar).toBeNull();
-      const tabs = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-tab'));
+      const tabs = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-tab'));
       expect(tabs).toHaveLength(0);
     });
 
     it('does not render custom input row', () => {
       const input = makeInput([{ question: 'Pick', options: ['A', 'B'], isOther: true }]);
       const { container } = renderImmediateWidget(input);
-      const customItems = Array.from(container.querySelectorAll<HTMLElement>('.claudian-ask-custom-item'));
+      const customItems = Array.from(container.querySelectorAll<HTMLElement>('.dsh-ask-custom-item'));
       expect(customItems).toHaveLength(0);
     });
 
     it('uses custom title when provided', () => {
       const input = makeInput([{ question: 'Pick', options: ['A'] }]);
       const { container } = renderImmediateWidget(input, { title: 'Permission required' });
-      const title = container.querySelector<HTMLElement>('.claudian-ask-inline-title');
+      const title = container.querySelector<HTMLElement>('.dsh-ask-inline-title');
       expect(title?.textContent).toBe('Permission required');
     });
 
     it('renders headerEl between title and content', () => {
       const headerEl = document.createElement('div');
-      headerEl.addClass('claudian-ask-approval-info');
+      headerEl.addClass('dsh-ask-approval-info');
       const input = makeInput([{ question: 'Pick', options: ['A'] }]);
       const { container } = renderImmediateWidget(input, { headerEl });
       const root = findRoot(container);
-      expect(Array.from(root.children).some((c) => c.hasClass('claudian-ask-approval-info'))).toBe(true);
-      expect(root.children[0].hasClass('claudian-ask-inline-title')).toBe(true);
+      expect(Array.from(root.children).some((c) => c.hasClass('dsh-ask-approval-info'))).toBe(true);
+      expect(root.children[0].hasClass('dsh-ask-inline-title')).toBe(true);
       expect(root.children[1]).toBe(headerEl);
-      expect(root.children[2].hasClass('claudian-ask-content')).toBe(true);
+      expect(root.children[2].hasClass('dsh-ask-content')).toBe(true);
     });
   });
 
@@ -892,7 +892,7 @@ describe('InlineAskUserQuestion - immediateSelect mode', () => {
       const { container, resolve } = renderImmediateWidget(input);
 
       const items = findItems(container).filter(
-        (i) => !i.hasClass('claudian-ask-custom-item'),
+        (i) => !i.hasClass('dsh-ask-custom-item'),
       );
       items[0]?.click();
 
@@ -904,7 +904,7 @@ describe('InlineAskUserQuestion - immediateSelect mode', () => {
       const { container, resolve } = renderImmediateWidget(input);
 
       const items = findItems(container).filter(
-        (i) => !i.hasClass('claudian-ask-custom-item'),
+        (i) => !i.hasClass('dsh-ask-custom-item'),
       );
       items[1]?.click();
 
@@ -920,7 +920,7 @@ describe('InlineAskUserQuestion - immediateSelect mode', () => {
       const { container, resolve } = renderImmediateWidget(input);
 
       const items = findItems(container).filter(
-        (i) => !i.hasClass('claudian-ask-custom-item'),
+        (i) => !i.hasClass('dsh-ask-custom-item'),
       );
       items[0]?.click();
 

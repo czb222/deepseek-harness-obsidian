@@ -18,13 +18,12 @@ import type { ProviderHost } from '@/core/providers/ProviderHost';
 import { ProviderRegistry } from '@/core/providers/ProviderRegistry';
 import { registerProviderModules } from '@/core/providers/registerProviderModules';
 import { MessageRenderer } from '@/features/chat/rendering/MessageRenderer';
-import { claudeProviderRegistration } from '@/providers/claude/registration';
 import { DeepSeekExecutionBackend } from '@/providers/deepseek/execution/DeepSeekExecutionBackend';
 import { DeepSeekConversationHistoryService } from '@/providers/deepseek/history/DeepSeekConversationHistoryService';
 import { deepseekProviderRegistration } from '@/providers/deepseek/registration';
 import type { DeepSeekHost } from '@/providers/deepseek/runtime/DeepSeekHost';
 
-registerProviderModules([claudeProviderRegistration, deepseekProviderRegistration]);
+registerProviderModules([deepseekProviderRegistration]);
 
 const time = testDate().getTime();
 let host: ProviderHost;
@@ -41,7 +40,7 @@ beforeEach(async () => {
   peer = new NativePeer();
   const native = nativeDefaults({ seq: () => 3, roster: () => ['root'] });
   peer.onCall = (method, args) => method === 'session/create'
-    ? { sessionId: 'root', agentPreset: 'claudian' } : native.call(method, args);
+    ? { sessionId: 'root', agentPreset: 'dsh-chat' } : native.call(method, args);
   peer.onOpen = native.open;
   await peer.open();
   ({ deepseek } = peer.host());
@@ -90,7 +89,7 @@ it.each([
 
   const ordinary = peer.onCall;
   peer.onCall = (method, args) => {
-    if (method === 'session/projections') return { asOfSeq: 7, values: { agentPreset: 'claudian' } };
+    if (method === 'session/projections') return { asOfSeq: 7, values: { agentPreset: 'dsh-chat' } };
     if (method === 'session/page') return { records, hasMore: false };
     return ordinary(method, args);
   };

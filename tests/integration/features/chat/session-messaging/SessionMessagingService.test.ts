@@ -3,7 +3,7 @@ import '@/providers';
 
 import { deferred } from '@test/helpers/ChatInputHarness';
 import { claudeCatalogFixture } from '@test/helpers/claudeModels';
-import { DEFAULT_CLAUDIAN_SETTINGS } from '@test/helpers/defaultSettings';
+import { DEFAULT_DSH_SETTINGS } from '@test/helpers/defaultSettings';
 import { createChatFeatureHost } from '@test/helpers/features/chat/ChatFeatureHostFixture';
 import { createProjectsFake, projectRecord } from '@test/helpers/features/chat/ProjectsFake';
 import { createSessionRuntimePool } from '@test/helpers/features/chat/SessionRuntimePoolHarness';
@@ -21,9 +21,9 @@ import { ProviderRegistry } from '@/core/providers/ProviderRegistry';
 import { ProviderSettingsCoordinator } from '@/core/providers/ProviderSettingsCoordinator';
 import { ProviderWorkspaceRegistry } from '@/core/providers/ProviderWorkspaceRegistry';
 import { decodeSessionMessage } from '@/core/session-tools/sessionMessageEnvelope';
-import type { ClaudianSettings, Conversation, ConversationMutablePatch } from '@/core/types';
+import type { Conversation, ConversationMutablePatch,DshSettings } from '@/core/types';
 import type { ChatFeatureHost } from '@/features/chat/ChatFeatureHost';
-import { createClaudianAPI } from '@/features/chat/session-messaging/ClaudianAPI';
+import { createDshAPI } from '@/features/chat/session-messaging/DshAPI';
 import { SessionMessagingService } from '@/features/chat/session-messaging/SessionMessagingService';
 import { getSessionSettingsSnapshot } from '@/features/chat/sessions/sessionSettings';
 
@@ -36,7 +36,7 @@ async function setup(options: { projects?: ChatFeatureHost['projects']; members?
   // Sonnet has effort control; Haiku has none.
   const catalog = claudeCatalogFixture(['claude-sonnet-4-5', 'claude-haiku-4-5'], ['low', 'high']);
   delete (catalog.discoveredModels[1] as { supportedEffortLevels?: string[] }).supportedEffortLevels;
-  let settings: ClaudianSettings = Object.assign(structuredClone(DEFAULT_CLAUDIAN_SETTINGS), {
+  let settings: DshSettings = Object.assign(structuredClone(DEFAULT_DSH_SETTINGS), {
     model: 'claude-sonnet-4-5', permissionMode: 'normal', effortLevel: 'high', excludedTags: [],
     lastSelectedChatModel: { providerId: 'claude', model: 'claude-sonnet-4-5' },
     providerConfigs: { claude: catalog },
@@ -567,7 +567,7 @@ describe('outside-client API', () => {
     { label: 'notification after final text', finalText: 'The note is up to date.', isError: false, interrupted: false, trailingNotification: true, expected: 'The note is up to date.' },
   ])('reads the final answer after notification-split work: $label', async ({ finalText, isError, interrupted, trailingNotification, expected }) => {
     const h = (await setup());
-    const api = createClaudianAPI(h.service);
+    const api = createDshAPI(h.service);
     await api.send('recipient', { text: 'Inspect the note' });
     await waitFor(() => expect(h.backend.sessions[0]?.requests).toHaveLength(1));
     const native = h.backend.latest;
@@ -596,7 +596,7 @@ describe('outside-client API', () => {
 
   it('delivers client text as the user\'s own prompt, reports the active session, and reads the finished reply', async () => {
     const h = (await setup());
-    const api = createClaudianAPI(h.service);
+    const api = createDshAPI(h.service);
     expect(api.version).toBe(1);
     expect(api.getActiveSessionId()).toBe('sender');
     expect(await api.send('recipient', { text: 'What is next?' })).toBe('started');
@@ -620,7 +620,7 @@ describe('outside-client API', () => {
 
   it('reads no reply from a first turn that is still running after a steer', async () => {
     const h = (await setup());
-    const api = createClaudianAPI(h.service);
+    const api = createDshAPI(h.service);
     await api.send('recipient', { text: 'Inspect the note' });
     await waitFor(() => expect(h.backend.sessions[0]?.requests).toHaveLength(1));
     const native = h.backend.latest;
@@ -641,7 +641,7 @@ describe('outside-client API', () => {
 
   it('stops a running session through send without text, and requires text otherwise', async () => {
     const h = (await setup());
-    const api = createClaudianAPI(h.service);
+    const api = createDshAPI(h.service);
     await expect(api.send('recipient', {})).rejects.toThrow('"text" is required unless mode is "interrupt"');
     await expect(api.send('recipient', { mode: 'steer' })).rejects.toThrow('"text" is required unless mode is "interrupt"');
     await api.send('recipient', { text: 'Long task' });

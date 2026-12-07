@@ -13,8 +13,8 @@ it('keeps a large tool preview bounded without splitting the undisplayed lines',
   try {
     const parent = document.createElement('div');
     renderExpandedContent(parent, { name: 'Bash', result, input: { command: 'echo' } });
-    expect(parent.querySelectorAll('.claudian-tool-line').length).toBeLessThanOrEqual(20);
-    expect(parent.querySelector('.claudian-tool-truncated')?.textContent).toContain('9980 more lines');
+    expect(parent.querySelectorAll('.dsh-tool-line').length).toBeLessThanOrEqual(20);
+    expect(parent.querySelector('.dsh-tool-truncated')?.textContent).toContain('9980 more lines');
     expect(splitWholeOutput).toBe(false);
   } finally { spy.mockRestore(); }
 });

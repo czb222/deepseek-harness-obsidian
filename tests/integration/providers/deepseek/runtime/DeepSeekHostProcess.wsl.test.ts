@@ -67,7 +67,7 @@ describe.skipIf(path.sep === '\\')('DeepSeek WSL host process', () => {
       const request = wsl.requests.at(-1)!;
       if (!isLaunch(request)) throw new Error('Only the Host launch spawns directly');
       launched = child;
-      // Native's lifecycle plugin exits dsh when Claudian closes its end of stdin.
+      // Native's lifecycle plugin exits dsh when DeepSeek Harness closes its end of stdin.
       child.stdin!.once('finish', () => request.complete({}));
       return child;
     });
@@ -101,7 +101,7 @@ describe.skipIf(path.sep === '\\')('DeepSeek WSL host process', () => {
     for (const request of wsl.requests) expect(request.args).toEqual(expect.arrayContaining(['--distribution', 'Ubuntu', '--cd', '/mnt/c/Vault']));
     const patch = launch.argv[4];
     expect(launch.argv).toEqual([ENTRY, '--profile', 'web', '--patch', patch, '--no-open', '--port', '0']);
-    expect(patch).toMatch(/^\/mnt\/c\/Temp\/claudian-deepseek-[^/]+\/claudian\.patch\.json$/u);
+    expect(patch).toMatch(/^\/mnt\/c\/Temp\/dsh-deepseek-[^/]+\/dsh\.patch\.json$/u);
     const artifacts = files.fromLinux(path.posix.dirname(patch));
     // Route credentials live only in the private endpoint file the sessions plugin rereads per call.
     const route = JSON.parse(await files.read(path.win32.join(artifacts, 'session-tools.json')));
@@ -109,10 +109,10 @@ describe.skipIf(path.sep === '\\')('DeepSeek WSL host process', () => {
     for (const secret of [route.url, route.routeId]) {
       expect(JSON.stringify([env, launch.args, launch.stdin])).not.toContain(secret);
     }
-    expect(JSON.parse(env.CLAUDIAN_DEEPSEEK_SESSION_RELAY!)).toEqual({ command: POWERSHELL, args: expect.arrayContaining(['-EncodedCommand']), env: {
-      WSLENV: 'CLAUDIAN_SESSION_TOOL_URL:CLAUDIAN_SESSION_TOOL_ROUTE:CLAUDIAN_SESSION_TOOL_MODE', CLAUDIAN_SESSION_TOOL_MODE: 'call',
+    expect(JSON.parse(env.DSH_DEEPSEEK_SESSION_RELAY!)).toEqual({ command: POWERSHELL, args: expect.arrayContaining(['-EncodedCommand']), env: {
+      WSLENV: 'DSH_OBSIDIAN_SESSION_TOOL_URL:DSH_OBSIDIAN_SESSION_TOOL_ROUTE:DSH_OBSIDIAN_SESSION_TOOL_MODE', DSH_OBSIDIAN_SESSION_TOOL_MODE: 'call',
     } });
-    expect(env.WSLENV?.split(':')).toEqual(expect.arrayContaining(['CLAUDIAN_DEEPSEEK_SESSION_RELAY', 'DSH_API_KEY']));
+    expect(env.WSLENV?.split(':')).toEqual(expect.arrayContaining(['DSH_DEEPSEEK_SESSION_RELAY', 'DSH_API_KEY']));
     // The Windows PATH is not enhanced with host Node/CLI directories for a Linux launch.
     expect(env.PATH).toBe(environment.PATH);
     expect(peer.calls.map(call => call.method)).toContain('session/list');

@@ -15,11 +15,11 @@ export class ServiceTierToggle {
     this.callbacks = callbacks;
     this.part = modelSelector.attachPart(
       'serviceTier',
-      'claudian-toolbar-chip-secondary claudian-service-tier-indicator',
+      'dsh-toolbar-chip-secondary dsh-service-tier-indicator',
       () => this.updateDisplay(),
     );
     setIcon(this.part.chipEl, 'zap');
-    this.part.sectionEl.addClass('claudian-service-tier-toggle');
+    this.part.sectionEl.addClass('dsh-service-tier-toggle');
     this.updateDisplay();
   }
 
@@ -32,7 +32,7 @@ export class ServiceTierToggle {
     const toggleConfig = this.#getToggleConfig();
     const sectionEl = this.part.sectionEl;
     sectionEl.empty();
-    this.part.chipEl.toggleClass('claudian-hidden', !toggleConfig?.isActive);
+    this.part.chipEl.toggleClass('dsh-hidden', !toggleConfig?.isActive);
     this.part.describe(toggleConfig?.isActive ? 'fast mode on' : null);
     // While the menu browses another provider no model is chosen there, so, as for a model
     // without fast mode, the switch is not offered. The button still shows the current model's state.
@@ -48,7 +48,7 @@ export class ServiceTierToggle {
       checked: toggleConfig.isActive,
       tabbable: true,
       label: 'Fast',
-      cls: 'claudian-toolbar-popover-switch-row',
+      cls: 'dsh-toolbar-popover-switch-row',
       title: [`Fast mode: ${currentLabel}`, toggleConfig.description].filter(Boolean).join('\n'),
       leadingIcon: 'zap',
       onSelect: () => {
@@ -57,7 +57,7 @@ export class ServiceTierToggle {
         }, 'Failed to change service tier');
       },
     });
-    itemEl.createSpan({ cls: `claudian-toggle-switch${toggleConfig.isActive ? ' active' : ''}` });
+    itemEl.createSpan({ cls: `dsh-toggle-switch${toggleConfig.isActive ? ' active' : ''}` });
     this.part.menu.restoreFocus();
   }
 

@@ -13,7 +13,7 @@ beforeEach(() => {
   document.body.replaceChildren();
   // Supply the host's class-based visibility contract; jsdom does not load plugin CSS.
   visibility = document.head.appendChild(document.createElement('style'));
-  visibility.textContent = '.claudian-hidden, .claudian-context-chip--overflow-hidden { display: none; }';
+  visibility.textContent = '.dsh-hidden, .dsh-context-chip--overflow-hidden { display: none; }';
   vi.spyOn(HTMLElement.prototype, 'offsetParent', 'get').mockImplementation(function (this: HTMLElement) { return this.parentElement; });
   vi.spyOn(HTMLElement.prototype, 'offsetTop', 'get').mockImplementation(function (this: HTMLElement) {
     return this.dataset.contextId === 'second' ? 40 : 0;
@@ -41,7 +41,7 @@ it('moves focus to the next remaining remove action after an image is removed', 
   fireEvent.click(remove);
   const remaining = within(host).getByRole('button', { name: 'Remove Second image' });
   expect(document.activeElement).toBe(remaining);
-  expect(remaining.closest('.claudian-context-chip--overflow-hidden')).toBeNull();
+  expect(remaining.closest('.dsh-context-chip--overflow-hidden')).toBeNull();
   expect(await axe(host)).toHaveNoViolations();
 });
 
@@ -81,7 +81,7 @@ it('expands before restoring a focused action that would otherwise be hidden', (
   within(host).getByRole('button', { name: 'Remove Second image' }).focus();
   tray.setItems('images', items);
   expect(document.activeElement).toBe(within(host).getByRole('button', { name: 'Remove Second image' }));
-  expect(document.activeElement?.closest('.claudian-context-chip--overflow-hidden')).toBeNull();
+  expect(document.activeElement?.closest('.dsh-context-chip--overflow-hidden')).toBeNull();
   expect(within(host).getByRole('button', { name: 'Show less' }).getAttribute('aria-expanded')).toBe('true');
 });
 
@@ -98,7 +98,7 @@ it('does not blur a focused overflow control while recomputing its layout', () =
   // jsdom omits native display:none focus loss; adapt that host behavior only.
   more.addClass = function (...names) {
     this.classList.add(...names);
-    if (names.includes('claudian-hidden') && document.activeElement === this) this.blur();
+    if (names.includes('dsh-hidden') && document.activeElement === this) this.blur();
   };
   tray.refreshLayout();
   expect(document.activeElement).toBe(more);
@@ -185,7 +185,7 @@ it('owns empty-state visibility and renders slots in semantic order', () => {
     expect(containerEl.hasClass('has-content')).toBe(true);
     // Presentations can match on which slots are filled without inspecting chips.
     expect(containerEl.dataset.contextSlots).toBe('editor-selection browser-selection images');
-    expect(Array.from(containerEl.querySelectorAll<HTMLElement>('.claudian-context-chip')).map((item) => item.dataset.contextSlot)).toEqual([
+    expect(Array.from(containerEl.querySelectorAll<HTMLElement>('.dsh-context-chip')).map((item) => item.dataset.contextSlot)).toEqual([
       'editor-selection',
       'browser-selection',
       'images',
@@ -202,22 +202,22 @@ it('collapses content after the first visual row and exposes the hidden count', 
       onRemove: vi.fn(),
     })));
 
-    const chips = Array.from(containerEl.querySelectorAll<HTMLElement>('.claudian-context-chip'));
+    const chips = Array.from(containerEl.querySelectorAll<HTMLElement>('.dsh-context-chip'));
     [0, 0, 38, 76].forEach((offsetTop, index) => {
       Object.defineProperty(chips[index], 'offsetTop', { configurable: true, value: offsetTop });
     });
 
     tray.refreshLayout();
 
-    expect(chips[2].hasClass('claudian-context-chip--overflow-hidden')).toBe(true);
-    expect(chips[3].hasClass('claudian-context-chip--overflow-hidden')).toBe(true);
-    const moreButton = containerEl.querySelector<HTMLButtonElement>('.claudian-context-more');
+    expect(chips[2].hasClass('dsh-context-chip--overflow-hidden')).toBe(true);
+    expect(chips[3].hasClass('dsh-context-chip--overflow-hidden')).toBe(true);
+    const moreButton = containerEl.querySelector<HTMLButtonElement>('.dsh-context-more');
     expect(moreButton?.textContent).toBe('+2 more');
 
     moreButton?.click();
 
-    expect(containerEl.hasClass('claudian-context-row--expanded')).toBe(true);
-    expect(chips.every((chip) => !chip.hasClass('claudian-context-chip--overflow-hidden'))).toBe(true);
+    expect(containerEl.hasClass('dsh-context-row--expanded')).toBe(true);
+    expect(chips.every((chip) => !chip.hasClass('dsh-context-chip--overflow-hidden'))).toBe(true);
     expect(moreButton?.textContent).toBe('Show less');
   });
 
@@ -243,7 +243,7 @@ it('does not collapse vertically centered items that share one flex row', () => 
       onRemove: vi.fn(),
     }]);
 
-    const chips = Array.from(containerEl.querySelectorAll<HTMLElement>('.claudian-context-chip'));
+    const chips = Array.from(containerEl.querySelectorAll<HTMLElement>('.dsh-context-chip'));
     [[4, 24], [0, 32], [4, 24]].forEach(([offsetTop, offsetHeight], index) => {
       Object.defineProperties(chips[index], {
         offsetTop: { configurable: true, value: offsetTop },
@@ -253,7 +253,7 @@ it('does not collapse vertically centered items that share one flex row', () => 
 
     tray.refreshLayout();
 
-    expect(containerEl.querySelector<HTMLButtonElement>('.claudian-context-more')?.hasClass('claudian-hidden')).toBe(true);
+    expect(containerEl.querySelector<HTMLButtonElement>('.dsh-context-more')?.hasClass('dsh-hidden')).toBe(true);
   });
 
 it('measures rows from rendered chips only, ignoring chips a presentation hides', () => {
@@ -267,7 +267,7 @@ it('measures rows from rendered chips only, ignoring chips a presentation hides'
     })));
 
     // Hidden elements report no offset parent and a zero position.
-    const chips = Array.from(containerEl.querySelectorAll<HTMLElement>('.claudian-context-chip'));
+    const chips = Array.from(containerEl.querySelectorAll<HTMLElement>('.dsh-context-chip'));
     const layout = (visibleTops: number[]) => [null, ...visibleTops].forEach((offsetTop, index) => {
       Object.defineProperties(chips[index], {
         offsetParent: { configurable: true, value: offsetTop === null ? null : containerEl },
@@ -275,17 +275,17 @@ it('measures rows from rendered chips only, ignoring chips a presentation hides'
         offsetHeight: { configurable: true, value: offsetTop === null ? 0 : 24 },
       });
     });
-    const moreButton = containerEl.querySelector<HTMLButtonElement>('.claudian-context-more');
+    const moreButton = containerEl.querySelector<HTMLButtonElement>('.dsh-context-more');
 
     layout([8, 8, 8]);
     tray.refreshLayout();
-    expect(moreButton?.hasClass('claudian-hidden')).toBe(true);
+    expect(moreButton?.hasClass('dsh-hidden')).toBe(true);
 
     layout([8, 8, 46]);
     tray.refreshLayout();
     expect(moreButton?.textContent).toBe('+1 more');
-    expect(chips[3].hasClass('claudian-context-chip--overflow-hidden')).toBe(true);
-    expect(chips[1].hasClass('claudian-context-chip--overflow-hidden')).toBe(false);
+    expect(chips[3].hasClass('dsh-context-chip--overflow-hidden')).toBe(true);
+    expect(chips[1].hasClass('dsh-context-chip--overflow-hidden')).toBe(false);
   });
 
 it('removes the tray when the final owner clears its items', () => {

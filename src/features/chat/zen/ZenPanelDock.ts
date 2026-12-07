@@ -1,17 +1,17 @@
 import type { ZenModePosition } from '@/core/types';
 import { dockOutlinePath, type OutlineBox } from '@/features/chat/zen/dockOutline';
 
-const DRAGGING_CLASS = 'claudian-zen--dragging';
-const SNAPPED_CLASS = 'claudian-zen--snapped';
-const HINT_CLASS = 'claudian-zen-dock-hint';
-const HINT_ACTIVE_CLASS = 'claudian-zen-dock-hint--active';
-const OPENS_BELOW_CLASS = 'claudian-zen--opens-below';
-const OFFSET_X_PROPERTY = '--claudian-zen-offset-x';
-const OFFSET_Y_PROPERTY = '--claudian-zen-offset-y';
-const BOTTOM_CLEARANCE_PROPERTY = '--claudian-zen-bottom-clearance';
-const INSET_PROPERTY = '--claudian-zen-inset';
-const PADDING_PROPERTY = '--claudian-zen-padding';
-const COMPOSER_RADIUS_PROPERTY = '--claudian-zen-composer-radius';
+const DRAGGING_CLASS = 'dsh-zen--dragging';
+const SNAPPED_CLASS = 'dsh-zen--snapped';
+const HINT_CLASS = 'dsh-zen-dock-hint';
+const HINT_ACTIVE_CLASS = 'dsh-zen-dock-hint--active';
+const OPENS_BELOW_CLASS = 'dsh-zen--opens-below';
+const OFFSET_X_PROPERTY = '--dsh-zen-offset-x';
+const OFFSET_Y_PROPERTY = '--dsh-zen-offset-y';
+const BOTTOM_CLEARANCE_PROPERTY = '--dsh-zen-bottom-clearance';
+const INSET_PROPERTY = '--dsh-zen-inset';
+const PADDING_PROPERTY = '--dsh-zen-padding';
+const COMPOSER_RADIUS_PROPERTY = '--dsh-zen-composer-radius';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 // A dragged panel released this close to its dock snaps back into it.
 const DOCK_SNAP_DISTANCE = 32;
@@ -256,8 +256,8 @@ export class ZenPanelDock {
     const hintEl = this.#hostEl.createDiv({ cls: HINT_CLASS, attr: { 'aria-hidden': 'true' } });
     const doc = this.#hostEl.ownerDocument;
     const svgEl = doc.createElementNS(SVG_NS, 'svg');
-    svgEl.setAttribute('class', 'claudian-zen-dock-hint-shape');
-    for (const cls of ['claudian-zen-dock-hint-glow', 'claudian-zen-dock-hint-outline']) {
+    svgEl.setAttribute('class', 'dsh-zen-dock-hint-shape');
+    for (const cls of ['dsh-zen-dock-hint-glow', 'dsh-zen-dock-hint-outline']) {
       const pathEl = doc.createElementNS(SVG_NS, 'path');
       pathEl.setAttribute('class', cls);
       svgEl.appendChild(pathEl);

@@ -120,8 +120,8 @@ describe('TabBar', () => {
         attention: { kind: 'action-required', since: 1 },
       })]);
 
-      expect(containerEl.children[0].classList.contains('claudian-tab-badge-active')).toBe(true);
-      expect(containerEl.children[0].classList.contains('claudian-tab-badge-action-required')).toBe(false);
+      expect(containerEl.children[0].classList.contains('dsh-tab-badge-active')).toBe(true);
+      expect(containerEl.children[0].classList.contains('dsh-tab-badge-action-required')).toBe(false);
     });
 
     it('should prioritize action-required attention over ongoing work', () => {
@@ -134,8 +134,8 @@ describe('TabBar', () => {
         attention: { kind: 'action-required', since: 1 },
       })]);
 
-      expect(containerEl.children[0].classList.contains('claudian-tab-badge-action-required')).toBe(true);
-      expect(containerEl.children[0].classList.contains('claudian-tab-badge-streaming')).toBe(false);
+      expect(containerEl.children[0].classList.contains('dsh-tab-badge-action-required')).toBe(true);
+      expect(containerEl.children[0].classList.contains('dsh-tab-badge-streaming')).toBe(false);
     });
 
     it.each(['completed', 'error'] as const)(
@@ -150,9 +150,9 @@ describe('TabBar', () => {
           attention: { kind: 'review', outcome, since: 1 },
         })]);
 
-        expect(containerEl.children[0].classList.contains('claudian-tab-badge-streaming')).toBe(true);
-        expect(containerEl.children[0].classList.contains('claudian-tab-badge-review')).toBe(false);
-        expect(containerEl.children[0].classList.contains('claudian-tab-badge-review-error')).toBe(false);
+        expect(containerEl.children[0].classList.contains('dsh-tab-badge-streaming')).toBe(true);
+        expect(containerEl.children[0].classList.contains('dsh-tab-badge-review')).toBe(false);
+        expect(containerEl.children[0].classList.contains('dsh-tab-badge-review-error')).toBe(false);
       },
     );
 
@@ -163,16 +163,16 @@ describe('TabBar', () => {
 
       tabBar.update([createTabBarItem({ isActive: true, isWorking: true })]);
 
-      expect(containerEl.children[0].classList.contains('claudian-tab-badge-active')).toBe(true);
-      expect(containerEl.children[0].classList.contains('claudian-tab-badge-streaming')).toBe(false);
+      expect(containerEl.children[0].classList.contains('dsh-tab-badge-active')).toBe(true);
+      expect(containerEl.children[0].classList.contains('dsh-tab-badge-streaming')).toBe(false);
     });
 
     it.each([
-      [createTabBarItem(), 'idle', 'claudian-tab-badge-idle', []],
-      [createTabBarItem({ isWorking: true }), 'working', 'claudian-tab-badge-streaming', []],
-      [createTabBarItem({ attention: { kind: 'review', outcome: 'completed', since: 1 } }), 'finished, ready to review', 'claudian-tab-badge-review', ['claudian-tab-badge-action-required']],
-      [createTabBarItem({ attention: { kind: 'review', outcome: 'error', since: 1 } }), 'stopped with an error, ready to review', 'claudian-tab-badge-review-error', ['claudian-tab-badge-review']],
-      [createTabBarItem({ attention: { kind: 'action-required', since: 1 } }), 'needs your input', 'claudian-tab-badge-action-required', ['claudian-tab-badge-review']],
+      [createTabBarItem(), 'idle', 'dsh-tab-badge-idle', []],
+      [createTabBarItem({ isWorking: true }), 'working', 'dsh-tab-badge-streaming', []],
+      [createTabBarItem({ attention: { kind: 'review', outcome: 'completed', since: 1 } }), 'finished, ready to review', 'dsh-tab-badge-review', ['dsh-tab-badge-action-required']],
+      [createTabBarItem({ attention: { kind: 'review', outcome: 'error', since: 1 } }), 'stopped with an error, ready to review', 'dsh-tab-badge-review-error', ['dsh-tab-badge-review']],
+      [createTabBarItem({ attention: { kind: 'action-required', since: 1 } }), 'needs your input', 'dsh-tab-badge-action-required', ['dsh-tab-badge-review']],
     ] as const)('should expose the color state in the accessible label', (item, status, expectedClass, forbiddenClasses) => {
       const containerEl = document.createElement('div');
       const callbacks = createMockCallbacks();

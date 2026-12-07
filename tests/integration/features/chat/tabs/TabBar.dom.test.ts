@@ -119,7 +119,7 @@ describe('TabBar tab labels', () => {
     ]);
     expect(ui.getByRole('button', { name: /^Second/ })).toBe(second);
     expect(ui.getByRole('button', { name: /^Refactor/ })).toBe(first);
-    expect(second.className).toBe('claudian-tab-badge claudian-tab-badge-active');
+    expect(second.className).toBe('dsh-tab-badge dsh-tab-badge-active');
     expect(first.textContent).toBe('3');
 
     tabBar.update([item({ index: 1 })]);
@@ -131,7 +131,7 @@ describe('TabBar tab labels', () => {
     tabBar.update([item()]);
     tabBar.destroy();
     expect(container.children).toHaveLength(0);
-    expect(container.classList.contains('claudian-tab-badges')).toBe(false);
+    expect(container.classList.contains('dsh-tab-badges')).toBe(false);
   });
 
   it('renames a tab inline without changing its session title', async () => {
@@ -310,7 +310,7 @@ describe('TabBar tab labels', () => {
     expect(callbacks.onDisplayStateChanged).toHaveBeenCalledTimes(1);
     tabBar.update([item({ title: 'Refactor renamed session' }), item({ id: 'tab-2', index: 2, title: 'Second session' })]);
     expect(ui.getByRole('button', { name: /^Refactor/ }).textContent).toBe('Refactor renamed session');
-    expect(ui.getByRole('button', { name: /^Refactor/ }).classList.contains('claudian-tab-badge-expanded')).toBe(true);
+    expect(ui.getByRole('button', { name: /^Refactor/ }).classList.contains('dsh-tab-badge-expanded')).toBe(true);
 
     const menu = openMenu(ui.getByRole('button', { name: /^Refactor/ }));
     expect(menuTitles(menu)).toContain('Show number');
@@ -327,13 +327,13 @@ describe('TabBar tab labels', () => {
     expect(expand.defaultPrevented).toBe(true);
     expect(bubbled).not.toHaveBeenCalled();
     expect(labelled.textContent).toBe('ACP');
-    expect(labelled.classList.contains('claudian-tab-badge-expanded')).toBe(true);
+    expect(labelled.classList.contains('dsh-tab-badge-expanded')).toBe(true);
     expect(labelled.getAttribute('data-title-expanded')).toBe('true');
     expect(callbacks.onDisplayStateChanged).toHaveBeenCalledTimes(3);
     expect(tabBar.getExpandedTitleTabIds()).toEqual(['tab-1']);
     fireEvent.dblClick(labelled);
     expect(labelled.textContent).toBe('1');
-    expect(labelled.classList.contains('claudian-tab-badge-expanded')).toBe(false);
+    expect(labelled.classList.contains('dsh-tab-badge-expanded')).toBe(false);
     expect(labelled.getAttribute('data-title-expanded')).toBe('false');
     expect(tabBar.getExpandedTitleTabIds()).toEqual([]);
     expect(callbacks.onDisplayStateChanged).toHaveBeenCalledTimes(4);

@@ -16,12 +16,12 @@ export class SessionInlineRename {
   #active: { cancel: () => boolean; input: HTMLInputElement } | null = null;
 
   begin(item: HTMLElement, request: InlineRenameRequest): void {
-    const titleEl = item.querySelector<HTMLElement>('.claudian-history-item-title');
+    const titleEl = item.querySelector<HTMLElement>('.dsh-history-item-title');
     if (!titleEl) return;
 
     const { currentTitle } = request;
     const input = item.createEl('input', {
-      cls: 'claudian-rename-input',
+      cls: 'dsh-rename-input',
       attr: { type: 'text', value: currentTitle, 'aria-label': 'Conversation title' },
     });
 

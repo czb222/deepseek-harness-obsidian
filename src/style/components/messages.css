@@ -1,5 +1,5 @@
 /* Messages wrapper (for scroll-to-bottom button positioning) */
-.claudian-messages-wrapper {
+.dsh-messages-wrapper {
   position: relative;
   flex: 1;
   min-height: 0;
@@ -8,7 +8,7 @@
   overflow: hidden;
 }
 
-.claudian-messages {
+.dsh-messages {
   flex: 1;
   overflow-y: auto;
   padding: 12px 0 0;
@@ -18,12 +18,12 @@
 }
 
 /* Focusable messages panel for vim-style navigation */
-.claudian-messages-focusable:focus {
+.dsh-messages-focusable:focus {
   outline: none;
 }
 
 /* Welcome message - claude.ai style */
-.claudian-welcome {
+.dsh-welcome {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -35,15 +35,15 @@
   min-height: 200px;
 }
 
-.claudian-welcome-text {
+.dsh-welcome-text {
   font-family: Copernicus, 'Tiempos Headline', Tiempos, Georgia, 'Times New Roman', serif;
-  font-size: calc(28 * var(--claudian-font-px));
+  font-size: calc(28 * var(--dsh-font-px));
   font-weight: 300;
   color: var(--text-muted);
   letter-spacing: -0.01em;
 }
 
-.claudian-welcome-linked-content {
+.dsh-welcome-linked-content {
   position: relative;
   min-width: 0;
   width: min(420px, 100%);
@@ -51,11 +51,11 @@
   box-sizing: border-box;
 }
 
-.claudian-welcome-linked-content:empty {
+.dsh-welcome-linked-content:empty {
   display: none;
 }
 
-.claudian-linked-content-selector-row {
+.dsh-linked-content-selector-row {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -65,11 +65,11 @@
   padding: 2px 4px;
   color: var(--text-muted);
   font-family: inherit;
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--dsh-font-px));
   line-height: 1.4;
 }
 
-.claudian-linked-content-selector {
+.dsh-linked-content-selector {
   appearance: none;
   display: block;
   flex: 0 1 auto;
@@ -92,20 +92,20 @@
   cursor: pointer;
 }
 
-.claudian-linked-content-selector:hover,
-.claudian-linked-content-selector:focus-visible,
-.claudian-linked-content-selector:active {
+.dsh-linked-content-selector:hover,
+.dsh-linked-content-selector:focus-visible,
+.dsh-linked-content-selector:active {
   border: 0;
   background: transparent;
   box-shadow: none;
   color: var(--text-normal);
 }
 
-.claudian-linked-content-selector:focus-visible {
+.dsh-linked-content-selector:focus-visible {
   outline: none;
 }
 
-.claudian-linked-content-selector:disabled {
+.dsh-linked-content-selector:disabled {
   border: 0;
   background: transparent;
   box-shadow: none;
@@ -113,10 +113,10 @@
   cursor: default;
 }
 
-.claudian-welcome-linked-content .claudian-linked-content-selector-row > button.claudian-linked-content-selector,
-.claudian-welcome-linked-content .claudian-linked-content-selector-row > button.claudian-linked-content-selector:hover,
-.claudian-welcome-linked-content .claudian-linked-content-selector-row > button.claudian-linked-content-selector:focus-visible,
-.claudian-welcome-linked-content .claudian-linked-content-selector-row > button.claudian-linked-content-selector:active {
+.dsh-welcome-linked-content .dsh-linked-content-selector-row > button.dsh-linked-content-selector,
+.dsh-welcome-linked-content .dsh-linked-content-selector-row > button.dsh-linked-content-selector:hover,
+.dsh-welcome-linked-content .dsh-linked-content-selector-row > button.dsh-linked-content-selector:focus-visible,
+.dsh-welcome-linked-content .dsh-linked-content-selector-row > button.dsh-linked-content-selector:active {
   appearance: none;
   min-width: 0;
   width: auto;
@@ -126,11 +126,11 @@
   outline: none;
 }
 
-.claudian-linked-content-selector-row.is-editing .claudian-linked-content-selector {
+.dsh-linked-content-selector-row.is-editing .dsh-linked-content-selector {
   display: none;
 }
 
-.claudian-linked-content-selector-icon {
+.dsh-linked-content-selector-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -139,17 +139,17 @@
   height: 14px;
 }
 
-.claudian-linked-content-selector-icon svg {
+.dsh-linked-content-selector-icon svg {
   width: 14px;
   height: 14px;
 }
 
-.claudian-linked-content-selector-prefix {
+.dsh-linked-content-selector-prefix {
   flex: 0 0 auto;
   white-space: nowrap;
 }
 
-.claudian-linked-content-picker.claudian-composer-dropdown.is-visible {
+.dsh-linked-content-picker.dsh-composer-dropdown.is-visible {
   position: absolute;
   inset-block-start: calc(100% + 6px);
   inset-inline: 0;
@@ -168,7 +168,7 @@
   text-align: start;
 }
 
-.claudian-linked-content-picker-search {
+.dsh-linked-content-picker-search {
   min-width: 0;
   width: auto;
   max-width: 100%;
@@ -184,14 +184,14 @@
   font: inherit;
 }
 
-.claudian-linked-content-picker-search:hover {
+.dsh-linked-content-picker-search:hover {
   border: 0;
   border-bottom: 1px solid var(--interactive-accent);
   background: transparent;
   box-shadow: none;
 }
 
-.claudian-linked-content-picker-search:focus {
+.dsh-linked-content-picker-search:focus {
   outline: none;
   border: 0;
   border-bottom: 1px solid var(--interactive-accent);
@@ -199,10 +199,10 @@
   box-shadow: none;
 }
 
-.claudian-welcome-linked-content .claudian-linked-content-selector-row > input[type='text'].claudian-linked-content-picker-search,
-.claudian-welcome-linked-content .claudian-linked-content-selector-row > input[type='text'].claudian-linked-content-picker-search:hover,
-.claudian-welcome-linked-content .claudian-linked-content-selector-row > input[type='text'].claudian-linked-content-picker-search:focus,
-.claudian-welcome-linked-content .claudian-linked-content-selector-row > input[type='text'].claudian-linked-content-picker-search:active {
+.dsh-welcome-linked-content .dsh-linked-content-selector-row > input[type='text'].dsh-linked-content-picker-search,
+.dsh-welcome-linked-content .dsh-linked-content-selector-row > input[type='text'].dsh-linked-content-picker-search:hover,
+.dsh-welcome-linked-content .dsh-linked-content-selector-row > input[type='text'].dsh-linked-content-picker-search:focus,
+.dsh-welcome-linked-content .dsh-linked-content-selector-row > input[type='text'].dsh-linked-content-picker-search:active {
   appearance: none;
   min-height: 0;
   height: auto;
@@ -214,27 +214,27 @@
   box-shadow: none;
 }
 
-.claudian-linked-content-picker-search::placeholder {
+.dsh-linked-content-picker-search::placeholder {
   color: var(--text-muted);
 }
 
-.claudian-linked-content-picker-search:disabled {
+.dsh-linked-content-picker-search:disabled {
   color: var(--text-faint);
   cursor: default;
 }
 
-.claudian-linked-content-picker-list {
+.dsh-linked-content-picker-list {
   display: flex;
   flex-direction: column;
   min-height: 0;
   overflow-y: auto;
 }
 
-.claudian-linked-content-picker-option-path::before {
+.dsh-linked-content-picker-option-path::before {
   content: ' ';
 }
 
-.claudian-linked-content-picker button.claudian-linked-content-picker-option {
+.dsh-linked-content-picker button.dsh-linked-content-picker-option {
   appearance: none;
   width: 100%;
   min-width: 0;
@@ -246,24 +246,24 @@
   text-align: start;
 }
 
-.claudian-linked-content-picker button.claudian-linked-content-picker-option:focus-visible,
-.claudian-linked-content-picker button.claudian-linked-content-picker-option:active {
+.dsh-linked-content-picker button.dsh-linked-content-picker-option:focus-visible,
+.dsh-linked-content-picker button.dsh-linked-content-picker-option:active {
   border: 0;
   background: transparent;
   box-shadow: none;
 }
 
-.claudian-linked-content-picker button.claudian-linked-content-picker-option:focus-visible {
+.dsh-linked-content-picker button.dsh-linked-content-picker-option:focus-visible {
   outline: 1px solid var(--interactive-accent);
   outline-offset: -1px;
 }
 
-.claudian-linked-content-picker button.claudian-linked-content-picker-option:hover,
-.claudian-linked-content-picker button.claudian-linked-content-picker-option.is-selected {
+.dsh-linked-content-picker button.dsh-linked-content-picker-option:hover,
+.dsh-linked-content-picker button.dsh-linked-content-picker-option.is-selected {
   background: var(--background-modifier-hover);
 }
 
-.claudian-linked-content-picker button.claudian-linked-content-picker-option:disabled {
+.dsh-linked-content-picker button.dsh-linked-content-picker-option:disabled {
   border: 0;
   background: transparent;
   box-shadow: none;
@@ -271,18 +271,18 @@
   cursor: default;
 }
 
-.claudian-linked-content-picker-empty {
+.dsh-linked-content-picker-empty {
   color: var(--text-muted);
-  font-size: calc(11 * var(--claudian-font-px));
+  font-size: calc(11 * var(--dsh-font-px));
   padding: 8px;
   text-align: center;
 }
 
-.claudian-message {
+.dsh-message {
   overflow-wrap: break-word;
 }
 
-.claudian-message-user {
+.dsh-message-user {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -291,7 +291,7 @@
   max-width: 95%;
 }
 
-.claudian-message-user > .claudian-message-content {
+.dsh-message-user > .dsh-message-content {
   position: relative;
   max-width: 100%;
   box-sizing: border-box;
@@ -301,21 +301,21 @@
   border-end-end-radius: 4px;
 }
 
-.claudian-message-user ol {
+.dsh-message-user ol {
   list-style-position: inside;
 }
 
-.claudian-message-user ol > li::marker {
+.dsh-message-user ol > li::marker {
   color: inherit;
 }
 
 /* Text selection in user messages - visible highlight */
-.claudian-message-user ::selection {
+.dsh-message-user ::selection {
   background: rgb(255 255 255 / 35%);
   color: inherit;
 }
 
-.claudian-message-assistant {
+.dsh-message-assistant {
   flex-shrink: 0;
   align-self: stretch;
   width: 100%;
@@ -323,7 +323,7 @@
   text-align: start;
 }
 
-.claudian-message-content {
+.dsh-message-content {
   font-size: var(--font-text-size);
   line-height: 1.5;
   overflow-x: auto;
@@ -332,19 +332,19 @@
   unicode-bidi: plaintext; /* Proper BiDi text handling for mixed RTL/LTR */
 }
 
-.claudian-interrupted {
+.dsh-interrupted {
   color: #d45d5d;
 }
 
-.claudian-interrupted-hint {
+.dsh-interrupted-hint {
   color: var(--text-muted);
 }
 
-.claudian-text-block {
+.dsh-text-block {
   position: relative;
 }
 
-button.claudian-text-copy-btn {
+button.dsh-text-copy-btn {
   appearance: none;
   position: absolute;
   bottom: 0;
@@ -368,18 +368,18 @@ button.claudian-text-copy-btn {
   gap: 4px;
 }
 
-button.claudian-text-copy-btn svg {
+button.dsh-text-copy-btn svg {
   width: 16px;
   height: 16px;
 }
 
-.claudian-text-block:hover button.claudian-text-copy-btn {
+.dsh-text-block:hover button.dsh-text-copy-btn {
   opacity: 1;
 }
 
-button.claudian-text-copy-btn:hover,
-button.claudian-text-copy-btn:focus-visible,
-button.claudian-text-copy-btn:active {
+button.dsh-text-copy-btn:hover,
+button.dsh-text-copy-btn:focus-visible,
+button.dsh-text-copy-btn:active {
   padding: 0;
   border: 0;
   background: transparent;
@@ -387,13 +387,13 @@ button.claudian-text-copy-btn:active {
   color: var(--text-normal);
 }
 
-button.claudian-text-copy-btn:focus-visible {
+button.dsh-text-copy-btn:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: 2px;
   opacity: 1;
 }
 
-button.claudian-text-copy-btn:disabled {
+button.dsh-text-copy-btn:disabled {
   padding: 0;
   border: 0;
   background: transparent;
@@ -402,35 +402,35 @@ button.claudian-text-copy-btn:disabled {
   cursor: default;
 }
 
-button.claudian-text-copy-btn.copied {
+button.dsh-text-copy-btn.copied {
   color: var(--text-accent);
-  font-size: calc(11 * var(--claudian-font-px));
+  font-size: calc(11 * var(--dsh-font-px));
   font-family: var(--font-monospace);
 }
 
-.claudian-message-content p {
+.dsh-message-content p {
   margin: 0 0 8px;
 }
 
-.claudian-message-content p:last-child {
+.dsh-message-content p:last-child {
   margin-bottom: 0;
 }
 
-.claudian-message-content ul,
-.claudian-message-content ol {
+.dsh-message-content ul,
+.dsh-message-content ol {
   margin: 8px 0;
   padding-inline-start: 20px;
 }
 
 /* Full-width tables */
-.claudian-message-content table {
+.dsh-message-content table {
   width: 100%;
   border-collapse: collapse;
   margin: 8px 0;
 }
 
-.claudian-message-content th,
-.claudian-message-content td {
+.dsh-message-content th,
+.dsh-message-content td {
   border: 1px solid var(--background-modifier-border);
   padding: 6px 10px;
   text-align: start;
@@ -438,54 +438,54 @@ button.claudian-text-copy-btn.copied {
   white-space: normal;
 }
 
-.claudian-message-content th {
+.dsh-message-content th {
   background: var(--background-secondary);
   font-weight: 600;
 }
 
-.claudian-message-content tr:hover {
+.dsh-message-content tr:hover {
   background: var(--background-secondary-alt);
 }
 
-.claudian-messages::-webkit-scrollbar {
+.dsh-messages::-webkit-scrollbar {
   width: 6px;
 }
 
-.claudian-messages::-webkit-scrollbar-track {
+.dsh-messages::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.claudian-messages::-webkit-scrollbar-thumb {
+.dsh-messages::-webkit-scrollbar-thumb {
   background: var(--background-modifier-border);
   border-radius: 3px;
 }
 
-.claudian-messages::-webkit-scrollbar-thumb:hover {
+.dsh-messages::-webkit-scrollbar-thumb:hover {
   background: var(--background-modifier-border-hover);
 }
 
-.claudian-message-timestamp {
+.dsh-message-timestamp {
   color: var(--text-faint);
   user-select: none;
   -webkit-user-select: none;
 }
 
-.claudian-message-user .claudian-message-timestamp {
+.dsh-message-user .dsh-message-timestamp {
   text-align: end;
 }
 
-.claudian-message-images .claudian-message-timestamp {
+.dsh-message-images .dsh-message-timestamp {
   flex-basis: 100%;
   text-align: end;
 }
 
 /* Completed turn history and message actions */
-.claudian-work,
-.claudian-task-notification {
+.dsh-work,
+.dsh-task-notification {
   margin-bottom: 10px;
 }
 
-button.claudian-work-header {
+button.dsh-work-header {
   display: inline-flex;
   align-items: center;
   padding: 2px 0;
@@ -497,21 +497,21 @@ button.claudian-work-header {
   cursor: pointer;
 }
 
-button.claudian-work-header:hover,
-button.claudian-work-header:focus-visible,
-button.claudian-work-header:active {
+button.dsh-work-header:hover,
+button.dsh-work-header:focus-visible,
+button.dsh-work-header:active {
   border: 0;
   background: transparent;
   box-shadow: none;
   color: var(--text-normal);
 }
 
-button.claudian-work-header:focus-visible {
+button.dsh-work-header:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: 2px;
 }
 
-button.claudian-work-header:disabled {
+button.dsh-work-header:disabled {
   border: 0;
   background: transparent;
   box-shadow: none;
@@ -519,21 +519,21 @@ button.claudian-work-header:disabled {
   cursor: default;
 }
 
-.claudian-work-history {
+.dsh-work-history {
   margin-top: 8px;
   padding-inline-start: 12px;
   border-inline-start: 1px solid var(--background-modifier-border);
 }
 
-.claudian-work-history[hidden] {
+.dsh-work-history[hidden] {
   display: none;
 }
 
-.claudian-work-history > .claudian-message {
+.dsh-work-history > .dsh-message {
   padding: 0 0 8px;
 }
 
-.claudian-user-msg-actions {
+.dsh-user-msg-actions {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -543,39 +543,39 @@ button.claudian-work-header:disabled {
   pointer-events: none;
 }
 
-.claudian-message-user > .claudian-user-msg-actions {
+.dsh-message-user > .dsh-user-msg-actions {
   justify-content: flex-end;
 }
 
 /* Focus reveals the row only from its own buttons: collapsible headers elsewhere in
    the turn keep DOM focus after a click and would otherwise pin the row open. */
-.claudian-message:hover > .claudian-message-actions,
-.claudian-message-images:hover > .claudian-message-actions,
-.claudian-message-actions:focus-within {
+.dsh-message:hover > .dsh-message-actions,
+.dsh-message-images:hover > .dsh-message-actions,
+.dsh-message-actions:focus-within {
   opacity: 1;
   pointer-events: auto;
 }
 
-.claudian-branch-position {
+.dsh-branch-position {
   color: var(--text-muted);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--dsh-font-px));
   font-variant-numeric: tabular-nums;
 }
 
-.claudian-message-user.claudian-message-branched {
+.dsh-message-user.dsh-message-branched {
   max-width: min(95%, calc(100% - 26px));
 }
 
 /* Keep the marker outside the bubble visible while long prompt content scrolls. */
-.claudian-message-branched > .claudian-message-content {
+.dsh-message-branched > .dsh-message-content {
   overflow: visible;
 }
 
-.claudian-message-branched > .claudian-message-content > .claudian-text-block {
+.dsh-message-branched > .dsh-message-content > .dsh-text-block {
   overflow-x: auto;
 }
 
-.claudian-branch-marker {
+.dsh-branch-marker {
   position: absolute;
   left: -22px;
   top: 50%;
@@ -586,33 +586,33 @@ button.claudian-work-header:disabled {
   pointer-events: none;
 }
 
-.claudian-branch-marker svg {
+.dsh-branch-marker svg {
   width: 14px;
   height: 14px;
 }
 
-.claudian-message-user:hover .claudian-branch-marker,
-.claudian-message-user:focus-within .claudian-branch-marker {
+.dsh-message-user:hover .dsh-branch-marker,
+.dsh-message-user:focus-within .dsh-branch-marker {
   opacity: 0;
 }
 
 /* Toolbar text sits in the same 16px box as the action icons. */
-.claudian-message-actions .claudian-message-timestamp,
-.claudian-message-actions .claudian-response-throughput {
-  font-size: calc(13 * var(--claudian-font-px));
-  line-height: calc(16 * var(--claudian-font-px));
+.dsh-message-actions .dsh-message-timestamp,
+.dsh-message-actions .dsh-response-throughput {
+  font-size: calc(13 * var(--dsh-font-px));
+  line-height: calc(16 * var(--dsh-font-px));
 }
 
-.claudian-message-assistant > .claudian-message-actions .claudian-message-timestamp {
+.dsh-message-assistant > .dsh-message-actions .dsh-message-timestamp {
   margin-inline-start: auto;
 }
 
-.claudian-message-actions button.claudian-text-copy-btn {
+.dsh-message-actions button.dsh-text-copy-btn {
   position: static;
   opacity: 1;
 }
 
-.claudian-user-msg-actions button {
+.dsh-user-msg-actions button {
   appearance: none;
   width: auto;
   min-width: 0;
@@ -631,14 +631,14 @@ button.claudian-work-header:disabled {
   transition: color 0.15s;
 }
 
-.claudian-user-msg-actions button svg {
+.dsh-user-msg-actions button svg {
   width: 16px;
   height: 16px;
 }
 
-.claudian-user-msg-actions button:hover,
-.claudian-user-msg-actions button:focus-visible,
-.claudian-user-msg-actions button:active {
+.dsh-user-msg-actions button:hover,
+.dsh-user-msg-actions button:focus-visible,
+.dsh-user-msg-actions button:active {
   padding: 0;
   border: 0;
   background: transparent;
@@ -646,12 +646,12 @@ button.claudian-work-header:disabled {
   color: var(--text-normal);
 }
 
-.claudian-user-msg-actions button:focus-visible {
+.dsh-user-msg-actions button:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: 2px;
 }
 
-.claudian-user-msg-actions button:disabled {
+.dsh-user-msg-actions button:disabled {
   padding: 0;
   border: 0;
   background: transparent;
@@ -660,44 +660,44 @@ button.claudian-work-header:disabled {
   cursor: default;
 }
 
-.claudian-user-msg-actions button.copied {
+.dsh-user-msg-actions button.copied {
   color: var(--text-accent);
-  font-size: calc(11 * var(--claudian-font-px));
+  font-size: calc(11 * var(--dsh-font-px));
   font-family: var(--font-monospace);
 }
 
 /* Compact boundary indicator */
-.claudian-compact-boundary {
+.dsh-compact-boundary {
   display: flex;
   align-items: center;
   gap: 10px;
   margin: 12px 0;
 }
 
-.claudian-compact-boundary::before,
-.claudian-compact-boundary::after {
+.dsh-compact-boundary::before,
+.dsh-compact-boundary::after {
   content: '';
   flex: 1;
   height: 1px;
   background: var(--background-modifier-border);
 }
 
-.claudian-compact-boundary-label {
+.dsh-compact-boundary-label {
   color: var(--text-muted);
-  font-size: calc(11 * var(--claudian-font-px));
+  font-size: calc(11 * var(--dsh-font-px));
   white-space: nowrap;
 }
 
-.claudian-earlier-messages {
+.dsh-earlier-messages {
   display: flex;
   justify-content: center;
   margin: 4px 0 12px;
 }
 
-.claudian-earlier-messages > button.claudian-earlier-messages-btn,
-.claudian-earlier-messages > button.claudian-earlier-messages-btn:hover,
-.claudian-earlier-messages > button.claudian-earlier-messages-btn:focus-visible,
-.claudian-earlier-messages > button.claudian-earlier-messages-btn:active {
+.dsh-earlier-messages > button.dsh-earlier-messages-btn,
+.dsh-earlier-messages > button.dsh-earlier-messages-btn:hover,
+.dsh-earlier-messages > button.dsh-earlier-messages-btn:focus-visible,
+.dsh-earlier-messages > button.dsh-earlier-messages-btn:active {
   appearance: none;
   width: auto;
   height: auto;
@@ -707,21 +707,21 @@ button.claudian-work-header:disabled {
   background: transparent;
   box-shadow: none;
   color: var(--text-muted);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--dsh-font-px));
   cursor: pointer;
 }
 
-.claudian-earlier-messages > button.claudian-earlier-messages-btn:hover {
+.dsh-earlier-messages > button.dsh-earlier-messages-btn:hover {
   color: var(--text-normal);
   background: var(--background-modifier-hover);
 }
 
-.claudian-earlier-messages > button.claudian-earlier-messages-btn:focus-visible {
+.dsh-earlier-messages > button.dsh-earlier-messages-btn:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: 1px;
 }
 
-.claudian-tab-hydration {
+.dsh-tab-hydration {
   min-height: 160px;
   display: flex;
   flex-direction: column;
@@ -732,7 +732,7 @@ button.claudian-work-header:disabled {
   text-align: center;
 }
 
-.claudian-tab-hydration-loading::before {
+.dsh-tab-hydration-loading::before {
   content: '';
   display: inline-block;
   width: 12px;
@@ -741,38 +741,38 @@ button.claudian-work-header:disabled {
   border: 2px solid var(--background-modifier-border);
   border-top-color: var(--interactive-accent);
   border-radius: 50%;
-  animation: claudian-spin 0.8s linear infinite;
+  animation: dsh-spin 0.8s linear infinite;
   vertical-align: -2px;
 }
 
-.claudian-tab-hydration-error {
+.dsh-tab-hydration-error {
   max-width: 420px;
-  color: var(--text-error, var(--claudian-error));
+  color: var(--text-error, var(--dsh-error));
 }
 
-.claudian-message-actions:empty {
+.dsh-message-actions:empty {
   display: none;
 }
 
-.claudian-message-images > .claudian-message-actions {
+.dsh-message-images > .dsh-message-actions {
   flex-basis: 100%;
   justify-content: flex-end;
 }
 
-.claudian-response-throughput {
+.dsh-response-throughput {
   color: var(--text-muted);
   white-space: nowrap;
 }
 
 /* Floating Quote action over text selected in a message */
-.claudian-messages-wrapper button.claudian-message-quote-btn,
-.claudian-messages-wrapper button.claudian-message-quote-btn:hover,
-.claudian-messages-wrapper button.claudian-message-quote-btn:focus-visible,
-.claudian-messages-wrapper button.claudian-message-quote-btn:active {
+.dsh-messages-wrapper button.dsh-message-quote-btn,
+.dsh-messages-wrapper button.dsh-message-quote-btn:hover,
+.dsh-messages-wrapper button.dsh-message-quote-btn:focus-visible,
+.dsh-messages-wrapper button.dsh-message-quote-btn:active {
   appearance: none;
   position: absolute;
-  top: var(--claudian-quote-btn-top, 0);
-  left: var(--claudian-quote-btn-left, 0);
+  top: var(--dsh-quote-btn-top, 0);
+  left: var(--dsh-quote-btn-left, 0);
   z-index: 20;
   display: flex;
   align-items: center;
@@ -789,33 +789,33 @@ button.claudian-work-header:disabled {
   color: var(--text-normal);
   cursor: pointer;
   font: inherit;
-  font-size: calc(13 * var(--claudian-font-px));
+  font-size: calc(13 * var(--dsh-font-px));
 }
 
-.claudian-messages-wrapper button.claudian-message-quote-btn:hover {
+.dsh-messages-wrapper button.dsh-message-quote-btn:hover {
   background: var(--background-secondary-alt);
 }
 
-.claudian-messages-wrapper button.claudian-message-quote-btn:focus-visible {
+.dsh-messages-wrapper button.dsh-message-quote-btn:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: 2px;
 }
 
-.claudian-messages-wrapper button.claudian-message-quote-btn[hidden] {
+.dsh-messages-wrapper button.dsh-message-quote-btn[hidden] {
   display: none;
 }
 
-.claudian-message-quote-btn-icon {
+.dsh-message-quote-btn-icon {
   display: block;
   width: 1em;
   height: 1em;
 }
 
 /* Session links: text-styled native buttons that open another session from the transcript. */
-button.claudian-session-link,
-button.claudian-session-link:hover,
-button.claudian-session-link:focus-visible,
-button.claudian-session-link:active {
+button.dsh-session-link,
+button.dsh-session-link:hover,
+button.dsh-session-link:focus-visible,
+button.dsh-session-link:active {
   appearance: none;
   display: inline;
   height: auto;
@@ -833,23 +833,23 @@ button.claudian-session-link:active {
   cursor: pointer;
 }
 
-button.claudian-session-link:hover {
+button.dsh-session-link:hover {
   color: var(--link-color-hover);
   text-decoration: underline;
 }
 
-button.claudian-session-link:focus-visible {
+button.dsh-session-link:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: 2px;
 }
 
 /* Sender of a message delivered from another session, above the message body. */
-.claudian-session-message-sender {
+.dsh-session-message-sender {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 0.3em;
   margin-bottom: 4px;
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--dsh-font-px));
   color: var(--text-muted);
 }

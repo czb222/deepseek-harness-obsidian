@@ -208,7 +208,7 @@ it('ignores selections outside the active file view', () => {
 it('gates the highlight style on only while the chat shows a mock selection highlight', () => {
   // jsdom lacks the CSS Custom Highlight API; stand in for the browser registry it exposes.
   const highlights = installBrowserHighlights();
-  const highlightStyled = () => document.body.classList.contains('claudian-selection-highlight-active');
+  const highlightStyled = () => document.body.classList.contains('dsh-selection-highlight-active');
   try {
     vi.useFakeTimers();
     const view = new SourceViewer(SOURCE);
@@ -219,14 +219,14 @@ it('gates the highlight style on only while the chat shows a mock selection high
     fireEvent.pointerDown(active.input);
     document.getSelection()?.removeAllRanges();
     active.input.focus();
-    expect(highlights.has('claudian-selection')).toBe(true);
+    expect(highlights.has('dsh-selection')).toBe(true);
     expect(highlightStyled()).toBe(true);
 
     active.input.blur();
     vi.advanceTimersByTime(2000);
     active.controller.poll();
     expect(active.selections.capture()).toEqual({});
-    expect(highlights.has('claudian-selection')).toBe(false);
+    expect(highlights.has('dsh-selection')).toBe(false);
     expect(highlightStyled()).toBe(false);
   } finally {
     vi.unstubAllGlobals();

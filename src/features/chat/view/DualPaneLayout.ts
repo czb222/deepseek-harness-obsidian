@@ -66,7 +66,7 @@ export class DualPaneLayout {
 
     this.requestedWide = false;
     this.wide = false;
-    containerEl.removeClass('claudian-wide-session-layout');
+    containerEl.removeClass('dsh-wide-session-layout');
     this.update(containerEl.getBoundingClientRect().width, { renderSidebar: false });
   }
 
@@ -109,7 +109,7 @@ export class DualPaneLayout {
     const renderSidebar = options.renderSidebar ?? true;
     const settings = this.hooks.getSettings();
 
-    containerEl.toggleClass('claudian-session-sidebar-left', settings?.dualPaneSide === 'left');
+    containerEl.toggleClass('dsh-session-sidebar-left', settings?.dualPaneSide === 'left');
 
     const shouldUseWideLayout = (settings?.enableDualPane ?? true)
       && width >= WIDE_SESSION_LAYOUT_MIN_WIDTH;
@@ -127,7 +127,7 @@ export class DualPaneLayout {
     if (shouldUseWideLayout) {
       if (!this.wide) {
         this.wide = true;
-        containerEl.addClass('claudian-wide-session-layout');
+        containerEl.addClass('dsh-wide-session-layout');
         this.hooks.onWideChanged();
       }
       this.hooks.onEnterWide();
@@ -157,7 +157,7 @@ export class DualPaneLayout {
     if (requestRevision !== this.requestRevision || this.requestedWide || !containerEl) return;
 
     this.wide = false;
-    containerEl.removeClass('claudian-wide-session-layout');
+    containerEl.removeClass('dsh-wide-session-layout');
     this.hooks.onWideChanged();
   }
 
@@ -181,12 +181,12 @@ export class DualPaneLayout {
     ownerDocument.addEventListener('pointermove', handlePointerMove);
     ownerDocument.addEventListener('pointerup', handlePointerEnd);
     ownerDocument.addEventListener('pointercancel', handlePointerEnd);
-    elements.containerEl.addClass('claudian-resizing-session-sidebar');
+    elements.containerEl.addClass('dsh-resizing-session-sidebar');
     this.resizeCleanup = () => {
       ownerDocument.removeEventListener('pointermove', handlePointerMove);
       ownerDocument.removeEventListener('pointerup', handlePointerEnd);
       ownerDocument.removeEventListener('pointercancel', handlePointerEnd);
-      elements.containerEl.removeClass('claudian-resizing-session-sidebar');
+      elements.containerEl.removeClass('dsh-resizing-session-sidebar');
     };
   }
 
@@ -227,7 +227,7 @@ export class DualPaneLayout {
     ));
 
     this.sidebarWidth = width;
-    elements.containerEl.style.setProperty('--claudian-session-sidebar-width', `${width}px`);
+    elements.containerEl.style.setProperty('--dsh-session-sidebar-width', `${width}px`);
     elements.resizerEl.setAttribute('aria-valuenow', String(width));
     elements.resizerEl.setAttribute('aria-valuemin', String(MIN_SESSION_SIDEBAR_WIDTH));
     elements.resizerEl.setAttribute('aria-valuemax', String(Math.round(maxWidth)));

@@ -1,5 +1,5 @@
 /* Navigation Sidebar */
-.claudian-nav-sidebar {
+.dsh-nav-sidebar {
     position: absolute;
     right: 2px;
     top: 50%;
@@ -16,16 +16,16 @@
     transition: opacity 0.2s ease, visibility 0.2s;
 }
 
-.claudian-nav-sidebar.visible {
+.dsh-nav-sidebar.visible {
     opacity: 1;
     pointer-events: auto;
     visibility: visible;
 }
 
 /* Buttons dim individually, so keyboard focus can reveal one without lingering after a mouse click. */
-.claudian-nav-sidebar button.claudian-nav-btn,
-.claudian-nav-sidebar button.claudian-nav-btn:focus,
-.claudian-nav-sidebar button.claudian-nav-btn:active {
+.dsh-nav-sidebar button.dsh-nav-btn,
+.dsh-nav-sidebar button.dsh-nav-btn:focus,
+.dsh-nav-sidebar button.dsh-nav-btn:active {
     opacity: 0.15;
     width: 32px;
     height: 32px;
@@ -42,29 +42,29 @@
     transition: all 0.2s ease;
 }
 
-.claudian-nav-sidebar button.claudian-nav-btn:hover {
+.dsh-nav-sidebar button.dsh-nav-btn:hover {
     background: var(--background-secondary);
     color: var(--text-normal);
     box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
     transform: scale(1.05);
 }
 
-.claudian-nav-sidebar:hover button.claudian-nav-btn {
+.dsh-nav-sidebar:hover button.dsh-nav-btn {
     opacity: 1;
 }
 
-.claudian-nav-sidebar button.claudian-nav-btn:focus-visible {
+.dsh-nav-sidebar button.dsh-nav-btn:focus-visible {
     opacity: 1;
     outline: 2px solid var(--interactive-accent);
     outline-offset: 1px;
 }
 
-.claudian-nav-btn svg {
+.dsh-nav-btn svg {
     width: 18px;
     height: 18px;
 }
 
-.claudian-nav-toc-popover {
+.dsh-nav-toc-popover {
     position: absolute;
     right: 42px;
     top: 50%;
@@ -83,18 +83,18 @@
     box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
 }
 
-body.theme-dark .claudian-nav-toc-popover {
+body.theme-dark .dsh-nav-toc-popover {
     background-color: #1e1e1e;
 }
 
-.claudian-nav-toc-title {
+.dsh-nav-toc-title {
     padding: 4px 6px 8px;
     color: var(--text-muted);
-    font-size: calc(12 * var(--claudian-font-px));
+    font-size: calc(12 * var(--dsh-font-px));
     font-weight: 600;
 }
 
-.claudian-nav-toc-list {
+.dsh-nav-toc-list {
     overflow-y: auto;
     display: flex;
     flex-direction: column;
@@ -102,8 +102,8 @@ body.theme-dark .claudian-nav-toc-popover {
     min-height: 0;
 }
 
-.claudian-nav-toc-popover button.claudian-nav-toc-item,
-.claudian-nav-toc-popover button.claudian-nav-toc-item:active {
+.dsh-nav-toc-popover button.dsh-nav-toc-item,
+.dsh-nav-toc-popover button.dsh-nav-toc-item:active {
     display: block;
     flex-shrink: 0;
     box-sizing: border-box;
@@ -117,7 +117,7 @@ body.theme-dark .claudian-nav-toc-popover {
     background: transparent;
     box-shadow: none;
     color: var(--text-normal);
-    font-size: calc(13 * var(--claudian-font-px));
+    font-size: calc(13 * var(--dsh-font-px));
     font-weight: inherit;
     line-height: 1.35;
     text-align: start;
@@ -127,30 +127,30 @@ body.theme-dark .claudian-nav-toc-popover {
     white-space: nowrap;
 }
 
-.claudian-nav-toc-popover button.claudian-nav-toc-item:hover,
-.claudian-nav-toc-popover button.claudian-nav-toc-item:focus {
+.dsh-nav-toc-popover button.dsh-nav-toc-item:hover,
+.dsh-nav-toc-popover button.dsh-nav-toc-item:focus {
     background: var(--background-secondary);
     box-shadow: none;
     outline: none;
 }
 
-.claudian-nav-toc-popover button.claudian-nav-toc-item:focus-visible {
+.dsh-nav-toc-popover button.dsh-nav-toc-item:focus-visible {
     outline: 2px solid var(--interactive-accent);
     outline-offset: -2px;
 }
 
-.claudian-nav-toc-empty {
+.dsh-nav-toc-empty {
     padding: 8px;
     color: var(--text-muted);
-    font-size: calc(13 * var(--claudian-font-px));
+    font-size: calc(13 * var(--dsh-font-px));
     line-height: 1.35;
 }
 
 /* Specific button spacing/grouping if needed */
-.claudian-nav-btn-top {
+.dsh-nav-btn-top {
     margin-bottom: 4px;
 }
 
-.claudian-nav-btn-bottom {
+.dsh-nav-btn-bottom {
     margin-top: 4px;
 }

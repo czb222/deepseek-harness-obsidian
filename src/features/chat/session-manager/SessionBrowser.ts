@@ -55,7 +55,7 @@ let sectionLabelSequence = 0;
  * it as a hover tooltip over every row inside.
  */
 function labelSectionBy(section: HTMLElement, labelEl: HTMLElement): void {
-  const id = `claudian-session-section-label-${++sectionLabelSequence}`;
+  const id = `dsh-session-section-label-${++sectionLabelSequence}`;
   labelEl.setAttribute('id', id);
   section.setAttribute('aria-labelledby', id);
 }
@@ -124,7 +124,7 @@ export class SessionBrowser {
   });
   private readonly projectSorter = new LiveListSorter({
     // Row controls keep their own clicks.
-    ignoreSelector: '.claudian-session-group-menu-action, .claudian-session-group-new-action',
+    ignoreSelector: '.dsh-session-group-menu-action, .dsh-session-group-new-action',
     onDragStart: () => this.metadataPopover.close(),
     onDrop: (projectId, targetId, placement) => moveProject(this.deps.plugin, projectId, targetId, placement)
       .catch(() => {
@@ -226,26 +226,26 @@ export class SessionBrowser {
     let pinnedList: HTMLElement | null = null;
     let projectsList: HTMLElement | null = null;
     if (showSessionSections) {
-      list = container.createDiv({ cls: 'claudian-history-list' });
+      list = container.createDiv({ cls: 'dsh-history-list' });
       const hasPinned = model.pinnedProjectSections.length > 0
         || model.pinnedConversations.length > 0
         || pinnedContentSections.length > 0;
       // With nothing pinned, the header alone is a drop target that shows only while a drag is in progress.
       if (hasPinned || canDrag) {
         const pinnedSection = list.createDiv({
-          cls: ['claudian-history-section', hasPinned ? 'claudian-history-section--pinned' : ''].filter(Boolean).join(' '),
+          cls: ['dsh-history-section', hasPinned ? 'dsh-history-section--pinned' : ''].filter(Boolean).join(' '),
           attr: { role: 'region' },
         });
         const pinnedHeader = pinnedSection.createDiv({
-          cls: 'claudian-history-header claudian-session-section-header',
+          cls: 'dsh-history-header dsh-session-section-header',
         });
         labelSectionBy(pinnedSection, pinnedHeader.createSpan({
-          cls: 'claudian-history-section-label',
+          cls: 'dsh-history-section-label',
           text: 'Pinned',
         }));
         if (hasPinned) {
           pinnedList = pinnedSection.createDiv({
-            cls: 'claudian-history-section-items',
+            cls: 'dsh-history-section-items',
           });
           if (canDrag) this.drag.attachTarget(pinnedSection, { kind: 'pinned' });
           // Like the Projects section, pinned projects show even when no session matches.
@@ -263,22 +263,22 @@ export class SessionBrowser {
       const sessionsLabel = options.showArchivedSection ? 'Archived' : 'Sessions';
       const sessionsSection = list.createDiv({
         cls: [
-          'claudian-history-section',
+          'dsh-history-section',
           options.showArchivedSection
-            ? 'claudian-history-section--archived'
-            : 'claudian-history-section--sessions',
+            ? 'dsh-history-section--archived'
+            : 'dsh-history-section--sessions',
         ].join(' '),
         attr: { role: 'region' },
       });
       const sessionsHeader = sessionsSection.createDiv({
         cls: [
-          'claudian-history-header',
-          'claudian-session-section-header',
-          'claudian-session-list-header',
+          'dsh-history-header',
+          'dsh-session-section-header',
+          'dsh-session-list-header',
         ].join(' '),
       });
       sessionList = sessionsSection.createDiv({
-        cls: 'claudian-history-section-items claudian-session-list-items',
+        cls: 'dsh-history-section-items dsh-session-list-items',
       });
       if (canDrag) this.drag.attachTarget(sessionsSection, { kind: 'sessions' });
       this.#renderSectionToggle(
@@ -290,9 +290,9 @@ export class SessionBrowser {
         options,
       );
     } else {
-      const dropdownHeader = container.createDiv({ cls: 'claudian-history-header' });
+      const dropdownHeader = container.createDiv({ cls: 'dsh-history-header' });
       dropdownHeader.createSpan({ text: options.historyHeaderLabel ?? 'Sessions' });
-      list = container.createDiv({ cls: 'claudian-history-list' });
+      list = container.createDiv({ cls: 'dsh-history-list' });
       sessionList = list;
     }
 
@@ -315,7 +315,7 @@ export class SessionBrowser {
     if (model.groupKeys) options.onGroupKeysChange?.(model.groupKeys);
     if (model.isEmpty) {
       sessionList.createDiv({
-        cls: 'claudian-history-empty',
+        cls: 'dsh-history-empty',
         text: model.hasSearchTerms ? t('chat.sessions.noMatch') : t('chat.sessions.empty'),
       });
       restorePosition();
@@ -389,7 +389,7 @@ export class SessionBrowser {
 
     if (renderedConversationCount < visibleConversationTotal && !options.signal?.aborted) {
       const loadMoreButton = sessionList.createEl('button', {
-        cls: 'claudian-history-load-more',
+        cls: 'dsh-history-load-more',
         text: `Load more (${visibleConversationTotal - renderedConversationCount} remaining)`,
       });
       loadMoreButton.addEventListener('click', () => {
@@ -423,7 +423,7 @@ export class SessionBrowser {
       section,
       isCollapsed,
       options,
-      [`claudian-session-group-header--${section.kind}`],
+      [`dsh-session-group-header--${section.kind}`],
     );
     groupHeader.setAttribute('role', 'button');
     groupHeader.setAttribute('tabindex', '0');
@@ -432,22 +432,22 @@ export class SessionBrowser {
       groupHeader.setAttribute('data-content-path', section.contentPath);
       groupHeader.setAttribute('title', section.contentPath);
       const contentIcon = groupHeader.createSpan({
-        cls: 'claudian-session-group-icon',
+        cls: 'dsh-session-group-icon',
       });
       setIcon(contentIcon, section.kind === 'missing' ? 'file-question' : 'link');
     } else if (section.kind === 'ungrouped') {
       const ungroupedIcon = groupHeader.createSpan({
-        cls: 'claudian-session-group-icon',
+        cls: 'dsh-session-group-icon',
       });
       setIcon(ungroupedIcon, 'inbox');
     }
     groupHeader.createSpan({
-      cls: 'claudian-session-group-label',
+      cls: 'dsh-session-group-label',
       text: section.label ?? '',
     });
     if (section.kind === 'missing') {
       groupHeader.createSpan({
-        cls: 'claudian-session-group-status',
+        cls: 'dsh-session-group-status',
         text: 'Missing',
       });
     }
@@ -468,7 +468,7 @@ export class SessionBrowser {
       const contentPath = section.contentPath;
       const startLinkedContentConversation = options.onStartLinkedContentConversation;
       const newConversationButton = groupHeader.createSpan({
-        cls: 'claudian-session-group-new-action',
+        cls: 'dsh-session-group-new-action',
       });
       newConversationButton.setAttribute('role', 'button');
       newConversationButton.setAttribute('tabindex', '0');
@@ -497,8 +497,8 @@ export class SessionBrowser {
 
     const groupBody = list.createDiv({
       cls: [
-        'claudian-session-group-body',
-        isCollapsed ? 'claudian-session-group-body--collapsed' : '',
+        'dsh-session-group-body',
+        isCollapsed ? 'dsh-session-group-body--collapsed' : '',
       ].filter(Boolean).join(' '),
     });
     groupBody.setAttribute('data-group-key', section.key);
@@ -506,17 +506,17 @@ export class SessionBrowser {
     const toggleGroup = (): void => {
       const collapsed = groupHeader.getAttribute('aria-expanded') === 'true';
       groupHeader.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-      groupBody.toggleClass('claudian-session-group-body--collapsed', collapsed);
+      groupBody.toggleClass('dsh-session-group-body--collapsed', collapsed);
       if (groupStatusIndicator) {
         groupStatusIndicator.toggleClass(
           groupStatusKind === 'running'
-            ? 'claudian-session-group-running-indicator--visible'
-            : 'claudian-session-group-status-indicator--visible',
+            ? 'dsh-session-group-running-indicator--visible'
+            : 'dsh-session-group-status-indicator--visible',
           collapsed,
         );
       }
       if (showGroupReviewState) {
-        groupHeader.toggleClass('claudian-session-group-header--attention', collapsed);
+        groupHeader.toggleClass('dsh-session-group-header--attention', collapsed);
       }
       options.onGroupCollapseChange?.(section.key, collapsed);
       options.onRerender();
@@ -575,10 +575,10 @@ export class SessionBrowser {
       && hasReviewConversation;
     const groupHeader = list.createDiv({
       cls: [
-        'claudian-session-group-header',
+        'dsh-session-group-header',
         ...modifierClasses,
         showGroupReviewState && isCollapsed
-          ? 'claudian-session-group-header--attention'
+          ? 'dsh-session-group-header--attention'
           : '',
       ].filter(Boolean).join(' '),
     });
@@ -609,10 +609,10 @@ export class SessionBrowser {
   ): void {
     const isCollapsed = options.isGroupCollapsed?.(key) ?? false;
     const toggle = header.createEl('button', {
-      cls: 'claudian-history-section-toggle',
+      cls: 'dsh-history-section-toggle',
       attr: { type: 'button', 'aria-expanded': isCollapsed ? 'false' : 'true' },
     });
-    labelSectionBy(section, toggle.createSpan({ cls: 'claudian-history-section-label', text: label }));
+    labelSectionBy(section, toggle.createSpan({ cls: 'dsh-history-section-label', text: label }));
     items.hidden = isCollapsed;
     toggle.addEventListener('click', () => {
       const collapsed = !items.hidden;
@@ -634,13 +634,13 @@ export class SessionBrowser {
   ): HTMLElement {
     const label = t('chat.projects.header');
     const section = list.createDiv({
-      cls: 'claudian-history-section claudian-history-section--projects',
+      cls: 'dsh-history-section dsh-history-section--projects',
       attr: { role: 'region' },
     });
     const header = section.createDiv({
-      cls: 'claudian-history-header claudian-session-section-header claudian-session-projects-header',
+      cls: 'dsh-history-header dsh-session-section-header dsh-session-projects-header',
     });
-    const items = section.createDiv({ cls: 'claudian-history-section-items claudian-session-project-items' });
+    const items = section.createDiv({ cls: 'dsh-history-section-items dsh-session-project-items' });
     this.#renderSectionToggle(section, header, label, items, sessionManagerSectionKey('projects'), options);
     if (options.sessionScope !== 'archived') renderProjectsHeaderActions(header, this.deps.plugin);
     for (const projectSection of projectSections) {
@@ -667,7 +667,7 @@ export class SessionBrowser {
       section,
       isCollapsed,
       options,
-      ['claudian-session-group-header--project'],
+      ['dsh-session-group-header--project'],
     );
     groupHeader.setAttribute('data-project-id', project.id);
     const dropTarget = { kind: 'project', projectId: project.id } as const;
@@ -677,7 +677,7 @@ export class SessionBrowser {
 
     // Named by its visible label: an aria-label would show Obsidian's hover tooltip.
     const toggle = groupHeader.createEl('button', {
-      cls: 'claudian-session-group-toggle',
+      cls: 'dsh-session-group-toggle',
       attr: {
         type: 'button',
         'aria-expanded': isCollapsed ? 'false' : 'true',
@@ -685,11 +685,11 @@ export class SessionBrowser {
     });
     // A chosen icon does not open with the group, so it dims while collapsed instead.
     const icon = toggle.createSpan({
-      cls: project.icon ? 'claudian-session-group-icon claudian-session-group-icon--custom' : 'claudian-session-group-icon',
+      cls: project.icon ? 'dsh-session-group-icon dsh-session-group-icon--custom' : 'dsh-session-group-icon',
     });
     icon.setAttribute('aria-hidden', 'true');
     setIcon(icon, projectIconId(project, !isCollapsed));
-    toggle.createSpan({ cls: 'claudian-session-group-label', text: label });
+    toggle.createSpan({ cls: 'dsh-session-group-label', text: label });
 
     if (groupStatusKind !== null) {
       this.#createSessionStatusIndicator(groupHeader, groupStatusKind, true, isCollapsed);
@@ -701,7 +701,7 @@ export class SessionBrowser {
       conversation => this.#statusOf(conversation, options).isRunning,
     );
     const actionsButton = groupHeader.createEl('button', {
-      cls: 'claudian-session-group-menu-action',
+      cls: 'dsh-session-group-menu-action',
       attr: {
         type: 'button',
         'aria-label': t('chat.projects.actionsFor', { name: label }),
@@ -720,7 +720,7 @@ export class SessionBrowser {
     const startProjectConversation = options.onStartProjectConversation;
     if (startProjectConversation && !project.isArchived) {
       const newButton = groupHeader.createEl('button', {
-        cls: 'claudian-session-group-new-action',
+        cls: 'dsh-session-group-new-action',
         attr: { type: 'button', 'aria-label': t('chat.projects.newSessionIn', { name: label }) },
       });
       setIcon(newButton, 'square-pen');
@@ -742,14 +742,14 @@ export class SessionBrowser {
       if (canDrag) this.projectSorter.attach([groupHeader], projectSortRow);
       return;
     }
-    const groupBody = list.createDiv({ cls: 'claudian-session-group-body' });
+    const groupBody = list.createDiv({ cls: 'dsh-session-group-body' });
     groupBody.setAttribute('data-group-key', section.key);
     if (canDrag) {
       this.drag.attachTarget(groupBody, dropTarget);
       this.projectSorter.attach([groupHeader, groupBody], projectSortRow);
     }
     if (section.conversations.length === 0) {
-      groupBody.createDiv({ cls: 'claudian-session-project-empty', text: t('chat.projects.noSessions') });
+      groupBody.createDiv({ cls: 'dsh-session-project-empty', text: t('chat.projects.noSessions') });
       return;
     }
     for (const conversation of section.conversations) {
@@ -776,13 +776,13 @@ export class SessionBrowser {
     const isSelectable = !isCurrent && options.allowConversationSelection !== false;
     const item = list.createDiv({
       cls: [
-        'claudian-history-item',
+        'dsh-history-item',
         isCurrent ? 'active' : '',
         isOpen ? 'open' : '',
         showRunningPresentation ? 'running' : '',
-        showReviewState ? 'claudian-history-item--attention' : '',
+        showReviewState ? 'dsh-history-item--attention' : '',
         options.allowConversationSelection === false
-          ? 'claudian-history-item--noninteractive'
+          ? 'dsh-history-item--noninteractive'
           : '',
       ].filter(Boolean).join(' '),
     });
@@ -794,12 +794,12 @@ export class SessionBrowser {
       item.setAttribute('data-tab-index', String(conversationStatus.tabIndex));
     }
 
-    const iconEl = item.createDiv({ cls: 'claudian-history-item-icon' });
+    const iconEl = item.createDiv({ cls: 'dsh-history-item-icon' });
     setIcon(iconEl, sessionItemIcon(openState, showRunningPresentation));
 
-    const content = item.createDiv({ cls: 'claudian-history-item-content' });
+    const content = item.createDiv({ cls: 'dsh-history-item-content' });
     const titleEl = content.createDiv({
-      cls: 'claudian-history-item-title',
+      cls: 'dsh-history-item-title',
       text: conversation.title,
     });
     if (options.showMetadataPopover) {
@@ -810,7 +810,7 @@ export class SessionBrowser {
       // Without the metadata popover, a native tooltip shows the full title.
       titleEl.setAttribute('title', conversation.title);
       content.createDiv({
-        cls: 'claudian-history-item-date',
+        cls: 'dsh-history-item-date',
         text: sessionStatusText(
           conversationStatus,
           options.sort === 'created' ? conversation.createdAt : conversation.lastActivityAt,
@@ -859,7 +859,7 @@ export class SessionBrowser {
       this.actions.rowMenu(row(menuStatus), options, item).showAtMouseEvent(event);
     });
 
-    const actionsEl = item.createDiv({ cls: 'claudian-history-item-actions' });
+    const actionsEl = item.createDiv({ cls: 'dsh-history-item-actions' });
     this.#renderTitleGenerationAction(actionsEl, conversation);
     this.actions.renderRowButtons(actionsEl, row(conversationStatus), options);
 
@@ -931,7 +931,7 @@ export class SessionBrowser {
   #renderTitleGenerationAction(actionsEl: HTMLElement, conversation: ConversationMeta): void {
     if (conversation.titleGenerationStatus === 'pending') {
       const loadingEl = actionsEl.createSpan({
-        cls: 'claudian-action-btn claudian-action-loading',
+        cls: 'dsh-action-btn dsh-action-loading',
       });
       setIcon(loadingEl, 'loader-2');
       loadingEl.setAttribute('aria-label', 'Generating title...');
@@ -944,7 +944,7 @@ export class SessionBrowser {
       return;
     }
     const regenerateBtn = actionsEl.createEl('button', {
-      cls: 'claudian-action-btn',
+      cls: 'dsh-action-btn',
       attr: { type: 'button' },
     });
     setIcon(regenerateBtn, 'refresh-cw');
@@ -970,18 +970,18 @@ export class SessionBrowser {
       cls: isRunning
         ? [
             isGroup
-              ? 'claudian-session-group-running-indicator'
-              : 'claudian-session-running-indicator',
+              ? 'dsh-session-group-running-indicator'
+              : 'dsh-session-running-indicator',
             isGroup && isVisible
-              ? 'claudian-session-group-running-indicator--visible'
+              ? 'dsh-session-group-running-indicator--visible'
               : '',
           ].filter(Boolean).join(' ')
         : [
-            'claudian-session-status-indicator',
-            `claudian-session-status-indicator--${kind}`,
-            isGroup ? 'claudian-session-group-status-indicator' : '',
+            'dsh-session-status-indicator',
+            `dsh-session-status-indicator--${kind}`,
+            isGroup ? 'dsh-session-group-status-indicator' : '',
             isGroup && isVisible
-              ? 'claudian-session-group-status-indicator--visible'
+              ? 'dsh-session-group-status-indicator--visible'
               : '',
           ].filter(Boolean).join(' '),
     });
@@ -1018,8 +1018,8 @@ export class SessionBrowser {
     section: SessionListSection,
     options: HistoryRenderOptions,
   ): void {
-    const divider = list.createDiv({ cls: 'claudian-session-recency-divider' });
-    divider.createSpan({ cls: 'claudian-session-recency-divider-label', text: section.label });
+    const divider = list.createDiv({ cls: 'dsh-session-recency-divider' });
+    divider.createSpan({ cls: 'dsh-session-recency-divider-label', text: section.label });
     const buildMenu = this.actions.groupMenu(
       { conversations: section.conversations },
       options,
@@ -1029,7 +1029,7 @@ export class SessionBrowser {
 
     // A native button keeps the group actions reachable by keyboard; right-click stays a shortcut.
     const actionsButton = divider.createEl('button', {
-      cls: 'claudian-session-recency-divider-action',
+      cls: 'dsh-session-recency-divider-action',
       attr: { type: 'button', 'aria-label': `Actions for ${section.label}`, 'aria-haspopup': 'menu' },
     });
     setIcon(actionsButton, 'more-horizontal');

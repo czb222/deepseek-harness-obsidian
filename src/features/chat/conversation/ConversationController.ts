@@ -412,9 +412,9 @@ export class ConversationController {
     if (!welcomeEl) return;
 
     if (this.deps.state.messages.length === 0) {
-      welcomeEl.removeClass('claudian-hidden');
+      welcomeEl.removeClass('dsh-hidden');
     } else {
-      welcomeEl.addClass('claudian-hidden');
+      welcomeEl.addClass('dsh-hidden');
     }
   }
 
@@ -427,7 +427,7 @@ export class ConversationController {
     if (!welcomeEl) return;
 
     // Only add greeting if not already present
-    if (!welcomeEl.querySelector('.claudian-welcome-greeting')) {
+    if (!welcomeEl.querySelector('.dsh-welcome-greeting')) {
       renderWelcomeContent(welcomeEl, this.#greeting());
       this.deps.setWelcomeEl(welcomeEl);
     }

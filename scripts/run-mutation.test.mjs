@@ -14,7 +14,7 @@ import {
 } from './run-mutation.mjs';
 
 function fixture(t) {
-  const root = mkdtempSync(path.join(tmpdir(), 'claudian-mutation-test-'));
+  const root = mkdtempSync(path.join(tmpdir(), 'dsh-mutation-test-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   for (const file of [
     'src/providers/codex/history/CodexHistoryStore.ts',

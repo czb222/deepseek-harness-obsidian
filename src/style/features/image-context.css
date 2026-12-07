@@ -1,9 +1,9 @@
 /* Drop overlay - inside input wrapper */
-.claudian-drop-overlay {
+.dsh-drop-overlay {
   position: absolute;
   inset: 0;
-  background: rgb(var(--claudian-brand-rgb), 0.08);
-  border: 2px dashed var(--claudian-brand);
+  background: rgb(var(--dsh-brand-rgb), 0.08);
+  border: 2px dashed var(--dsh-brand);
   border-radius: 6px;
   display: none;
   align-items: center;
@@ -12,31 +12,31 @@
   pointer-events: none;
 }
 
-.claudian-drop-overlay.visible {
+.dsh-drop-overlay.visible {
   display: flex;
 }
 
-.claudian-drop-content {
+.dsh-drop-content {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  color: var(--claudian-brand);
+  color: var(--dsh-brand);
 }
 
-.claudian-drop-content svg {
+.dsh-drop-content svg {
   opacity: 0.7;
 }
 
-.claudian-drop-content span {
-  font-size: calc(12 * var(--claudian-font-px));
+.dsh-drop-content span {
+  font-size: calc(12 * var(--dsh-font-px));
   font-weight: 500;
 }
 
 /* Images in Messages (displayed above user bubble) */
 
 /* Images container - right-aligned above user message */
-.claudian-message-images {
+.dsh-message-images {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -46,8 +46,8 @@
 }
 
 /* Individual image in message - standardized size */
-button.claudian-message-image,
-button.claudian-message-image:active {
+button.dsh-message-image,
+button.dsh-message-image:active {
   appearance: none;
   width: 120px;
   height: 120px;
@@ -64,8 +64,8 @@ button.claudian-message-image:active {
   box-shadow: none;
 }
 
-button.claudian-message-image:hover,
-button.claudian-message-image:focus-visible {
+button.dsh-message-image:hover,
+button.dsh-message-image:focus-visible {
   border: 1px solid var(--background-modifier-border);
   background: var(--background-secondary);
   background-image: none;
@@ -74,12 +74,12 @@ button.claudian-message-image:focus-visible {
   box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
 }
 
-button.claudian-message-image:focus-visible {
+button.dsh-message-image:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: 2px;
 }
 
-button.claudian-message-image img {
+button.dsh-message-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;

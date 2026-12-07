@@ -1,7 +1,7 @@
 // @test-ci {"native":true}
 import '@/providers';
 
-import { DEFAULT_CLAUDIAN_SETTINGS } from '@test/helpers/defaultSettings';
+import { DEFAULT_DSH_SETTINGS } from '@test/helpers/defaultSettings';
 import { testDate } from '@test/helpers/testClock';
 import { createWSLDistroFixture } from '@test/helpers/WSLProcessFixture';
 
@@ -13,7 +13,7 @@ it.each(['persistence', 'publication'] as const)(
   'keeps invalidation completion consistent with durable settings after %s fails',
   async failurePhase => {
     const generation = testDate().getTime();
-    const settings = structuredClone(DEFAULT_CLAUDIAN_SETTINGS);
+    const settings = structuredClone(DEFAULT_DSH_SETTINGS);
     settings.pendingProviderSessionInvalidations = { claude: generation };
     let durablePending = { ...settings.pendingProviderSessionInvalidations };
     const coordinator = new SettingsCoordinator(settings, async draft => {
@@ -53,7 +53,7 @@ it.skipIf(process.platform === 'win32').each([
   const platform = process.platform;
   Object.defineProperty(process, 'platform', { value: 'win32' });
   try {
-    const settings = structuredClone(DEFAULT_CLAUDIAN_SETTINGS);
+    const settings = structuredClone(DEFAULT_DSH_SETTINGS);
     const key = getInstallationKey();
     settings.providerConfigs[providerId] = { ...settings.providerConfigs[providerId],
       installationMethodsByHost: { [key]: 'wsl' }, wslDistroOverridesByHost: {},

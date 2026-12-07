@@ -117,7 +117,7 @@ export function createTabPlacementPort(
       contentEl.appendChild(composerEl);
     },
     placeTranscript: (hostEl): TabTranscriptPlacement => {
-      const anchorEl = transcriptEl.ownerDocument.createComment('claudian-zen-transcript');
+      const anchorEl = transcriptEl.ownerDocument.createComment('dsh-zen-transcript');
       transcriptEl.replaceWith(anchorEl);
       hostEl.appendChild(transcriptEl);
       return {

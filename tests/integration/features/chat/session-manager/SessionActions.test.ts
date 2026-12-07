@@ -67,7 +67,7 @@ describe('SessionActions', () => {
       onSetLinkedContentPinned,
     });
 
-    const groupHeaders = [...container.querySelectorAll<HTMLElement>('.claudian-session-group-header')];
+    const groupHeaders = [...container.querySelectorAll<HTMLElement>('.dsh-session-group-header')];
     const pinnedHeader = groupHeaders.find((header) => (
       header.getAttribute('data-content-path') === 'Projects/Plan.md'
     ))!;
@@ -136,7 +136,7 @@ describe('SessionActions', () => {
 
     });
 
-    const groupHeaders = [...container.querySelectorAll<HTMLElement>('.claudian-session-group-header')];
+    const groupHeaders = [...container.querySelectorAll<HTMLElement>('.dsh-session-group-header')];
     const planHeader = groupHeaders.find((header) => (
       header.getAttribute('data-content-path') === 'Projects/Plan.md'
     ))!;
@@ -174,7 +174,7 @@ describe('SessionActions', () => {
       onSetLinkedContentPinned: vi.fn().mockResolvedValue(undefined),
 
     });
-    const busyHeader = busyContainer.querySelector<HTMLElement>('.claudian-session-group-header')!;
+    const busyHeader = busyContainer.querySelector<HTMLElement>('.dsh-session-group-header')!;
     fireEvent.contextMenu(busyHeader, {preventDefault: vi.fn(), stopPropagation: vi.fn()});
     menu = (Menu as typeof Menu & {
       instances: Array<{
@@ -205,13 +205,13 @@ describe('SessionActions', () => {
 
     });
 
-    expect([...container.querySelectorAll<HTMLElement>('.claudian-history-item-title')]
+    expect([...container.querySelectorAll<HTMLElement>('.dsh-history-item-title')]
       .map((el: { textContent: string }) => el.textContent))
       .toEqual(['Active']);
-    expect(container.querySelector<HTMLElement>('.claudian-pin-btn')!).not.toBeNull();
-    expect(container.querySelector<HTMLElement>('.claudian-archive-btn')!).not.toBeNull();
-    expect(container.querySelector<HTMLElement>('.claudian-delete-btn')!).toBeNull();
-    expect([...container.querySelectorAll<HTMLElement>('.claudian-action-btn')].some(
+    expect(container.querySelector<HTMLElement>('.dsh-pin-btn')!).not.toBeNull();
+    expect(container.querySelector<HTMLElement>('.dsh-archive-btn')!).not.toBeNull();
+    expect(container.querySelector<HTMLElement>('.dsh-delete-btn')!).toBeNull();
+    expect([...container.querySelectorAll<HTMLElement>('.dsh-action-btn')].some(
       (button: { getAttribute(name: string): string | null | undefined }) => (
         button.getAttribute('aria-label') === 'Rename'
       ),
@@ -247,7 +247,7 @@ describe('SessionActions', () => {
           attention: pool.get(id)?.statusAttention ?? null,
         }),
       });
-      return (id: string) => [...container.querySelectorAll<HTMLElement>('.claudian-history-item')].find(
+      return (id: string) => [...container.querySelectorAll<HTMLElement>('.dsh-history-item')].find(
         (item: HTMLElement) => item.getAttribute('data-conversation-id') === id,
       )!;
     };
@@ -259,24 +259,24 @@ describe('SessionActions', () => {
     };
 
     let findItem = render();
-    expect(findItem('seen').querySelector<HTMLElement>('.claudian-session-status-indicator')!).toBeNull();
+    expect(findItem('seen').querySelector<HTMLElement>('.dsh-session-status-indicator')!).toBeNull();
     let menu = openMenu(findItem('seen'));
     expect(menu.items.map(item => item.title)).toEqual(['Pin', 'Mark as unread', 'Rename', 'Copy session ID', 'Move to project…', 'Archive']);
     menu.items[1].clickHandler?.();
 
     expect(onChanged).toHaveBeenCalled();
     findItem = render();
-    const badge = findItem('seen').querySelector<HTMLElement>('.claudian-session-status-indicator--unread')!;
+    const badge = findItem('seen').querySelector<HTMLElement>('.dsh-session-status-indicator--unread')!;
     expect(badge).not.toBeNull();
     expect(badge.getAttribute('aria-label')).toBe('Unread');
-    expect(findItem('seen').hasClass('claudian-history-item--attention')).toBe(true);
+    expect(findItem('seen').hasClass('dsh-history-item--attention')).toBe(true);
     menu = openMenu(findItem('seen'));
     expect(menu.items.map(item => item.title)).toEqual(['Pin', 'Mark as read', 'Rename', 'Copy session ID', 'Move to project…', 'Archive']);
     menu.items[1].clickHandler?.();
 
     findItem = render();
-    expect(findItem('seen').querySelector<HTMLElement>('.claudian-session-status-indicator')!).toBeNull();
-    expect(findItem('seen').hasClass('claudian-history-item--attention')).toBe(false);
+    expect(findItem('seen').querySelector<HTMLElement>('.dsh-session-status-indicator')!).toBeNull();
+    expect(findItem('seen').hasClass('dsh-history-item--attention')).toBe(false);
 
     // A session not loaded since startup gets its session without loading history.
     expect(pool.get('never-opened')).toBeNull();
@@ -286,12 +286,12 @@ describe('SessionActions', () => {
     expect(pool.get('never-opened')?.providerId).toBe('codex');
     expect(pool.get('never-opened')?.peekModel).toBeNull();
     findItem = render();
-    expect(findItem('never-opened').querySelector<HTMLElement>('.claudian-session-status-indicator--unread')!).not.toBeNull();
+    expect(findItem('never-opened').querySelector<HTMLElement>('.dsh-session-status-indicator--unread')!).not.toBeNull();
 
     // An error badge, like other badges, outranks the unread dot and offers no read-state action.
     pool.get('never-opened')!.attention.markReviewRequired('error');
     findItem = render();
-    expect(findItem('never-opened').querySelector<HTMLElement>('.claudian-session-status-indicator--error')!).not.toBeNull();
+    expect(findItem('never-opened').querySelector<HTMLElement>('.dsh-session-status-indicator--error')!).not.toBeNull();
     expect(openMenu(findItem('never-opened')).items.map(item => item.title)).toEqual(['Pin', 'Rename', 'Copy session ID', 'Move to project…', 'Archive']);
     await pool.dispose();
   });
@@ -311,15 +311,15 @@ describe('SessionActions', () => {
 
     });
 
-    expect(container.querySelector<HTMLElement>('.claudian-history-section-label')?.textContent)
+    expect(container.querySelector<HTMLElement>('.dsh-history-section-label')?.textContent)
       .toBe('Archived');
-    expect([...container.querySelectorAll<HTMLElement>('.claudian-history-item-title')]
+    expect([...container.querySelectorAll<HTMLElement>('.dsh-history-item-title')]
       .map((el: { textContent: string }) => el.textContent))
       .toEqual(['Archived']);
-    expect(container.querySelector<HTMLElement>('.claudian-restore-btn')!).not.toBeNull();
-    expect(container.querySelector<HTMLElement>('.claudian-delete-btn')!).not.toBeNull();
-    expect(container.querySelector<HTMLElement>('.claudian-pin-btn')!).toBeNull();
-    expect(container.querySelector<HTMLElement>('.claudian-archive-btn')!).toBeNull();
+    expect(container.querySelector<HTMLElement>('.dsh-restore-btn')!).not.toBeNull();
+    expect(container.querySelector<HTMLElement>('.dsh-delete-btn')!).not.toBeNull();
+    expect(container.querySelector<HTMLElement>('.dsh-pin-btn')!).toBeNull();
+    expect(container.querySelector<HTMLElement>('.dsh-archive-btn')!).toBeNull();
   });
 
   it('delegates rerendering after deletion when the surface owner provides a callback', async () => {
@@ -335,7 +335,7 @@ describe('SessionActions', () => {
       onRerender,
     });
 
-    const deleteBtn = container.querySelector<HTMLElement>('.claudian-delete-btn')!;
+    const deleteBtn = container.querySelector<HTMLElement>('.dsh-delete-btn')!;
 
     fireEvent.click(deleteBtn!);
     await Promise.resolve();
@@ -362,9 +362,9 @@ describe('SessionActions', () => {
       getConversationOpenState: (id) => id === 'conv-2' ? 'closed' : 'current',
     });
 
-    const list = container.querySelector<HTMLElement>('.claudian-session-list-items')!;
+    const list = container.querySelector<HTMLElement>('.dsh-session-list-items')!;
     const closedItem = list.children[1];
-    const openInNewTabBtn = closedItem.querySelector<HTMLElement>('.claudian-open-new-tab-btn')!;
+    const openInNewTabBtn = closedItem.querySelector<HTMLElement>('.dsh-open-new-tab-btn')!;
 
     expect(openInNewTabBtn).toBeTruthy();
 
@@ -390,10 +390,10 @@ describe('SessionActions', () => {
       getConversationOpenState: (id) => id === 'conv-2' ? 'open' : 'current',
     });
 
-    const list = container.querySelector<HTMLElement>('.claudian-session-list-items')!;
+    const list = container.querySelector<HTMLElement>('.dsh-session-list-items')!;
     const openItem = list.children[1];
 
-    expect(openItem.querySelector<HTMLElement>('.claudian-open-new-tab-btn')!).toBeNull();
+    expect(openItem.querySelector<HTMLElement>('.dsh-open-new-tab-btn')!).toBeNull();
   });
 
   it('should show new-tab actions in the context menu for closed conversations', () => {
@@ -411,7 +411,7 @@ describe('SessionActions', () => {
       getConversationOpenState: () => 'closed',
     });
 
-    const list = container.querySelector<HTMLElement>('.claudian-session-list-items')!;
+    const list = container.querySelector<HTMLElement>('.dsh-session-list-items')!;
     const otherItem = list.children[1];
     fireEvent.contextMenu(otherItem, {stopPropagation: vi.fn(), preventDefault: vi.fn()});
 
@@ -440,7 +440,7 @@ describe('SessionActions', () => {
       getConversationOpenState: () => 'open',
     });
 
-    const list = container.querySelector<HTMLElement>('.claudian-session-list-items')!;
+    const list = container.querySelector<HTMLElement>('.dsh-session-list-items')!;
     const otherItem = list.children[1];
     fireEvent.contextMenu(otherItem, {stopPropagation: vi.fn(), preventDefault: vi.fn()});
 
@@ -470,7 +470,7 @@ describe('SessionActions', () => {
         : { openState: 'current', isRunning: false, location: 'current-view', tabIndex: 1 },
     });
 
-    const list = container.querySelector<HTMLElement>('.claudian-session-list-items')!;
+    const list = container.querySelector<HTMLElement>('.dsh-session-list-items')!;
     const otherItem = list.children[1];
     fireEvent.contextMenu(otherItem, {stopPropagation: vi.fn(), preventDefault: vi.fn()});
 
@@ -501,7 +501,7 @@ describe('SessionActions', () => {
       showOpenStateLabels: false,
     });
 
-    fireEvent.contextMenu(container.querySelector<HTMLElement>('.claudian-history-item')!, {stopPropagation: vi.fn(), preventDefault: vi.fn()});
+    fireEvent.contextMenu(container.querySelector<HTMLElement>('.dsh-history-item')!, {stopPropagation: vi.fn(), preventDefault: vi.fn()});
 
     const menu = (Menu as typeof Menu & {
       instances: Array<{ items: Array<{ title: string }> }>;
@@ -534,7 +534,7 @@ describe('SessionActions', () => {
       showOpenStateActions: false,
     });
 
-    const items = [...container.querySelectorAll<HTMLElement>('.claudian-history-item')];
+    const items = [...container.querySelectorAll<HTMLElement>('.dsh-history-item')];
     const legacyItem = items.find((item: HTMLElement) => (
       item.getAttribute('data-conversation-id') === 'legacy'
     ))!;
@@ -542,12 +542,12 @@ describe('SessionActions', () => {
       item.getAttribute('data-conversation-id') === 'device'
     ))!;
     const assignButton = legacyItem.querySelector<HTMLElement>(
-      '.claudian-assign-device-btn',
+      '.dsh-assign-device-btn',
     )!;
     expect(assignButton).not.toBeNull();
-    expect(deviceItem.querySelector<HTMLElement>('.claudian-assign-device-btn')!).toBeNull();
+    expect(deviceItem.querySelector<HTMLElement>('.dsh-assign-device-btn')!).toBeNull();
     expect(
-      Array.from(legacyItem.querySelector<HTMLElement>('.claudian-history-item-actions')!.children)
+      Array.from(legacyItem.querySelector<HTMLElement>('.dsh-history-item-actions')!.children)
         .map((button: Element) => button.getAttribute('aria-label')),
     ).toEqual(['Generate title', 'Assign to this device', 'Pin', 'Archive']);
 
@@ -584,8 +584,8 @@ describe('SessionActions', () => {
       showOpenStateActions: false,
     });
 
-    const normalItem = container.querySelector('.claudian-history-section--sessions')!
-      .querySelector<HTMLElement>('.claudian-history-item')!;
+    const normalItem = container.querySelector('.dsh-history-section--sessions')!
+      .querySelector<HTMLElement>('.dsh-history-item')!;
     fireEvent.contextMenu(normalItem, {stopPropagation: vi.fn(), preventDefault: vi.fn()});
     let menu = (Menu as typeof Menu & {
       instances: Array<{ items: Array<{ title: string; clickHandler: (() => void) | null }> }>;
@@ -595,8 +595,8 @@ describe('SessionActions', () => {
     await Promise.resolve();
     expect(onSetConversationPinned).toHaveBeenCalledWith(['normal'], true);
 
-    const pinnedItem = container.querySelector('.claudian-history-section--pinned')!
-      .querySelector<HTMLElement>('.claudian-history-item')!;
+    const pinnedItem = container.querySelector('.dsh-history-section--pinned')!
+      .querySelector<HTMLElement>('.dsh-history-item')!;
     fireEvent.contextMenu(pinnedItem, {stopPropagation: vi.fn(), preventDefault: vi.fn()});
     menu = (Menu as typeof Menu & {
       instances: Array<{ items: Array<{ title: string; clickHandler: (() => void) | null }> }>;
@@ -621,9 +621,9 @@ describe('SessionActions', () => {
       showOpenStateActions: false,
     });
 
-    const item = container.querySelector<HTMLElement>('.claudian-history-item')!;
-    expect(item.querySelector<HTMLElement>('.claudian-pin-btn')!).toBeNull();
-    expect(item.querySelector<HTMLElement>('.claudian-archive-btn')!).not.toBeNull();
+    const item = container.querySelector<HTMLElement>('.dsh-history-item')!;
+    expect(item.querySelector<HTMLElement>('.dsh-pin-btn')!).toBeNull();
+    expect(item.querySelector<HTMLElement>('.dsh-archive-btn')!).not.toBeNull();
 
     fireEvent.contextMenu(item, {stopPropagation: vi.fn(), preventDefault: vi.fn()});
     const menu = (Menu as typeof Menu & {
@@ -651,7 +651,7 @@ describe('SessionActions', () => {
       showOpenStateActions: false,
 
     });
-    fireEvent.contextMenu(activeContainer.querySelector<HTMLElement>('.claudian-history-item')!, {stopPropagation: vi.fn(), preventDefault: vi.fn()});
+    fireEvent.contextMenu(activeContainer.querySelector<HTMLElement>('.dsh-history-item')!, {stopPropagation: vi.fn(), preventDefault: vi.fn()});
     let menu = (Menu as typeof Menu & {
       instances: Array<{
         items: Array<{ title: string }>;
@@ -673,7 +673,7 @@ describe('SessionActions', () => {
       showOpenStateActions: false,
 
     });
-    fireEvent.contextMenu(archivedContainer.querySelector<HTMLElement>('.claudian-history-item')!, {stopPropagation: vi.fn(), preventDefault: vi.fn()});
+    fireEvent.contextMenu(archivedContainer.querySelector<HTMLElement>('.dsh-history-item')!, {stopPropagation: vi.fn(), preventDefault: vi.fn()});
     menu = (Menu as typeof Menu & {
       instances: Array<{
         items: Array<{ title: string }>;
@@ -698,7 +698,7 @@ describe('SessionActions', () => {
         sessionActionMode: mode,
         showOpenStateActions: false,
       });
-      fireEvent.contextMenu(container.querySelector<HTMLElement>('.claudian-history-item')!, {stopPropagation: vi.fn(), preventDefault: vi.fn()});
+      fireEvent.contextMenu(container.querySelector<HTMLElement>('.dsh-history-item')!, {stopPropagation: vi.fn(), preventDefault: vi.fn()});
       return (Menu as typeof Menu & {
         instances: Array<{ items: Array<{ title: string; clickHandler?: () => void }> }>;
       }).instances.at(-1)!;

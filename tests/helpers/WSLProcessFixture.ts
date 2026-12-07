@@ -118,7 +118,7 @@ export class WSLProcessFixture {
         return value === undefined ? '\0\0' : `x\0${value}\0`;
       }).join('') };
     }
-    if (executable === '/bin/sh' && argv[2] === 'claudian-cli-probe') {
+    if (executable === '/bin/sh' && argv[2] === 'dsh-cli-probe') {
       const binary = this.binaries.get(argv[3]);
       return binary ? { stdout: `${binary.path}\n` } : { code: 1 };
     }
@@ -129,16 +129,16 @@ export class WSLProcessFixture {
 
   /** Runs only the relay's credential-free readiness probe; route traffic needs the native CI job. */
   private runPowerShell(argv: readonly string[], env: NodeJS.ProcessEnv): WSLProcessReply {
-    if (!this.interop) return { code: 126, stderr: `claudian: 1: exec: ${WINDOWS_POWERSHELL}: Exec format error\n` };
+    if (!this.interop) return { code: 126, stderr: `dsh: 1: exec: ${WINDOWS_POWERSHELL}: Exec format error\n` };
     const encoded = argv.at(-1);
     const script = argv.at(-2) === '-EncodedCommand' && encoded ? Buffer.from(encoded, 'base64').toString('utf16le') : '';
     // Interop passes a Linux variable to the Windows process only when WSLENV declares it.
-    const forwarded = (env.WSLENV ?? '').split(':').some(entry => entry.split('/')[0] === 'CLAUDIAN_SESSION_TOOL_MODE');
-    if (!script.includes('if (mode == "probe") { Console.WriteLine("claudian-relay-ready"); return 0; }')) {
+    const forwarded = (env.WSLENV ?? '').split(':').some(entry => entry.split('/')[0] === 'DSH_OBSIDIAN_SESSION_TOOL_MODE');
+    if (!script.includes('if (mode == "probe") { Console.WriteLine("dsh-obsidian-relay-ready"); return 0; }')) {
       throw new Error(`Unsupported PowerShell invocation: ${JSON.stringify(argv)}`);
     }
-    const mode = forwarded ? env.CLAUDIAN_SESSION_TOOL_MODE : undefined;
-    if (mode === 'probe') return { stdout: 'claudian-relay-ready\r\n' };
+    const mode = forwarded ? env.DSH_OBSIDIAN_SESSION_TOOL_MODE : undefined;
+    if (mode === 'probe') return { stdout: 'dsh-obsidian-relay-ready\r\n' };
     // Without a mode the relay cannot build its URL and its top-level catch exits 1.
     if (mode === undefined) return { code: 1, stderr: 'Windows PowerShell could not start the session tool relay.\r\n' };
     throw new Error('Unsupported relay mode: route traffic is covered by the native WSL job');
@@ -156,7 +156,7 @@ function failRunningTest(error: Error): void {
 
 /**
  * wsl.exe imports WSLENV-listed host values, and the launcher re-exports them after shell startup.
- * WSL init resets HOME, so only the launcher's CLAUDIAN_WSL_HOME copy restores it. Null marks a
+ * WSL init resets HOME, so only the launcher's DSH_WSL_HOME copy restores it. Null marks a
  * `/p` or `/l` value whose Windows path form is not modeled.
  */
 function importedEnvironment(env: SpawnOptions['env'], translatePath: (value: string) => string | null): Map<string, string | null> {
@@ -166,7 +166,7 @@ function importedEnvironment(env: SpawnOptions['env'], translatePath: (value: st
     const value = env?.[key];
     // `/w` values only travel from Linux to Windows.
     if (!key || key === 'HOME' || flags.includes('w') || value === undefined) continue;
-    imported.set(key === 'CLAUDIAN_WSL_HOME' ? 'HOME' : key, translateImportedValue(value, flags, translatePath));
+    imported.set(key === 'DSH_WSL_HOME' ? 'HOME' : key, translateImportedValue(value, flags, translatePath));
   }
   return imported;
 }
@@ -244,7 +244,7 @@ function signalName(signal: NodeJS.Signals | number): NodeJS.Signals | null {
 
 /** A real executable for default-distro discovery on POSIX test hosts. */
 export async function createWSLDistroFixture(output: Buffer) {
-  const root = await fs.mkdtemp(path.join(tmpdir(), 'claudian-wsl-list-'));
+  const root = await fs.mkdtemp(path.join(tmpdir(), 'dsh-wsl-list-'));
   await fs.writeFile(path.join(root, 'output'), output);
   await fs.writeFile(path.join(root, 'wsl.exe'), `#!/usr/bin/env node
 const fs = require('node:fs');

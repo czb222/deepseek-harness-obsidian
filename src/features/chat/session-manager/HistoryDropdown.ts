@@ -36,18 +36,18 @@ export class HistoryDropdown {
   /** Builds the history button and its drop-up menu inside `parentEl`. */
   mount(parentEl: HTMLElement): void {
     const historyContainer = parentEl.createDiv({
-      cls: 'claudian-history-container claudian-nav-dropup-container',
+      cls: 'dsh-history-container dsh-nav-dropup-container',
     });
     this.containerEl = historyContainer;
     const historyBtn = historyContainer.createEl('button', {
-      cls: 'claudian-input-nav-btn',
+      cls: 'dsh-input-nav-btn',
       attr: { type: 'button' },
     });
     setIcon(historyBtn, 'history');
     historyBtn.setAttribute('aria-label', 'Chat history');
 
     this.menuEl = historyContainer.createDiv({
-      cls: 'claudian-history-menu claudian-nav-dropup-menu',
+      cls: 'dsh-history-menu dsh-nav-dropup-menu',
     });
 
     historyBtn.addEventListener('click', (e) => {
@@ -79,11 +79,11 @@ export class HistoryDropdown {
 
   /** Caps the drop-up at 60% of the chat view's height, measured as it opens. */
   private fitToView(menuEl: HTMLElement): void {
-    const viewEl = menuEl.closest<HTMLElement>('.claudian-container');
+    const viewEl = menuEl.closest<HTMLElement>('.dsh-container');
     const height = viewEl?.clientHeight ?? 0;
     // An unmeasured view keeps the stylesheet's fallback cap.
     menuEl.setCssProps({
-      '--claudian-history-menu-max-height': height > 0 ? `${Math.round(height * VIEW_HEIGHT_SHARE)}px` : '',
+      '--dsh-history-menu-max-height': height > 0 ? `${Math.round(height * VIEW_HEIGHT_SHARE)}px` : '',
     });
   }
 
@@ -168,19 +168,19 @@ export class HistoryDropdown {
   }
 
   private buildArchiveNavigation(container: HTMLElement): void {
-    const list = container.querySelector<HTMLElement>('.claudian-history-list');
+    const list = container.querySelector<HTMLElement>('.dsh-history-list');
     if (!list) return;
 
     const { shared } = this.deps;
     const isArchiveView = shared.isArchiveView();
     const label = isArchiveView ? 'Sessions' : 'Archive';
-    const control = list.createDiv({ cls: 'claudian-history-archive-control' });
+    const control = list.createDiv({ cls: 'dsh-history-archive-control' });
     control.setAttribute('role', 'button');
     control.setAttribute('tabindex', '0');
     control.setAttribute('aria-label', label);
-    const icon = control.createSpan({ cls: 'claudian-session-nav-icon' });
+    const icon = control.createSpan({ cls: 'dsh-session-nav-icon' });
     setIcon(icon, isArchiveView ? 'arrow-left' : 'archive');
-    control.createSpan({ cls: 'claudian-session-nav-label', text: label });
+    control.createSpan({ cls: 'dsh-session-nav-label', text: label });
     const toggleArchiveView = (): void => shared.setArchiveView(!shared.isArchiveView());
     control.addEventListener('click', (event) => {
       event.stopPropagation();

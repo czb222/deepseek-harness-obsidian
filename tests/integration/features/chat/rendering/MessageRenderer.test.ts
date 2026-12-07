@@ -14,7 +14,7 @@ import {
   TOOL_WAIT_AGENT,
   TOOL_WRITE_STDIN,
 } from '@/core/tools/toolNames';
-import type { ClaudianSettings } from '@/core/types';
+import type { DshSettings } from '@/core/types';
 import type { ChatMessage, ImageAttachment, ToolCallInfo } from '@/core/types';
 import { MessageRenderer } from '@/features/chat/rendering/MessageRenderer';
 
@@ -69,7 +69,7 @@ function mockCapabilities(providerId: 'claude' | 'codex' | 'grok' = 'claude') {
 function createRenderer(
   messagesEl?: HTMLElement,
   providerId: 'claude' | 'codex' | 'grok' = 'claude',
-  settings: Partial<ClaudianSettings> = {},
+  settings: Partial<DshSettings> = {},
 ) {
   const el = messagesEl ?? document.body.createDiv();
   const comp = createMockComponent();
@@ -124,12 +124,12 @@ describe('MessageRenderer', () => {
     // Should create assistant-style message with interrupt content
     expect(messagesEl.children.length).toBe(1);
     const msgEl = messagesEl.children[0];
-    expect(msgEl.hasClass('claudian-message-assistant')).toBe(true);
+    expect(msgEl.hasClass('dsh-message-assistant')).toBe(true);
     // Check the content contains interrupt styling
     const contentEl = msgEl.children[0];
     const textEl = contentEl.children[0];
     const interruptedEl = textEl.children[0];
-    expect(interruptedEl.hasClass('claudian-interrupted')).toBe(true);
+    expect(interruptedEl.hasClass('dsh-interrupted')).toBe(true);
     expect(interruptedEl.textContent).toBe('Interrupted');
   });
 
@@ -146,7 +146,7 @@ describe('MessageRenderer', () => {
     });
 
     const msgEl = messagesEl.children[0];
-    const timestampEl = msgEl.querySelector('.claudian-message-timestamp');
+    const timestampEl = msgEl.querySelector('.dsh-message-timestamp');
     expect(timestampEl).toBeTruthy();
     expect(timestampEl!.textContent).toBe(new Date(timestamp).toLocaleTimeString(undefined, {
       hour: '2-digit',
@@ -168,7 +168,7 @@ describe('MessageRenderer', () => {
     });
 
     const msgEl = messagesEl.children[0];
-    expect(msgEl.querySelector('.claudian-message-timestamp')).toBeNull();
+    expect(msgEl.querySelector('.dsh-message-timestamp')).toBeNull();
   });
 
   it('renders persisted citation content blocks', async () => {
@@ -218,10 +218,10 @@ describe('MessageRenderer', () => {
     // Should create a bare interrupt marker (same as Claude-style)
     expect(messagesEl.children.length).toBe(1);
     const msgEl = messagesEl.children[0];
-    expect(msgEl.hasClass('claudian-message-assistant')).toBe(true);
+    expect(msgEl.hasClass('dsh-message-assistant')).toBe(true);
     const contentEl = msgEl.children[0];
     const textEl = contentEl.children[0];
-    expect(textEl.children[0].hasClass('claudian-interrupted')).toBe(true);
+    expect(textEl.children[0].hasClass('dsh-interrupted')).toBe(true);
   });
 
   it('skips rebuilt context messages', async () => {
@@ -256,7 +256,7 @@ describe('MessageRenderer', () => {
 
     expect(messagesEl.children.length).toBe(1);
     const msgEl = messagesEl.children[0];
-    expect(msgEl.hasClass('claudian-message-user')).toBe(true);
+    expect(msgEl.hasClass('dsh-message-user')).toBe(true);
   });
 
   it('renders user message with displayContent instead of content', async () => {
@@ -309,10 +309,10 @@ describe('MessageRenderer', () => {
     renderer.renderStoredMessage(msg);
 
     // Images should still be rendered, but no message bubble
-    expect(messagesEl.querySelector('.claudian-message-image')?.children[0]).not.toBeNull();
+    expect(messagesEl.querySelector('.dsh-message-image')?.children[0]).not.toBeNull();
     // Only the images container, no message bubble
     const bubbles = Array.from(messagesEl.children).filter(
-      c => c.hasClass('claudian-message')
+      c => c.hasClass('dsh-message')
     );
     expect(bubbles.length).toBe(0);
   });
@@ -335,7 +335,7 @@ describe('MessageRenderer', () => {
 
     renderer.renderStoredMessage(msg);
 
-    expect(messagesEl.querySelector('.claudian-message-image')?.children[0]?.getAttribute('src')).toBe('data:image/png;base64,base64data');
+    expect(messagesEl.querySelector('.dsh-message-image')?.children[0]?.getAttribute('src')).toBe('data:image/png;base64,base64data');
   });
 
   it('adds rewind but not fork for a completed first user message', async () => {
@@ -358,8 +358,8 @@ describe('MessageRenderer', () => {
 
     renderer.renderStoredMessage(allMessages[0], allMessages, 0);
 
-    expect(messagesEl.querySelector('.claudian-message-rewind-btn')).not.toBeNull();
-    expect(messagesEl.querySelector('.claudian-message-fork-btn')).toBeNull();
+    expect(messagesEl.querySelector('.dsh-message-rewind-btn')).not.toBeNull();
+    expect(messagesEl.querySelector('.dsh-message-fork-btn')).toBeNull();
   });
 
   it('does not add a rewind button when stored render is called without context', async () => {
@@ -377,7 +377,7 @@ describe('MessageRenderer', () => {
 
     renderer.renderStoredMessage(msg);
 
-    expect(messagesEl.querySelector('.claudian-message-rewind-btn')).toBeNull();
+    expect(messagesEl.querySelector('.dsh-message-rewind-btn')).toBeNull();
   });
 
   it('positions the rewind menu for pointer and keyboard activation', async () => {
@@ -402,7 +402,7 @@ describe('MessageRenderer', () => {
 
     renderer.refreshActionButtons(userMsg, allMessages, 1);
 
-    const btn = messagesEl.querySelector('.claudian-message-rewind-btn');
+    const btn = messagesEl.querySelector('.dsh-message-rewind-btn');
     expect(btn).not.toBeNull();
 
     const pointerEvent = new MouseEvent('click', { detail: 1, bubbles: true });
@@ -457,8 +457,8 @@ describe('MessageRenderer', () => {
       { id: 'a1', role: 'assistant', content: 'response', timestamp: 2, assistantMessageId: 'resp-a' },
     ], 0);
 
-    expect(messagesEl.querySelector('.claudian-message-rewind-btn')).not.toBeNull();
-    expect(messagesEl.querySelector('.claudian-message-fork-btn')).toBeNull();
+    expect(messagesEl.querySelector('.dsh-message-rewind-btn')).not.toBeNull();
+    expect(messagesEl.querySelector('.dsh-message-fork-btn')).toBeNull();
   });
 
   // ============================================
@@ -860,7 +860,7 @@ describe('MessageRenderer', () => {
 
     const msgEl = renderer.addMessage(msg);
 
-    expect(msgEl.hasClass('claudian-message-user')).toBe(true);
+    expect(msgEl.hasClass('dsh-message-user')).toBe(true);
   });
 
   it('addMessage stores a truncated first-line table-of-contents title for user messages', async () => {
@@ -897,7 +897,7 @@ describe('MessageRenderer', () => {
 
     renderer.addMessage(msg);
 
-    expect(messagesEl.querySelector('.claudian-message-image')?.children[0]?.getAttribute('src')).toBe('data:image/png;base64,base64data');
+    expect(messagesEl.querySelector('.dsh-message-image')?.children[0]?.getAttribute('src')).toBe('data:image/png;base64,base64data');
   });
 
   it('addMessage skips empty bubble for image-only user messages', async () => {
@@ -933,7 +933,7 @@ describe('MessageRenderer', () => {
 
     const msgEl = renderer.addMessage(msg);
 
-    expect(msgEl.hasClass('claudian-message-assistant')).toBe(true);
+    expect(msgEl.hasClass('dsh-message-assistant')).toBe(true);
   });
 
   // ============================================
@@ -954,8 +954,8 @@ describe('MessageRenderer', () => {
     // Should create images container with 2 image wrappers
     expect(containerEl.children.length).toBe(1);
     const imagesContainer = containerEl.children[0];
-    expect(imagesContainer.hasClass('claudian-message-images')).toBe(true);
-    expect(Array.from(imagesContainer.children).filter(child => child.hasClass('claudian-message-image'))).toHaveLength(2);
+    expect(imagesContainer.hasClass('dsh-message-images')).toBe(true);
+    expect(Array.from(imagesContainer.children).filter(child => child.hasClass('dsh-message-image'))).toHaveLength(2);
   });
 
   it('renders the attachment data URI', async () => {
@@ -972,7 +972,7 @@ describe('MessageRenderer', () => {
     };
 
     renderer.addMessage({ id: 'image-message', role: 'user', content: '', timestamp: Date.now(), images: [image] });
-    const imgEl = messagesEl.querySelector('.claudian-message-image')!.children[0];
+    const imgEl = messagesEl.querySelector('.dsh-message-image')!.children[0];
 
     expect(imgEl.getAttribute('src')).toBe('data:image/png;base64,abc123');
   });
@@ -1045,7 +1045,7 @@ describe('MessageRenderer', () => {
 
     renderer.renderMessages(messages, () => 'Hello');
 
-    const msgEl = messagesEl.querySelector('.claudian-message-user');
+    const msgEl = messagesEl.querySelector('.dsh-message-user');
     expect(msgEl?.getAttribute('data-toc-title')).toBe('Visible slash command');
   });
 
@@ -1227,7 +1227,7 @@ describe('MessageRenderer', () => {
       };
       renderer.addMessage({ id: 'u1', role: 'user', content: '', timestamp: Date.now(), images: [image] });
 
-      const previewButton = messagesEl.querySelector('.claudian-message-image')!;
+      const previewButton = messagesEl.querySelector('.dsh-message-image')!;
       const imgEl = previewButton.children[0];
       expect(previewButton.tagName).toBe('BUTTON');
       expect(previewButton.getAttribute('type')).toBe('button');

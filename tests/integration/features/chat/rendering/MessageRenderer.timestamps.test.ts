@@ -42,8 +42,8 @@ describe.each(providers)('%s message timestamps', (providerId) => {
     ];
     for (const message of messages) renderer[method](message);
 
-    expect(messagesEl.querySelectorAll('.claudian-message-timestamp')).toHaveLength(3);
-    expect(messagesEl.querySelector('.claudian-message-images')?.querySelector('.claudian-message-timestamp')).not.toBeNull();
+    expect(messagesEl.querySelectorAll('.dsh-message-timestamp')).toHaveLength(3);
+    expect(messagesEl.querySelector('.dsh-message-images')?.querySelector('.dsh-message-timestamp')).not.toBeNull();
     renderer.dispose();
   });
 });
@@ -54,27 +54,27 @@ describe('message timestamp refresh', () => {
     const msg: ChatMessage = { id: 'assistant', role: 'assistant', content: 'Final reply', timestamp };
     renderer[method](msg);
     const messageEl = messagesEl.querySelector<HTMLElement>('[data-message-id="assistant"]')!;
-    const contentEl = messageEl.querySelector('.claudian-message-content')!;
+    const contentEl = messageEl.querySelector('.dsh-message-content')!;
     const partialReply = contentEl.createDiv({ text: 'Partial reply' });
-    expect(messagesEl.querySelectorAll('.claudian-message-timestamp').length).toBe(0);
+    expect(messagesEl.querySelectorAll('.dsh-message-timestamp').length).toBe(0);
 
     await plugin.mutateSettings(settings => { settings.showMessageTimestamps = true; });
     renderer.refreshMessageTimestamps();
     renderer.refreshMessageTimestamps();
-    expect(messagesEl.querySelectorAll('.claudian-message-timestamp').length).toBe(0);
-    expect(messageEl.querySelector('.claudian-message-content')).toBe(contentEl);
+    expect(messagesEl.querySelectorAll('.dsh-message-timestamp').length).toBe(0);
+    expect(messageEl.querySelector('.dsh-message-content')).toBe(contentEl);
     expect(partialReply.textContent).toBe('Partial reply');
     expect(partialReply.parentElement).toBe(contentEl);
 
     msg.completedAt = testDate().setHours(14, 35, 0, 0);
     renderer.finalizeResponse(msg, [msg]);
     renderer.refreshMessageTimestamps();
-    expect(messagesEl.querySelectorAll('.claudian-message-timestamp')).toHaveLength(1);
-    expect(messagesEl.querySelector('.claudian-message-timestamp')?.textContent).toBe('14:35');
+    expect(messagesEl.querySelectorAll('.dsh-message-timestamp')).toHaveLength(1);
+    expect(messagesEl.querySelector('.dsh-message-timestamp')?.textContent).toBe('14:35');
 
     await plugin.mutateSettings(settings => { settings.showMessageTimestamps = false; });
     renderer.refreshMessageTimestamps();
-    expect(messagesEl.querySelectorAll('.claudian-message-timestamp').length).toBe(0);
+    expect(messagesEl.querySelectorAll('.dsh-message-timestamp').length).toBe(0);
     renderer.dispose();
   });
 
@@ -84,7 +84,7 @@ describe('message timestamp refresh', () => {
     renderer.addMessage(msg);
     await plugin.mutateSettings(settings => { settings.showMessageTimestamps = false; });
     renderer.refreshMessageTimestamps();
-    expect(messagesEl.querySelectorAll('.claudian-message-timestamp').length).toBe(0);
+    expect(messagesEl.querySelectorAll('.dsh-message-timestamp').length).toBe(0);
     renderer.dispose();
   });
 });
@@ -98,6 +98,6 @@ it.each([
     id: 'clock', role: 'user', content: 'Hello',
     timestamp: testDate().setHours(hour, 5, 0, 0),
   });
-  expect(messagesEl.querySelector('.claudian-message-timestamp')?.textContent).toBe(expected);
+  expect(messagesEl.querySelector('.dsh-message-timestamp')?.textContent).toBe(expected);
   renderer.dispose();
 });

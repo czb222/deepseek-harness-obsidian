@@ -30,7 +30,7 @@ function createToolCall(overrides: Partial<ToolCallInfo> = {}): ToolCallInfo {
 
       const toolEl = renderStoredToolCall(document.createElement('div'), createToolCall({ name, input, status: 'completed', result: 'ok' }));
       fireEvent.click(within(toolEl).getByRole('button', { name: /click to expand/ }));
-      expect(Array.from(toolEl.querySelectorAll('.claudian-tool-script-label')).map(el => el.textContent))
+      expect(Array.from(toolEl.querySelectorAll('.dsh-tool-script-label')).map(el => el.textContent))
         .toEqual([language, 'Output']);
     });
   });

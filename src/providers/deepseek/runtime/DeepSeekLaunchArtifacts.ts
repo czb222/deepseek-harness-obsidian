@@ -12,7 +12,7 @@ import { DEEPSEEK_PRESETS } from '../types';
 import { DEEPSEEK_COMPATIBILITY_SOURCE, DEEPSEEK_EPHEMERAL_SOURCE, DEEPSEEK_LIFECYCLE_SOURCE, DEEPSEEK_SESSIONS_SOURCE } from './DeepSeekCompatibility';
 import { buildDeepSeekPresetPlugins, type DeepSeekPresetPlugin } from './DeepSeekPresetPlugins';
 
-/** Launch-only overlay for one shared Host: every Claudian preset, the lifecycle tether and ephemeral sessions. */
+/** Launch-only overlay for one shared Host: every DeepSeek Harness preset, the lifecycle tether and ephemeral sessions. */
 export interface DeepSeekLaunchArtifacts {
   readonly patchPath: string;
   readonly desktopRunnerPath: string;
@@ -39,20 +39,20 @@ export async function prepareDeepSeekLaunchArtifacts(
   sessionToolRoute?: Pick<SessionToolRoute, 'url' | 'routeId'>,
   pathMapper?: ExecutionPathMapper,
 ): Promise<DeepSeekLaunchArtifacts> {
-  const root = await mkdtemp(join(directory, 'claudian-deepseek-'));
-  const compatibilityPath = join(root, 'claudian-compatibility.mjs');
-  const sessionsPath = join(root, 'claudian-sessions.mjs');
+  const root = await mkdtemp(join(directory, 'dsh-deepseek-'));
+  const compatibilityPath = join(root, 'dsh-compatibility.mjs');
+  const sessionsPath = join(root, 'dsh-sessions.mjs');
   const sessionToolsFile = join(root, 'session-tools.json');
-  const lifecyclePath = join(root, 'claudian-lifecycle.mjs');
+  const lifecyclePath = join(root, 'dsh-lifecycle.mjs');
   const promptDirectory = join(root, 'prompts');
   const promptPath = (sessionId: string): string => join(promptDirectory, deepseekPromptFileName(sessionId));
   const codeModePath = join(root, 'code-mode');
-  const ephemeralPath = join(root, 'claudian-ephemeral.mjs');
+  const ephemeralPath = join(root, 'dsh-ephemeral.mjs');
   const ephemeralStatePath = join(root, 'ephemeral-forks.json');
   const ephemeralReadyPath = join(root, 'ephemeral-ready.json');
   const ephemeralSpillPath = join(root, 'spill');
   const ephemeralAttachmentPath = join(root, 'attachments');
-  const patchPath = join(root, 'claudian.patch.json');
+  const patchPath = join(root, 'dsh.patch.json');
   const desktopRunnerPath = join(root, 'desktop-runner.mjs');
   const written = new Map<string, string>();
   let writes = Promise.resolve();
@@ -113,13 +113,13 @@ export async function prepareDeepSeekLaunchArtifacts(
       { id: 'hmr', disabled: true },
       { id: 'session-title-llm', disabled: true },
       { insert: [
-        { id: 'claudian-lifecycle', name: targetPath(lifecyclePath) },
+        { id: 'dsh-lifecycle', name: targetPath(lifecyclePath) },
         ...DEEPSEEK_PRESETS.map(preset => ({
           id: `preset-${preset}`, name: '@deepseek-ai/dsh-agent-preset',
-          config: { id: preset, name: 'Claudian', plugins: buildDeepSeekPresetPlugins(preset, paths, presetPlugins, platform).map(row => anchorModuleName(row, platform)) },
+          config: { id: preset, name: 'DeepSeek Harness', plugins: buildDeepSeekPresetPlugins(preset, paths, presetPlugins, platform).map(row => anchorModuleName(row, platform)) },
         })),
       ] },
-      { insert: [{ id: 'claudian-ephemeral', name: targetPath(ephemeralPath), config: { stateFile: targetPath(ephemeralStatePath), readyFile: targetPath(ephemeralReadyPath), spillRoot: targetPath(ephemeralSpillPath), attachmentRoot: targetPath(ephemeralAttachmentPath) } }] },
+      { insert: [{ id: 'dsh-ephemeral', name: targetPath(ephemeralPath), config: { stateFile: targetPath(ephemeralStatePath), readyFile: targetPath(ephemeralReadyPath), spillRoot: targetPath(ephemeralSpillPath), attachmentRoot: targetPath(ephemeralAttachmentPath) } }] },
     ];
     await Promise.all([
       replace(sessionsPath, DEEPSEEK_SESSIONS_SOURCE),
@@ -164,9 +164,9 @@ const [installAnchor, directory, patch] = process.argv.slice(2);
 const installed = createRequire(installAnchor);
 const { loadLayeredEnv, loadProfileDirectory } = await import(pathToFileURL(installed.resolve('@deepseek-ai/dsh-app-boot')).href);
 const { runProfile } = await import(pathToFileURL(installed.resolve('@deepseek-ai/dsh/profile-boot')).href);
-const profile = loadProfileDirectory('dsh', directory, installAnchor);
+const profile = loadProfileDirectory('dsh-chat', directory, installAnchor);
 await runProfile({
-  environment: loadLayeredEnv('dsh'), profile: 'desktop', resolvedProfile: { profile, installAnchor },
+  environment: loadLayeredEnv('dsh-chat'), profile: 'desktop', resolvedProfile: { profile, installAnchor },
   patchFiles: [patch], args: ['--no-open', '--port', '0'],
 });
 `;

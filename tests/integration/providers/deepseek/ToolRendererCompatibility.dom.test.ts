@@ -15,12 +15,11 @@ import { renderStoredWriteEdit } from '@/features/chat/rendering/tools/WriteEdit
 import { ChatState } from '@/features/chat/state/ChatState';
 import { SubagentManager } from '@/features/chat/subagents/SubagentManager';
 import { StreamController } from '@/features/chat/turns/StreamController';
-import { claudeProviderRegistration } from '@/providers/claude/registration';
 import { loadDeepSeekHistory } from '@/providers/deepseek/history/DeepSeekHistoryStore';
 import { DeepSeekOutput, type DeepSeekOutputEvent } from '@/providers/deepseek/normalization/DeepSeekOutput';
 import { deepseekProviderRegistration } from '@/providers/deepseek/registration';
 
-registerProviderModules([claudeProviderRegistration, deepseekProviderRegistration]);
+registerProviderModules([deepseekProviderRegistration]);
 
 beforeEach(() => document.body.replaceChildren());
 
@@ -57,12 +56,12 @@ describe.each(['live', 'history'] as const)('%s DeepSeek applied edit', mode => 
         renderer = new MessageRenderer(plugin, component, messages);
         stream = new StreamController({ plugin, state, renderer, subagentManager: new SubagentManager(() => undefined), getMessagesEl: () => messages, updateQueueIndicator: () => undefined });
         state.addMessage(response);
-        state.currentContentEl = renderer.addMessage(response).querySelector('.claudian-message-content');
+        state.currentContentEl = renderer.addMessage(response).querySelector('.dsh-message-content');
         for (const [sequence, event] of events.entries()) {
           const chunk = providerOutputEventToStreamChunk({ ...event, scope: { kind: 'requested', executionId: 'run', sessionInstanceId: 'session', turnId: 'turn', sequence } } as ProviderExecutionEvent);
           if (chunk) await stream.handleStreamChunk(chunk, response);
         }
-        card = messages.querySelector<HTMLElement>('.claudian-write-edit-block')!;
+        card = messages.querySelector<HTMLElement>('.dsh-write-edit-block')!;
         fireEvent.click(within(card).getByRole('button', { name: /^Edit: note\.md/ }));
       } else {
         const history = await loadDeepSeekHistory({ call: async method => {
@@ -72,8 +71,8 @@ describe.each(['live', 'history'] as const)('%s DeepSeek applied edit', mode => 
         card = renderStoredWriteEdit(messages, history.find(message => message.role === 'assistant')!.toolCalls![0], { initiallyExpanded: true });
       }
       expect(card).not.toBeNull();
-      expect(card.querySelectorAll('.claudian-diff-delete')).toHaveLength(removed);
-      expect(card.querySelectorAll('.claudian-diff-insert')).toHaveLength(1);
+      expect(card.querySelectorAll('.dsh-diff-delete')).toHaveLength(removed);
+      expect(card.querySelectorAll('.dsh-diff-insert')).toHaveLength(1);
       expect(card.textContent).toContain('after');
       expect((await axe(card)).violations).toEqual([]);
     } finally {

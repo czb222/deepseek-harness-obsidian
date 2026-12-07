@@ -23,7 +23,7 @@ describe('ConversationController', () => {
 
         controller.updateWelcomeVisibility();
 
-        expect(welcomeEl.classList.contains('claudian-hidden')).toBe(true);
+        expect(welcomeEl.classList.contains('dsh-hidden')).toBe(true);
       });
 
       it('should show welcome when no messages exist', () => {
@@ -49,7 +49,7 @@ describe('ConversationController', () => {
 
         expect(deps.state.messages.length).toBe(1);
         const welcomeEl = deps.getWelcomeEl()!;
-        expect(welcomeEl.classList.contains('claudian-hidden')).toBe(true);
+        expect(welcomeEl.classList.contains('dsh-hidden')).toBe(true);
       });
     });
   });
@@ -74,10 +74,10 @@ describe('ConversationController', () => {
       controller.initializeWelcome();
       const initialCallCount = createDivSpy.mock.calls.length;
       expect(setWelcomeEl).toHaveBeenCalledWith(welcomeEl);
-      expect(welcomeEl.querySelector('.claudian-welcome-linked-content')).not.toBeNull();
+      expect(welcomeEl.querySelector('.dsh-welcome-linked-content')).not.toBeNull();
       expect(linkedContentController.resetAutoDraft).not.toHaveBeenCalled();
-      expect(welcomeEl.querySelector('.claudian-welcome-brand')).not.toBeNull();
-      expect(welcomeEl.querySelector('.claudian-welcome-greeting')).not.toBeNull();
+      expect(welcomeEl.querySelector('.dsh-welcome-brand')).not.toBeNull();
+      expect(welcomeEl.querySelector('.dsh-welcome-greeting')).not.toBeNull();
 
       controller.initializeWelcome();
       expect(createDivSpy).toHaveBeenCalledTimes(initialCallCount);

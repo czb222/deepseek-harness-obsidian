@@ -386,7 +386,7 @@ jobs:
         id: rootfs
         uses: actions/cache/restore@v4
         with:
-          path: ${{ runner.temp }}/claudian-wsl-rootfs.tar
+          path: ${{ runner.temp }}/dsh-wsl-rootfs.tar
           key: wsl-rootfs-ubuntu-base-24.04.5-${{ hashFiles('.github/wsl/provision-rootfs.sh') }}
 
       # Windows dependencies and the WSL distro are independent, so install them concurrently.
@@ -400,9 +400,9 @@ jobs:
           $npm = Start-Process -FilePath npm.cmd -ArgumentList ci -NoNewWindow -PassThru -RedirectStandardOutput $npmLog -RedirectStandardError $npmErr
           # Without a cached handle, ExitCode is unavailable after the process exits.
           $null = $npm.Handle
-          $distro = 'claudian-ci'
-          $rootfs = Join-Path $env:RUNNER_TEMP 'claudian-wsl-rootfs.tar'
-          $location = Join-Path $env:RUNNER_TEMP 'claudian-wsl'
+          $distro = 'dsh-ci'
+          $rootfs = Join-Path $env:RUNNER_TEMP 'dsh-wsl-rootfs.tar'
+          $location = Join-Path $env:RUNNER_TEMP 'dsh-wsl'
           if ($env:ROOTFS_HIT -eq 'true') {
             wsl --import $distro $location $rootfs --version 1
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -421,7 +421,7 @@ jobs:
           }
           wsl --set-default $distro
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          'for c in bash zsh csh tcsh fish python3 node; do command -v "$c"; done; node --version; /opt/claudian-opencode-v2/opencode --version' | wsl --exec /bin/sh -c "tr -d '\r' | /bin/sh -e"
+          'for c in bash zsh csh tcsh fish python3 node; do command -v "$c"; done; node --version; /opt/dsh-opencode-v2/opencode --version' | wsl --exec /bin/sh -c "tr -d '\r' | /bin/sh -e"
           $wslExit = $LASTEXITCODE
           $npm.WaitForExit()
           Get-Content $npmLog, $npmErr
@@ -432,14 +432,14 @@ jobs:
         if: steps.rootfs.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
-          path: ${{ runner.temp }}/claudian-wsl-rootfs.tar
+          path: ${{ runner.temp }}/dsh-wsl-rootfs.tar
           key: ${{ steps.rootfs.outputs.cache-primary-key }}
 
       - name: Exercise native Windows to WSL execution
         shell: pwsh
         env:
-          CLAUDIAN_REQUIRE_WSL: '1'
-          CLAUDIAN_OPENCODE_WSL_CLI: /opt/claudian-opencode-v2/opencode
+          DSH_REQUIRE_WSL: '1'
+          DSH_OPENCODE_WSL_CLI: /opt/dsh-opencode-v2/opencode
           # Space-separated repository paths of the affected WSL suites.
           WSL_TESTS: ${{ join(fromJSON(needs.test-scope.outputs.wsl-suites), ' ') }}
         # PowerShell, unlike Git Bash, passes the POSIX CLI path through unconverted.

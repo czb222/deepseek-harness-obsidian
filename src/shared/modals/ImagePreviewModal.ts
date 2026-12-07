@@ -20,8 +20,8 @@ export class ImagePreviewModal {
     this.close();
 
     const previouslyFocusedElement = getFocusableActiveElement(ownerDocument);
-    const overlay = ownerDocument.body.createDiv({ cls: 'claudian-image-modal-overlay' });
-    const modal = overlay.createDiv({ cls: 'claudian-image-modal' });
+    const overlay = ownerDocument.body.createDiv({ cls: 'dsh-image-modal-overlay' });
+    const modal = overlay.createDiv({ cls: 'dsh-image-modal' });
     setModalAccessibility(modal, t('chat.images.preview', { name: image.name }));
 
     modal.createEl('img', {
@@ -32,7 +32,7 @@ export class ImagePreviewModal {
     });
 
     const closeButton = modal.createEl('button', {
-      cls: 'claudian-image-modal-close',
+      cls: 'dsh-image-modal-close',
       attr: {
         'aria-label': t('chat.images.closePreview'),
         type: 'button',

@@ -16,7 +16,7 @@ it('replaces inherited direction and translation flags for caller-forwarded keys
 
 it('preserves forwarded HOME path flags on the copy protected from WSL account defaults', () => {
   expect(forwardWSLEnvironment({ HOME: 'C:\\home', WSLENV: 'HOME/up' }, []))
-    .toEqual({ HOME: 'C:\\home', CLAUDIAN_WSL_HOME: 'C:\\home', WSLENV: 'HOME/up:CLAUDIAN_WSL_HOME/up' });
+    .toEqual({ HOME: 'C:\\home', DSH_WSL_HOME: 'C:\\home', WSLENV: 'HOME/up:DSH_WSL_HOME/up' });
   expect(forwardWSLEnvironment({ HOME: 'C:\\home', WSLENV: 'HOME/w' }, []))
     .toEqual({ HOME: 'C:\\home', WSLENV: 'HOME/w' });
 });

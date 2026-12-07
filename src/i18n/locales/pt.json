@@ -16,8 +16,8 @@
   "chat": {
     "promptSuggestionHint": "Tab para aceitar",
     "selectAvailableModel": "Selecione um modelo disponível antes de enviar.",
-    "reloadingHistory": "Este chat mudou fora do Claudian e está sendo recarregado. Envie novamente quando terminar.",
-    "selectAvailableTitleModel": "Selecione um modelo de título disponível nas configurações do Claudian.",
+    "reloadingHistory": "Este chat mudou fora do DeepSeek Harness e está sendo recarregado. Envie novamente quando terminar.",
+    "selectAvailableTitleModel": "Selecione um modelo de título disponível nas configurações do DeepSeek Harness.",
     "rewind": {
       "confirmMessage": "Retroceder até este ponto? As alterações de arquivos após esta mensagem podem ser sobrescritas ou removidas. Esta ação não pode ser desfeita.",
       "confirmMessageConflicts": "Retroceder até este ponto? {count} arquivo(s) modificados fora do agente serão sobrescritos:\n{files}",
@@ -82,7 +82,7 @@
       "busySide": "A conversa lateral ainda está respondendo. Aguarde a conclusão."
     },
     "zen": {
-      "regionLabel": "Chat do Claudian",
+      "regionLabel": "Chat do DeepSeek Harness",
       "showHistory": "Mostrar conversa",
       "move": "Mover o painel de chat",
       "working": "Trabalhando…",
@@ -110,7 +110,7 @@
     "copyMessage": "Copiar mensagem",
     "showEarlierMessages": "Mostrar mensagens anteriores",
     "renderFailed": "Não foi possível exibir o conteúdo da mensagem.",
-    "interruptedHint": "· O que Claudian deve fazer em vez disso?",
+    "interruptedHint": "· O que DeepSeek Harness deve fazer em vez disso?",
     "sessions": {
       "empty": "Nenhuma conversa",
       "noMatch": "Nenhuma sessão correspondente",
@@ -226,26 +226,7 @@
     "permissionMode": {
       "label": "Modo de permissões",
       "current": "Modo de permissões: {mode}",
-      "changeFailed": "Não foi possível alterar o modo de permissões",
-      "claude": {
-        "auto": "Automático",
-        "manual": "Manual",
-        "acceptEdits": "Aceitar edições",
-        "yolo": "YOLO",
-        "autoDesc": "Claude decide as permissões",
-        "manualDesc": "Sempre perguntar antes de alterar",
-        "acceptEditsDesc": "Aceitar automaticamente todas as edições de arquivos",
-        "yoloDesc": "Aceitar todas as permissões sem perguntar"
-      },
-      "codex": {
-        "autoReview": "Aprovar por mim",
-        "normal": "Pedir aprovação",
-        "yolo": "Acesso completo",
-        "autoReviewDesc": "Revisar automaticamente o acesso adicional.",
-        "readOnlyDesc": "Perguntar antes de editar ou usar a internet.",
-        "normalDesc": "Perguntar antes do acesso adicional.",
-        "yoloDesc": "Acesso irrestrito a arquivos e internet."
-      }
+      "changeFailed": "Não foi possível alterar o modo de permissões"
     },
     "thinking": {
       "active": "Pensando há {seconds}s…",
@@ -452,7 +433,7 @@
     "responses": "Respostas",
     "experimental": "Experimental",
     "userName": {
-      "name": "Como o Claudian deve chamá-lo?",
+      "name": "Como o DeepSeek Harness deve chamá-lo?",
       "desc": "Seu nome para saudações personalizadas (deixe vazio para saudações genéricas)"
     },
     "excludedTags": {
@@ -461,7 +442,7 @@
     },
     "mediaFolder": {
       "name": "Pasta de mídia",
-      "desc": "Pasta contendo anexos/imagens. Quando notas usam ![[image.jpg]], Claude procurará aqui. Deixe vazio para a raiz do repositório."
+      "desc": "Pasta contendo anexos/imagens. Quando notas usam ![[image.jpg]], DeepSeek Harness procurará aqui. Deixe vazio para a raiz do repositório."
     },
     "systemPrompt": {
       "name": "Prompt de sistema personalizado",
@@ -492,8 +473,8 @@
     },
     "safety": "Segurança",
     "loadUserSettings": {
-      "name": "Carregar configurações do usuário do Claude Code",
-      "desc": "Carrega a configuração do Claude Code no nível do usuário a partir de ~/.claude: settings.json, skills, comandos, agentes e plugins. Quando desabilitado, apenas a configuração no nível do cofre fica disponível. Quando habilitado, as regras de permissão do usuário podem ignorar o modo seguro."
+      "name": "Carregar configurações do usuário do DeepSeek Harness",
+      "desc": "Carrega a configuração do DeepSeek Harness no nível do usuário a partir de ~/.dsh: settings.json, skills, comandos, agentes e plugins. Quando desabilitado, apenas a configuração no nível do cofre fica disponível. Quando habilitado, as regras de permissão do usuário podem ignorar o modo seguro."
     },
     "codexSandbox": {
       "name": "Sandbox",
@@ -506,7 +487,7 @@
     },
     "customVariables": {
       "name": "Variáveis personalizadas",
-      "desc": "Somente variáveis de runtime pertencentes ao Claude Code. Use isto para ANTHROPIC_* e opções específicas do Claude Code."
+      "desc": "Somente variáveis de runtime pertencentes ao DeepSeek Harness. Use isto para DSH_* e opções específicas do DeepSeek Harness."
     },
     "envSnippets": {
       "name": "Trechos",
@@ -545,7 +526,7 @@
     },
     "enableChrome": {
       "name": "Habilitar extensão do Chrome",
-      "desc": "Permitir que o Claude Code interaja com o Chrome através da extensão claude-in-chrome. Requer que a extensão esteja instalada. Requer reinício de sessão."
+      "desc": "Permitir que o DeepSeek Harness interaja com o Chrome através da extensão DeepSeek Harness. Requer que a extensão esteja instalada. Requer reinício de sessão."
     },
     "enableDualPane": {
       "name": "Ativar modo de painel duplo",
@@ -572,7 +553,7 @@
     },
     "enableAutoScroll": {
       "name": "Rolagem automática durante streaming",
-      "desc": "Rolar automaticamente para baixo enquanto o Claude transmite respostas. Desativar para ficar no topo e ler desde o início."
+      "desc": "Rolar automaticamente para baixo enquanto o DeepSeek Harness transmite respostas. Desativar para ficar no topo e ler desde o início."
     },
     "showMessageTimestamps": {
       "name": "Mostrar horários das mensagens",
@@ -591,7 +572,7 @@
       "desc": "Mostrar os diffs de Write e Edit expandidos quando aparecerem pela primeira vez."
     },
     "chatViewPlacement": {
-      "name": "Abrir Claudian em",
+      "name": "Abrir DeepSeek Harness em",
       "desc": "Escolha onde o painel de chat abre quando é criado",
       "rightSidebar": "Barra lateral direita",
       "leftSidebar": "Barra lateral esquerda",
@@ -613,7 +594,7 @@
       "saveFailed": "Não foi possível salvar o caminho. Tente novamente."
     },
     "cliPath": {
-      "name": "Caminho da CLI do Claude Code",
+      "name": "Caminho da CLI do DeepSeek Harness",
       "genericName": "Caminho da CLI",
       "validation": {
         "notExist": "Caminho não existe",
@@ -630,7 +611,7 @@
     },
     "providerEnablement": {
       "name": "Ativar {provider}",
-      "lastProviderWarning": "Pelo menos um provedor deve permanecer habilitado para o Claudian funcionar.",
+      "lastProviderWarning": "Pelo menos um provedor deve permanecer habilitado para o DeepSeek Harness funcionar.",
       "noModelsWarning": "Nenhum modelo {provider} está ativado. Vá para Modelos abaixo e ative pelo menos um modelo."
     },
     "modelPicker": {
@@ -661,59 +642,6 @@
       "emptyCatalog": "Nenhum modelo {provider} informado. Verifique sua configuração e clique em Descobrir.",
       "loadingCatalog": "Carregando modelos {provider}…",
       "stale": "O catálogo de modelos {provider} está desatualizado. Clique em Descobrir para atualizá-lo."
-    },
-    "claude": {
-      "promptSuggestions": {
-        "name": "Sugestões de prompts",
-        "desc": "Mostrar o próximo prompt previsto pelo Claude no campo vazio. Cada sugestão é uma solicitação extra ao Claude após cada turno e pode esgotar seus limites de uso mais rápido."
-      },
-      "configuration": "Configuração",
-      "responseStyle": {
-        "name": "Estilo de resposta",
-        "desc": "Estilo de saída do Claude Code para as respostas, incluindo estilos personalizados. “Configuração do Claude Code” segue a sua configuração do Claude Code. A lista é atualizada ao atualizar os modelos ou iniciar um chat.",
-        "default": "Padrão",
-        "inherit": "Configuração do Claude Code"
-      }
-    },
-    "codex": {
-      "cliPath": {
-        "name": "Caminho do Codex CLI"
-      },
-      "safeMode": {
-        "workspaceWrite": "Gravação no workspace",
-        "readOnly": "Somente leitura"
-      },
-      "responseStyle": {
-        "name": "Estilo de resposta",
-        "desc": "Escolha como o Codex se comunica nos modelos compatíveis.",
-        "pragmatic": "Pragmático",
-        "friendly": "Amigável",
-        "neutral": "Neutro"
-      },
-      "responseVerbosity": {
-        "name": "Nível de detalhe das respostas",
-        "desc": "Escolha o nível de detalhe das respostas nos modelos compatíveis. A opção padrão usa sua configuração do Codex.",
-        "default": "Padrão",
-        "low": "Baixo",
-        "medium": "Médio",
-        "high": "Alto"
-      },
-      "reasoningSummary": {
-        "name": "Resumo de raciocínio",
-        "desc": "Mostra um resumo do processo de raciocínio do modelo no bloco de pensamento.",
-        "auto": "Automático",
-        "concise": "Conciso",
-        "detailed": "Detalhado",
-        "off": "Desativado"
-      },
-      "ultraEffort": {
-        "name": "Ativar esforço ultra",
-        "desc": "Exibe Ultra no seletor de esforço para modelos Codex compatíveis. Ultra usa o raciocínio máximo com delegação automática de tarefas."
-      },
-      "environment": {
-        "name": "Ambiente do Codex",
-        "desc": "Somente variáveis de runtime pertencentes ao Codex. Use isto para configurações OPENAI_* e CODEX_*. Se a autodetecção do Codex precisar de ajuda, adicione o diretório de instalação ao PATH compartilhado em vez desta seção do provedor."
-      }
     },
     "agentSkills": {
       "sharedExpectation": "Gerencie skills compartilhados em .agents/skills/ para provedores compatíveis.",
@@ -752,38 +680,6 @@
         "confirm": "Mover para a lixeira"
       }
     },
-    "opencode": {
-      "emptyModels": "O servidor OpenCode não retornou modelos habilitados para este cofre. Verifique .opencode/opencode.json no cofre e os logs do OpenCode (opencode debug paths mostra a localização). No OpenCode v2, plugins V1 configurados podem ser incompatíveis. Compare com opencode models --standalone no cofre e descubra os modelos novamente.",
-      "environment": {
-        "name": "Variáveis de ambiente do OpenCode",
-        "desc": "Variáveis de ambiente extras passadas ao OpenCode."
-      },
-      "migrationNotice": {
-        "text": "O OpenCode v1 não é mais compatível. Atualize para o OpenCode v2 para usá-lo no Claudian.",
-        "link": "Migrar para o OpenCode v2"
-      }
-    },
-    "pi": {
-      "environment": {
-        "name": "Variáveis de ambiente do Pi",
-        "desc": "Variáveis de ambiente passadas somente ao Pi."
-      },
-      "models": {
-        "desc": "O Claudian mantém sua própria lista de modelos, separada dos enabledModels do Pi. Discover lista todos os modelos que o Pi consegue autenticar no ambiente atual, agrupados pela rota de provedor que o Pi chamará. A rota determina as credenciais e a cobrança."
-      }
-    },
-    "grok": {
-      "environment": {
-        "name": "Variáveis de ambiente do Grok Build",
-        "desc": "Variáveis de ambiente passadas somente ao Grok Build. Os segredos de modelos personalizados permanecem no escopo deste provedor e são referenciados na configuração nativa por env_key."
-      }
-    },
-    "antigravity": {
-      "environment": {
-        "name": "Variáveis de ambiente do Antigravity",
-        "desc": "Variáveis de ambiente passadas apenas ao Antigravity (agy), como GEMINI_API_KEY."
-      }
-    },
     "deepseek": {
       "installation": {
         "desc": "A detecção automática prioriza dsh e depois procura Desktop no macOS ou no Windows. Se ambos estiverem instalados, informe o caminho .app do Desktop ou a pasta de instalação no Windows para selecioná-lo. Abra o Desktop primeiro para concluir a configuração.",
@@ -796,7 +692,7 @@
       },
       "presetPlugins": {
         "name": "Plugins adicionais do preset",
-        "desc": "Avançado. Uma lista YAML (formato do dsh) de linhas de plugins nativos do dsh adicionadas ao preset de chat do Claudian, cada uma com seu próprio \"id\" e \"name\". As linhas não podem substituir as do Claudian. Salvar reinicia o DeepSeek Harness, o que interrompe turnos em andamento. Plugins sem interface no Claudian, como o modo de plano, podem não funcionar."
+        "desc": "Avançado. Uma lista YAML (formato do dsh) de linhas de plugins nativos do dsh adicionadas ao preset de chat do DeepSeek Harness, cada uma com seu próprio \"id\" e \"name\". As linhas não podem substituir as do DeepSeek Harness. Salvar reinicia o DeepSeek Harness, o que interrompe turnos em andamento. Plugins sem interface no DeepSeek Harness, como o modo de plano, podem não funcionar."
       },
       "presetPreview": "Pré-visualização do preset",
       "environment": {
@@ -806,11 +702,9 @@
     },
     "skills": {
       "subTabs": {
-        "claude": "Claude Code",
-        "shared": "Outros provedores"
+        "shared": "Compartilhados"
       },
-      "claudeHelp": "Skills do Claude Code em .claude/skills/ e comandos em .claude/commands/.",
-      "sharedHelp": "Skills compartilhados em .agents/skills/ para Codex, OpenCode, Pi, Grok Build e DeepSeek Harness.",
+      "sharedHelp": "Shared skills in .agents/skills/ for DeepSeek Harness.",
       "status": {
         "error": "Não foi possível ler as pastas de skills: {message}"
       },
@@ -820,14 +714,14 @@
         "resync": "Sincronizar novamente"
       },
       "commands": {
-        "title": "Comandos do Claude Code",
-        "hint": "Os comandos só funcionam no Claude Code. É recomendado convertê-los em skills.",
+        "title": "Comandos",
+        "hint": "Comandos funcionam apenas no agente. Conversão para skills é recomendada.",
         "badge": "comando",
-        "empty": "Nenhum comando em .claude/commands.",
+        "empty": "Nenhum comando em .agents/commands.",
         "convert": "Converter em skill",
         "editTitle": "Editar comando",
         "convertTitle": "Converter comando em skill",
-        "nameDesc": "Caminho em .claude/commands sem .md; comandos aninhados usam /",
+        "nameDesc": "Caminho em .agents/commands sem .md; comandos aninhados usam /",
         "descriptionDesc": "Descrição opcional exibida no menu de comandos",
         "updated": "Comando \"{name}\" atualizado.",
         "converted": "Comando convertido no skill \"{name}\".",
@@ -846,14 +740,13 @@
         "title": "Sincronizar skills",
         "repairTitle": "Reparar o link de skills",
         "loading": "Verificando as pastas de skills...",
-        "intro": "A sincronização reúne os skills e comandos do Claude Code em .agents/skills e vincula .claude/skills a ele.",
+        "intro": "A sincronização reúne os skills e comandos de .dsh em .agents/skills e vincula .agents/skills a ele.",
         "pros": {
           "oneList": "Uma lista para todos os provedores.",
           "newSkills": "Novos skills aparecem em todo lugar."
         },
         "cons": {
-          "dropped": "Apenas nome e descrição são mantidos; configurações específicas de cada provedor são removidas e o comportamento pode mudar.",
-          "claudeSyntax": "A sintaxe exclusiva do Claude Code não funciona em outros provedores: {names}"
+          "dropped": "Apenas nome e descrição são mantidos; configurações específicas de cada provedor são removidas e o comportamento pode mudar."
         },
         "attentionTitle": "Precisa de atenção",
         "nothingNeedsAttention": "Nada precisa de atenção.",
@@ -875,11 +768,11 @@
           "keep": "Manter como comando"
         },
         "continue": "Continuar",
-        "confirmTitle": "Substituir .claude/skills por um link?",
-        "confirmBody": ".claude/skills será substituído por um link para .agents/skills. Isso não pode ser desfeito.",
-        "repairBody": ".claude/skills será substituído por um link para .agents/skills. A pasta para a qual ele aponta agora não é alterada.",
-        "linkBody": "Cria .claude/skills como um link para .agents/skills para que o Claude Code use os skills compartilhados. Nenhum arquivo é movido.",
-        "linkWithItemsBody": "Os comandos viram skills e depois .claude/skills é criado como um link para .agents/skills. Isso não pode ser desfeito.",
+        "confirmTitle": "Substituir .agents/skills por um link?",
+        "confirmBody": ".agents/skills será substituído por um link para .agents/skills. Isso não pode ser desfeito.",
+        "repairBody": ".agents/skills será substituído por um link para .agents/skills. A pasta para a qual ele aponta agora não é alterada.",
+        "linkBody": "Cria .agents/skills como um link para .agents/skills para que o agente use os skills compartilhados. Nenhum arquivo é movido.",
+        "linkWithItemsBody": "Os comandos viram skills e depois .agents/skills é criado como um link para .agents/skills. Isso não pode ser desfeito.",
         "devicesWarning": "Sincroniza este cofre entre dispositivos? O link pode não ser sincronizado; sincronize em cada dispositivo.",
         "confirm": "Sincronizar e vincular",
         "partial": "A sincronização parou antes de criar o link. Corrija os itens abaixo e sincronize novamente.",
@@ -890,7 +783,7 @@
     "executionTarget": {
       "installationMethod": {
         "name": "Método de instalação",
-        "desc": "Como o Claudian deve iniciar o {provider} no Windows. Windows nativo usa um caminho de executável do Windows. WSL inicia a CLI Linux dentro de uma distro selecionada.",
+        "desc": "Como o DeepSeek Harness deve iniciar o {provider} no Windows. Windows nativo usa um caminho de executável do Windows. WSL inicia a CLI Linux dentro de uma distro selecionada.",
         "nativeWindows": "Windows nativo",
         "wsl": "WSL"
       },

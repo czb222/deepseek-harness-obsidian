@@ -15,15 +15,14 @@ import * as ProcessProbe from '@/core/process/ProcessProbe';
 import * as CLIProbe from '@/core/providers/cli/CLIInstallationProbe';
 import { registerProviderModules } from '@/core/providers/registerProviderModules';
 import type { ProviderId } from '@/core/providers/types';
-import type { ClaudianSettings } from '@/core/types';
-import { claudeProviderRegistration } from '@/providers/claude/registration';
+import type { DshSettings } from '@/core/types';
 import { deepseekProviderRegistration } from '@/providers/deepseek/registration';
 import { DeepSeekCLIResolver } from '@/providers/deepseek/runtime/DeepSeekCLIResolver';
 import { createDeepSeekModels } from '@/providers/deepseek/runtime/DeepSeekModels';
 import { getDeepSeekProviderSettings, updateDeepSeekProviderSettings } from '@/providers/deepseek/settings';
 import { createDeepSeekSettingsTabRenderer } from '@/providers/deepseek/ui/DeepSeekSettingsTab';
 
-registerProviderModules([claudeProviderRegistration, deepseekProviderRegistration]);
+registerProviderModules([deepseekProviderRegistration]);
 
 const deviceKey = getInstallationKey();
 /** Observe the real probe completion before starting the DOM-render assertion deadline. */
@@ -42,7 +41,7 @@ async function createHost(deepseekEnabled: boolean) {
   const transitions: string[][] = [];
   let transitionActive = false;
   const mutationsInsideTransition: boolean[] = [];
-  const persist = vi.fn(async (_settings: ClaudianSettings): Promise<void> => undefined);
+  const persist = vi.fn(async (_settings: DshSettings): Promise<void> => undefined);
   const fixture = await createProviderHostFixture({
     settings: { providerConfigs: { claude: { enabled: !deepseekEnabled }, deepseek: { enabled: deepseekEnabled } } },
     beforePersist: async settings => { mutationsInsideTransition.push(transitionActive); await persist(settings); },
@@ -128,7 +127,7 @@ describe('DeepSeekSettingsTab', () => {
     expect(input.value).toBe(app);
     const instructions = ui.getByText(/Auto prefers dsh/);
     expect(input.compareDocumentPosition(instructions) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(input.closest('.claudian-cli-installation-body')?.contains(instructions)).toBe(true);
+    expect(input.closest('.dsh-cli-installation-body')?.contains(instructions)).toBe(true);
     expect(await ui.findByText('Custom path')).toBeTruthy();
     expect(await axe(container)).toHaveNoViolations();
   });
@@ -225,7 +224,7 @@ describe('DeepSeekSettingsTab', () => {
 
   it('previews the effective chat preset and applies valid additional plugin rows as a provider runtime change', async () => {
     const { host, transitions, mutationsInsideTransition, container, ui } = await render();
-    const preview = () => ui.getByText(/id: claudian-compatibility/).textContent ?? '';
+    const preview = () => ui.getByText(/id: dsh-compatibility/).textContent ?? '';
     expect(ui.getByText('Preset preview', { selector: 'summary' })).toBeTruthy();
     await waitFor(() => expect(preview()).toContain('id: tool-ask-user'));
     expect(preview()).not.toContain('tool-todo');

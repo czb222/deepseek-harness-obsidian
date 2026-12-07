@@ -1,6 +1,6 @@
 /* Context usage meter, in the toolbar right after the model picker */
 
-.claudian-context-meter {
+.dsh-context-meter {
   position: relative;
   display: flex;
   align-items: center;
@@ -10,7 +10,7 @@
   cursor: default;
 }
 
-.claudian-context-meter-gauge {
+.dsh-context-meter-gauge {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -18,22 +18,22 @@
   height: 24px;
 }
 
-.claudian-context-meter-gauge svg {
+.dsh-context-meter-gauge svg {
   width: 16px;
   height: 16px;
 }
 
-.claudian-meter-bg {
+.dsh-meter-bg {
   stroke: var(--background-modifier-border);
 }
 
-.claudian-meter-fill {
-  stroke: var(--claudian-brand);
+.dsh-meter-fill {
+  stroke: var(--dsh-brand);
   transition: stroke-dashoffset 0.3s ease, stroke 0.3s ease;
 }
 
-.claudian-context-meter-percent {
-  font-size: calc(11 * var(--claudian-font-px));
+.dsh-context-meter-percent {
+  font-size: calc(11 * var(--dsh-font-px));
   color: var(--text-muted);
   min-width: 24px;
 
@@ -43,10 +43,10 @@
 }
 
 /* Warning state (> 80%) - pale red */
-.claudian-context-meter.warning .claudian-meter-fill {
+.dsh-context-meter.warning .dsh-meter-fill {
   stroke: #E57373;
 }
 
-.claudian-context-meter.warning .claudian-context-meter-percent {
+.dsh-context-meter.warning .dsh-context-meter-percent {
   color: #E57373;
 }

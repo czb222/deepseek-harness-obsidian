@@ -1,18 +1,18 @@
 import { SettingsCoordinator } from '@/app/settings/SettingsCoordinator';
 import type { ProviderHost } from '@/core/providers/ProviderHost';
 import type { ProviderId } from '@/core/providers/types';
-import type { ClaudianSettings } from '@/core/types';
+import type { DshSettings } from '@/core/types';
 
 export interface ProviderHostFixtureOptions {
   /** Overrides application defaults; the fixture owns the resulting mutable document. */
-  settings?: Partial<ClaudianSettings>;
+  settings?: Partial<DshSettings>;
   /** Reuse a caller-owned vault; only a vault created by this fixture is removed by dispose. */
   vault?: import('@test/helpers/core/DesktopVault').DesktopVault;
   app?: import('obsidian').App;
   /** A fault/observation hook before the real settings write. */
-  beforePersist?: (settings: ClaudianSettings) => void | Promise<void>;
+  beforePersist?: (settings: DshSettings) => void | Promise<void>;
   /** Runs after durable commit with the real coordinator's publication-error semantics. */
-  afterPublish?: (settings: Readonly<ClaudianSettings>, previous: Readonly<ClaudianSettings>) => void | Promise<void>;
+  afterPublish?: (settings: Readonly<DshSettings>, previous: Readonly<DshSettings>) => void | Promise<void>;
   /** Replace a host capability for a test-specific external response or fault. */
   overrides?: Partial<ProviderHost>;
 }
@@ -24,13 +24,13 @@ export interface ProviderHostFixtureOptions {
  */
 export async function createProviderHostFixture(options: ProviderHostFixtureOptions = {}) {
   const [
-    { DesktopVault }, { DEFAULT_CLAUDIAN_SETTINGS }, { ClaudianSettingsStorage },
-    { ClaudianProviderHost }, { ProviderExecutionLifecycleRegistry }, { LoopbackSessionToolServer },
+    { DesktopVault }, { DEFAULT_DSH_SETTINGS }, { DshSettingsStorage },
+    { DshProviderHost }, { ProviderExecutionLifecycleRegistry }, { LoopbackSessionToolServer },
     { getInstallationKey }, { EnvironmentSettingsService }, { RuntimeSettingsCoordinator },
     { ConversationRepository }, { ConversationPersistenceStore }, { ProviderRegistry }, { ProviderSettingsCoordinator },
   ] = await Promise.all([
     import('@test/helpers/core/DesktopVault'), import('@test/helpers/defaultSettings'),
-    import('@/app/settings/ClaudianSettingsStorage'), import('@/composition/ClaudianProviderHost'),
+    import('@/app/settings/DshSettingsStorage'), import('@/composition/DshProviderHost'),
     import('@/core/execution'), import('@/core/session-tools/LoopbackSessionToolServer'),
     import('@/core/device/InstallationKey'), import('@/app/settings/EnvironmentSettingsService'),
     import('@/app/settings/RuntimeSettingsCoordinator'), import('@/app/conversations/ConversationRepository'),
@@ -38,8 +38,8 @@ export async function createProviderHostFixture(options: ProviderHostFixtureOpti
     import('@/core/providers/ProviderSettingsCoordinator'),
   ]);
   const vault = options.vault ?? await DesktopVault.create();
-  const settings = Object.assign(structuredClone(DEFAULT_CLAUDIAN_SETTINGS), options.settings);
-  const settingsStorage = new ClaudianSettingsStorage(vault.files, DEFAULT_CLAUDIAN_SETTINGS);
+  const settings = Object.assign(structuredClone(DEFAULT_DSH_SETTINGS), options.settings);
+  const settingsStorage = new DshSettingsStorage(vault.files, DEFAULT_DSH_SETTINGS);
   const coordinator = new SettingsCoordinator(settings, async draft => {
     await options.beforePersist?.(draft);
     await settingsStorage.save(draft);
@@ -68,7 +68,7 @@ export async function createProviderHostFixture(options: ProviderHostFixtureOpti
     });
     return environmentService;
   }
-  const host: ProviderHost = new ClaudianProviderHost({
+  const host: ProviderHost = new DshProviderHost({
     app: options.app ?? vault.app, settings: coordinator, executionLifecycleRegistry: lifecycle,
     storage, sessionToolEndpoint: endpoint,
     environment: {

@@ -4,7 +4,7 @@ import '@/providers';
 import { axe } from '@test/helpers/accessibility';
 import { claudeCatalogFixture } from '@test/helpers/claudeModels';
 import { createChatFeatureHost } from '@test/helpers/features/chat/ChatFeatureHostFixture';
-import { createClaudianView } from '@test/helpers/features/chat/ClaudianViewHarness';
+import { createDshChatView } from '@test/helpers/features/chat/DshChatViewHarness';
 import { createProjectsFake } from '@test/helpers/features/chat/ProjectsFake';
 import { createSessionRuntimePool } from '@test/helpers/features/chat/SessionRuntimePoolHarness';
 import { FakeSideBackend, type FakeSideSession } from '@test/helpers/features/chat/SideChatSessionHarness';
@@ -13,7 +13,7 @@ import { fireEvent, waitFor, within } from '@testing-library/dom';
 import { App, Component } from 'obsidian';
 
 import { ProviderRegistry } from '@/core/providers/ProviderRegistry';
-import { type ChatMessage, type ClaudianSettings, type Conversation, type ImageAttachment } from '@/core/types';
+import { type ChatMessage, type Conversation, type DshSettings, type ImageAttachment } from '@/core/types';
 import { SessionMessagingService } from '@/features/chat/session-messaging/SessionMessagingService';
 import { activateTab, destroyTab } from '@/features/chat/tabs/TabLifecycle';
 import { createTabRuntime } from '@/features/chat/tabs/TabRuntimeFactory';
@@ -45,7 +45,7 @@ async function createView() {
     providerConfigs: { claude: {
       ...claudeCatalogFixture(['claude-sonnet-4-5'], ['low', 'high']), promptSuggestions: true,
     } },
-  } satisfies Partial<ClaudianSettings>;
+  } satisfies Partial<DshSettings>;
   const conversation: Conversation = {
     id: 'conversation-1', providerId: 'claude', selectedModel: 'claude-sonnet-4-5',
     sessionId: 'main-session', messages: [], title: 'Existing conversation',
@@ -88,11 +88,11 @@ async function createView() {
   await tab.executionCoordinator.bindConversation({ conversationId: conversation.id, providerId: 'claude' });
   await tab.executionCoordinator.prepare();
   vi.spyOn(tab.dom.messagesEl, 'getClientRects').mockImplementation(() =>
-    (tab.dom.contentEl.classList.contains('claudian-hidden') ? [] : [{}]) as unknown as DOMRectList);
+    (tab.dom.contentEl.classList.contains('dsh-hidden') ? [] : [{}]) as unknown as DOMRectList);
   activateTab(tab);
   tab.dom.inputEl.focus();
   // The active view scope sits below modal scopes in the shared host keymap.
-  const root = await createClaudianView({ host: plugin, containerEl: tab.dom.contentEl,
+  const root = await createDshChatView({ host: plugin, containerEl: tab.dom.contentEl,
     contentEl: tab.dom.contentEl, tabManager: { getActiveTab: () => tab } });
   root['wireEventHandlers']();
   const scope = root.scope;

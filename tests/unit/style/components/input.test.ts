@@ -26,38 +26,38 @@ describe('Composer input styles', () => {
     style.textContent = css;
     document.head.appendChild(style);
     document.body.innerHTML = `
-      <div class="claudian-input-composer">
-        <div class="claudian-input-container">
-          <div class="claudian-input-nav-row"></div>
-          <div class="claudian-input-wrapper">
-            <div class="claudian-input-queue-strip claudian-hidden"></div>
-            <div class="claudian-context-row"></div>
-            <div class="claudian-composer-editor"><div class="cm-content"></div></div>
-            <div class="claudian-input-toolbar">
-              <div class="claudian-toolbar-chip-anchor claudian-toolbar-chip-anchor--model"></div>
-              <div class="claudian-toolbar-chip-anchor claudian-permission-toggle">
-                <div class="claudian-toolbar-popover"></div>
+      <div class="dsh-input-composer">
+        <div class="dsh-input-container">
+          <div class="dsh-input-nav-row"></div>
+          <div class="dsh-input-wrapper">
+            <div class="dsh-input-queue-strip dsh-hidden"></div>
+            <div class="dsh-context-row"></div>
+            <div class="dsh-composer-editor"><div class="cm-content"></div></div>
+            <div class="dsh-input-toolbar">
+              <div class="dsh-toolbar-chip-anchor dsh-toolbar-chip-anchor--model"></div>
+              <div class="dsh-toolbar-chip-anchor dsh-permission-toggle">
+                <div class="dsh-toolbar-popover"></div>
               </div>
             </div>
           </div>
-          <div class="claudian-input-info-row">
-            <div class="claudian-input-info-linked"></div>
+          <div class="dsh-input-info-row">
+            <div class="dsh-input-info-linked"></div>
           </div>
         </div>
       </div>
     `;
-    return document.querySelector('.claudian-input-composer') as HTMLElement;
+    return document.querySelector('.dsh-input-composer') as HTMLElement;
   }
 
   const style = (el: Element) => window.getComputedStyle(el);
 
   it('sizes the idle input box from its content instead of a fixed floor', () => {
     const composer = renderComposer();
-    const wrapper = style(composer.querySelector('.claudian-input-wrapper')!);
+    const wrapper = style(composer.querySelector('.dsh-input-wrapper')!);
     expect(['', '0', '0px', 'auto']).toContain(wrapper.minHeight);
     expect(wrapper.flexDirection).toBe('column');
     // About two lines of text before the toolbar.
-    expect(style(composer.querySelector('.claudian-composer-editor')!).minHeight).toBe('48px');
+    expect(style(composer.querySelector('.dsh-composer-editor')!).minHeight).toBe('48px');
     expect(style(composer.querySelector('.cm-content')!).minHeight).toBe('48px');
   });
 
@@ -71,21 +71,21 @@ describe('Composer input styles', () => {
   });
 
   it('keeps the input box unfilled, as before the redesign, and sizes toolbar labels from it', () => {
-    const wrapper = style(renderComposer().querySelector('.claudian-input-wrapper')!);
+    const wrapper = style(renderComposer().querySelector('.dsh-input-wrapper')!);
     expect(['', 'rgba(0, 0, 0, 0)', 'transparent']).toContain(wrapper.getPropertyValue('background-color'));
     // The box, not the shrink-wrapped toolbar, is the size container for narrow-width labels.
     expect(wrapper.getPropertyValue('container-type')).toBe('inline-size');
   });
 
   it('shows the queued-message strip only while visible, as a cap on the input box', () => {
-    const strip = renderComposer().querySelector<HTMLElement>('.claudian-input-queue-strip')!;
+    const strip = renderComposer().querySelector<HTMLElement>('.dsh-input-queue-strip')!;
     expect(style(strip).display).toBe('none');
-    strip.classList.replace('claudian-hidden', 'claudian-visible-flex');
+    strip.classList.replace('dsh-hidden', 'dsh-visible-flex');
     expect(style(strip).display).toBe('flex');
     // jsdom does not compute border longhands, so read the strip's own declaration.
     const rule = Array.from(document.head.querySelector('style')!.sheet!.cssRules)
       .find((candidate): candidate is CSSStyleRule => (
-        candidate instanceof CSSStyleRule && candidate.selectorText === '.claudian-input-queue-strip'
+        candidate instanceof CSSStyleRule && candidate.selectorText === '.dsh-input-queue-strip'
       ))!;
     expect(rule.style.getPropertyValue('border-bottom')).toBe('1px solid var(--background-modifier-border)');
   });
@@ -95,15 +95,15 @@ describe('Composer input styles', () => {
     const rules = Array.from(document.head.querySelector('style')!.sheet!.cssRules)
       .filter((rule): rule is CSSStyleRule => rule instanceof CSSStyleRule);
     for (const control of [
-      'claudian-input-info-linked-main',
-      'claudian-input-info-linked-remove',
-      'claudian-queue-indicator-action',
-      'claudian-queue-indicator-icon-action',
+      'dsh-input-info-linked-main',
+      'dsh-input-info-linked-remove',
+      'dsh-queue-indicator-action',
+      'dsh-queue-indicator-icon-action',
     ]) {
       const outline = rules
         .filter(rule => rule.selectorText.split(',').some(selector => (
           selector.includes(':focus-visible')
-          && (selector.includes(control) || selector.includes('.claudian-input-info-linked > button:focus-visible'))
+          && (selector.includes(control) || selector.includes('.dsh-input-info-linked > button:focus-visible'))
         )))
         .map(rule => rule.style.getPropertyValue('outline'))
         .find(Boolean);
@@ -113,15 +113,15 @@ describe('Composer input styles', () => {
 
   it('pushes the permission control to the far end of the toolbar, its menu opening end-aligned', () => {
     const composer = renderComposer();
-    const anchor = composer.querySelector('.claudian-permission-toggle')!;
+    const anchor = composer.querySelector('.dsh-permission-toggle')!;
     expect(style(anchor).getPropertyValue('margin-inline-start')).toBe('auto');
-    const popover = style(anchor.querySelector('.claudian-toolbar-popover')!);
+    const popover = style(anchor.querySelector('.dsh-toolbar-popover')!);
     expect([popover.getPropertyValue('inset-inline-start'), popover.getPropertyValue('inset-inline-end')]).toEqual(['auto', '0']);
   });
 
   it('keeps the info row borderless', () => {
     const composer = renderComposer();
-    const row = composer.querySelector<HTMLElement>('.claudian-input-info-row')!;
+    const row = composer.querySelector<HTMLElement>('.dsh-input-info-row')!;
     expect(style(row).display).toBe('flex');
     expect(style(row).borderStyle).toBe('');
   });

@@ -114,7 +114,7 @@ function buildInputToolbar(
   const { dom } = core;
   const { plugin } = options;
 
-  const inputToolbar = dom.inputWrapper.createDiv({ cls: 'claudian-input-toolbar' });
+  const inputToolbar = dom.inputWrapper.createDiv({ cls: 'dsh-input-toolbar' });
 
   const blankTabUIConfigProxy = (): ProviderChatUIConfig => {
     const baseConfig = getSessionChatUIConfig(core, plugin);
@@ -216,7 +216,7 @@ function buildInputToolbar(
           plugin.settings,
         );
         if (!newProvider) {
-          new Notice('Select an available model in Claudian settings.');
+          new Notice('Select an available model in settings.');
           tab.ui.modelSelector.updateDisplay();
           return;
         }

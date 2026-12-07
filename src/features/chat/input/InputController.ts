@@ -68,7 +68,7 @@ export interface InputControllerDeps {
   getTabProviderId: () => ProviderId | null;
   /** Returns true if ready. */
   ensureExecutionInitialized: () => Promise<boolean>;
-  /** The shown history is being checked, or reloaded after a change outside Claudian. */
+  /** The shown history is being checked, or reloaded after a change outside DeepSeek Harness. */
   historyRefresh: () => 'checking' | 'reloading' | null;
   builtInCommands: Pick<BuiltInCommandController, 'execute'>;
   /** Captures a review reporter when a terminal provider turn becomes visible. */

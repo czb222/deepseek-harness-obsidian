@@ -9,7 +9,7 @@ import { controlChangeSettled } from '@test/helpers/ObsidianHost';
 import { createObsidianPlugin } from '@test/helpers/ObsidianSettingsHost';
 import { fireEvent, within } from '@testing-library/dom';
 
-import { ClaudianSettingTab } from '@/features/settings/ClaudianSettings';
+import { DshSettingTab } from '@/features/settings/DshSettingsTab';
 import { setLocale, t } from '@/i18n/i18n';
 
 afterEach(() => { setLocale('en'); document.body.replaceChildren(); });
@@ -31,7 +31,7 @@ it.each(['persist-failure', 'publish-failure', 'success'])('keeps the translator
     },
     afterPublish: () => { if (phase === 'publish-failure') throw new Error('Publication unavailable'); },
   });
-  const tab = new ClaudianSettingTab(host.app, createObsidianPlugin(host.app), host);
+  const tab = new DshSettingTab(host.app, createObsidianPlugin(host.app), host);
   const container = document.body.createDiv();
   tab['renderGeneralTab'](container);
   const row = within(container).getByRole('combobox', { name: originalLabel }).closest<HTMLElement>('.setting-item')!;

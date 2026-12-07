@@ -179,7 +179,7 @@ export class MainTurnExecution {
     // Hide welcome message when sending first message
     const welcomeEl = this.deps.getWelcomeEl();
     if (welcomeEl) {
-      welcomeEl.addClass('claudian-hidden');
+      welcomeEl.addClass('dsh-hidden');
     }
 
     const messagesBeforeTurn = state.messages;
@@ -213,7 +213,7 @@ export class MainTurnExecution {
       state.hasPendingConversationSave = hadPendingConversationSave
         || retained.some(message => !messagesBeforeTurn.includes(message));
       this.#resetTurnStreamingState();
-      if (retained.length === 0) this.deps.getWelcomeEl()?.removeClass('claudian-hidden');
+      if (retained.length === 0) this.deps.getWelcomeEl()?.removeClass('dsh-hidden');
     };
 
     const restoreCancelledInput = (assistantMsg?: ChatMessage): boolean => {
@@ -249,7 +249,7 @@ export class MainTurnExecution {
 
     streamController.thinkingIndicator.show(
       isCompact ? 'Compacting...' : undefined,
-      isCompact ? 'claudian-thinking--compact' : undefined,
+      isCompact ? 'dsh-thinking--compact' : undefined,
     );
     state.responseStartTime = performance.now();
 
@@ -358,11 +358,11 @@ export class MainTurnExecution {
           this.#finishAcceptedMissingSession(streamGeneration);
         }
         const notice = resolution === 'deleted'
-            ? 'The provider session no longer exists. Its Claudian record was removed; send again to start a new session.'
+            ? 'The provider session no longer exists. Its DeepSeek Harness record was removed; send again to start a new session.'
             : resolution === 'reset'
-              ? 'The provider session no longer exists. Claudian preserved the recoverable history; send again to rebuild the session.'
+              ? 'The provider session no longer exists. DeepSeek Harness preserved the recoverable history; send again to rebuild the session.'
               : resolution === 'preserved'
-                ? 'The provider session no longer exists. Claudian preserved its record because the remaining history could not be verified.'
+                ? 'The provider session no longer exists. DeepSeek Harness preserved its record because the remaining history could not be verified.'
                 : 'The provider session no longer exists. Send again to start a new session.';
         new Notice(notice);
         wasInvalidated = true;

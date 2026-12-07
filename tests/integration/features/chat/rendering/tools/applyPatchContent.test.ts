@@ -47,18 +47,18 @@ describe('applyPatchContent', () => {
 
       const toolEl = renderStoredToolCall(parentEl, toolCall);
       const header = within(toolEl).getByRole('button', { name: /click to (?:expand|collapse)/ });
-      const content = toolEl.querySelector('.claudian-tool-content');
+      const content = toolEl.querySelector('.dsh-tool-content');
       expect(toolEl.hasClass('expanded')).toBe(false);
-      expect(content?.hasClass('claudian-hidden')).toBe(true);
+      expect(content?.hasClass('dsh-hidden')).toBe(true);
       expect(header?.getAttribute('aria-expanded')).toBe('false');
 
       fireEvent.click(header);
-      const headers = Array.from(toolEl.querySelectorAll('.claudian-tool-patch-header')).map(el => el.textContent);
-      const statusEl = toolEl.querySelector('.claudian-tool-status');
-      const diffTexts = Array.from(toolEl.querySelectorAll('.claudian-diff-text')).map(el => el.textContent);
+      const headers = Array.from(toolEl.querySelectorAll('.dsh-tool-patch-header')).map(el => el.textContent);
+      const statusEl = toolEl.querySelector('.dsh-tool-status');
+      const diffTexts = Array.from(toolEl.querySelectorAll('.dsh-diff-text')).map(el => el.textContent);
 
       expect(headers).toHaveLength(0);
-      expect(statusEl?.hasClass('claudian-write-edit-stats')).toBe(true);
+      expect(statusEl?.hasClass('dsh-write-edit-stats')).toBe(true);
       expect(statusEl?.querySelector('.added')?.textContent).toBe('+1');
       expect(statusEl?.querySelector('.removed')?.textContent).toBe('-1');
       expect(statusEl?.getAttribute('aria-label')).toBe('Changes: +1 -1');
@@ -87,10 +87,10 @@ describe('applyPatchContent', () => {
 
       const toolEl = renderStoredToolCall(parentEl, toolCall, { initiallyExpanded: true });
       const header = within(toolEl).getByRole('button', { name: /click to (?:expand|collapse)/ });
-      const content = toolEl.querySelector('.claudian-tool-content');
+      const content = toolEl.querySelector('.dsh-tool-content');
 
       expect(toolEl.hasClass('expanded')).toBe(true);
-      expect(content?.hasClass('claudian-hidden')).toBe(false);
+      expect(content?.hasClass('dsh-hidden')).toBe(false);
       expect(header?.getAttribute('aria-expanded')).toBe('true');
     });
 
@@ -113,12 +113,12 @@ describe('applyPatchContent', () => {
 
       const toolEl = renderStoredToolCall(parentEl, toolCall);
       fireEvent.click(within(toolEl).getByRole('button', { name: /click to expand/ }));
-      const headers = Array.from(toolEl.querySelectorAll('.claudian-tool-patch-header')).map(el => el.textContent);
-      const statusEl = toolEl.querySelector('.claudian-tool-status');
-      const diffTexts = Array.from(toolEl.querySelectorAll('.claudian-diff-text')).map(el => el.textContent);
+      const headers = Array.from(toolEl.querySelectorAll('.dsh-tool-patch-header')).map(el => el.textContent);
+      const statusEl = toolEl.querySelector('.dsh-tool-status');
+      const diffTexts = Array.from(toolEl.querySelectorAll('.dsh-diff-text')).map(el => el.textContent);
 
       expect(headers).toHaveLength(0);
-      expect(statusEl?.hasClass('claudian-write-edit-stats')).toBe(true);
+      expect(statusEl?.hasClass('dsh-write-edit-stats')).toBe(true);
       expect(statusEl?.querySelector('.added')?.textContent).toBe('+1');
       expect(statusEl?.querySelector('.removed')?.textContent).toBe('-1');
       expect(setIcon).not.toHaveBeenCalledWith(expect.anything(), 'check');
@@ -149,7 +149,7 @@ describe('applyPatchContent', () => {
       });
 
       const toolEl = renderStoredToolCall(parentEl, toolCall);
-      const statusEl = toolEl.querySelector('.claudian-tool-status');
+      const statusEl = toolEl.querySelector('.dsh-tool-status');
 
       expect(statusEl?.querySelector('.added')?.textContent).toBe('+3');
       expect(statusEl?.querySelector('.removed')?.textContent).toBe('-2');
@@ -174,10 +174,10 @@ describe('applyPatchContent', () => {
       });
 
       const toolEl = renderStoredToolCall(parentEl, toolCall);
-      const statusEl = toolEl.querySelector('.claudian-tool-status');
+      const statusEl = toolEl.querySelector('.dsh-tool-status');
 
       expect(statusEl?.hasClass('status-error')).toBe(true);
-      expect(statusEl?.hasClass('claudian-write-edit-stats')).toBe(false);
+      expect(statusEl?.hasClass('dsh-write-edit-stats')).toBe(false);
       expect(setIcon).toHaveBeenCalledWith(expect.anything(), 'x');
     });
 
@@ -208,10 +208,10 @@ describe('applyPatchContent', () => {
       updateToolCallResult(toolEl, toolCall);
       fireEvent.click(within(toolEl).getByRole('button', { name: /click to expand/ }));
 
-      const statusEl = toolEl.querySelector('.claudian-tool-status');
-      const diffTexts = Array.from(toolEl.querySelectorAll('.claudian-diff-text')).map(el => el.textContent);
+      const statusEl = toolEl.querySelector('.dsh-tool-status');
+      const diffTexts = Array.from(toolEl.querySelectorAll('.dsh-diff-text')).map(el => el.textContent);
 
-      expect(statusEl?.hasClass('claudian-write-edit-stats')).toBe(true);
+      expect(statusEl?.hasClass('dsh-write-edit-stats')).toBe(true);
       expect(statusEl?.querySelector('.added')?.textContent).toBe('+1');
       expect(statusEl?.querySelector('.removed')?.textContent).toBe('-1');
       expect(setIcon).not.toHaveBeenCalledWith(expect.anything(), 'check');
@@ -232,7 +232,7 @@ describe('applyPatchContent', () => {
 
       const toolEl = renderStoredToolCall(parentEl, toolCall);
       fireEvent.click(within(toolEl).getByRole('button', { name: /click to expand/ }));
-      const lines = Array.from(toolEl.querySelectorAll('.claudian-tool-line')).map(el => el.textContent);
+      const lines = Array.from(toolEl.querySelectorAll('.dsh-tool-line')).map(el => el.textContent);
 
       expect(lines).toContain('src/main.ts');
       expect(lines).not.toContain('update: src/main.ts');

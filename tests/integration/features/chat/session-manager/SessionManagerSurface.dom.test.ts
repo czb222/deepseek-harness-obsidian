@@ -3,7 +3,7 @@ import '@/providers';
 
 import { axe } from '@test/helpers/accessibility';
 import { DesktopVault } from '@test/helpers/core/DesktopVault';
-import { DEFAULT_CLAUDIAN_SETTINGS } from '@test/helpers/defaultSettings';
+import { DEFAULT_DSH_SETTINGS } from '@test/helpers/defaultSettings';
 import { createFeatureHostFixture } from '@test/helpers/FeatureHostFixture';
 import { createProjectsFake, projectRecord } from '@test/helpers/features/chat/ProjectsFake';
 import { createSessionBrowserHost } from '@test/helpers/features/chat/SessionBrowserTestHarness';
@@ -12,7 +12,7 @@ import { testDate } from '@test/helpers/testClock';
 import { fireEvent, waitFor, within } from '@testing-library/dom';
 import { App, Menu, setIcon } from 'obsidian';
 
-import { ClaudianSettingsStorage } from '@/app/settings/ClaudianSettingsStorage';
+import { DshSettingsStorage } from '@/app/settings/DshSettingsStorage';
 import type { ConversationMeta } from '@/core/types';
 import { SessionBrowser } from '@/features/chat/session-manager/SessionBrowser';
 import { SessionManagerSurface } from '@/features/chat/session-manager/SessionManagerSurface';
@@ -75,7 +75,7 @@ it('follows the left sidebar theme token through theme changes and releases its 
   const navigation = document.body.createDiv({ cls: 'mod-left-split' });
   navigation.style.setProperty('--nav-item-background-active', 'rgba(100, 100, 100, 0.2)');
   const { host, surface, workspace } = await createSurface();
-  const background = () => host.style.getPropertyValue('--claudian-session-background-active');
+  const background = () => host.style.getPropertyValue('--dsh-session-background-active');
   try {
     expect(background()).toBe('rgba(100, 100, 100, 0.2)');
     navigation.style.setProperty('--nav-item-background-active', 'transparent');
@@ -165,7 +165,7 @@ it.each([false, true])('keeps session navigation named and operable without tool
     fireEvent.keyDown(sidebar.getByRole('button', { name: 'Archive' }), { key: 'Enter' });
   }
   const archiveName = archived ? 'Sessions' : 'Archive';
-  const list = host.querySelector('.claudian-history-list')!;
+  const list = host.querySelector('.dsh-history-list')!;
   expect(within(list as HTMLElement).getByText(archived ? 'Archived' : 'Sessions')).toBeTruthy();
 
   for (const name of ['New', 'Search', archiveName]) {
@@ -217,8 +217,8 @@ describe('projects section', () => {
       conversation('pinned', { title: 'Pinned session', isPinned: true }),
     ];
     const settings = vault
-      ? await new ClaudianSettingsStorage(vault.files, DEFAULT_CLAUDIAN_SETTINGS).load()
-      : { ...structuredClone(DEFAULT_CLAUDIAN_SETTINGS), enableAutoTitleGeneration: false };
+      ? await new DshSettingsStorage(vault.files, DEFAULT_DSH_SETTINGS).load()
+      : { ...structuredClone(DEFAULT_DSH_SETTINGS), enableAutoTitleGeneration: false };
     const fixture = await createFeatureHostFixture({
       app: new App(), vault, settings, afterPublish: () => surface.invalidate(),
     });
@@ -321,7 +321,7 @@ describe('projects section', () => {
     expect((await axe(host)).violations).toEqual([]);
 
     // Projects keep the user's dragged order, so the header has no sort menu.
-    const header = region().querySelector<HTMLElement>('.claudian-session-projects-header')!;
+    const header = region().querySelector<HTMLElement>('.dsh-session-projects-header')!;
     expect(within(header).getAllByRole('button').map(button => button.getAttribute('aria-label') ?? button.textContent))
       .toEqual([t('chat.projects.header'), t('chat.projects.newProjectAction')]);
 
@@ -339,7 +339,7 @@ describe('projects section', () => {
     document.addEventListener('click', dismissOnDocumentClick);
     onTestFinished(() => document.removeEventListener('click', dismissOnDocumentClick));
     fireEvent.click(within(host).getByRole('button', { name: 'Chat history' }));
-    const menuEl = host.querySelector<HTMLElement>('.claudian-history-menu')!;
+    const menuEl = host.querySelector<HTMLElement>('.dsh-history-menu')!;
     const history = () => within(menuEl);
     const projects = () => within(history().getByRole('region', { name: t('chat.projects.header') }));
     const titles = () => menus().at(-1)!.items.map(entry => entry.title);
@@ -389,12 +389,12 @@ describe('projects section', () => {
     const { host, plugin, surface } = await createProjectSurface({ wide: false });
     surface.mountHistoryControl(host);
     fireEvent.click(within(host).getByRole('button', { name: 'Chat history' }));
-    const menuEl = host.querySelector<HTMLElement>('.claudian-history-menu')!;
+    const menuEl = host.querySelector<HTMLElement>('.dsh-history-menu')!;
     // jsdom has no layout: stack every row 40px tall in document order inside a 400px list.
-    const rowSelector = '.claudian-history-item, .claudian-session-group-header, .claudian-history-header, .claudian-history-archive-control';
+    const rowSelector = '.dsh-history-item, .dsh-session-group-header, .dsh-history-header, .dsh-history-archive-control';
     const rect = (top: number, height: number) => ({ top, bottom: top + height, height, left: 0, right: 300, width: 300 }) as DOMRect;
     const layout = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
-      const list = menuEl.querySelector<HTMLElement>('.claudian-history-list')!;
+      const list = menuEl.querySelector<HTMLElement>('.dsh-history-list')!;
       if (this === list) return rect(0, 400);
       const rows = Array.from(list.querySelectorAll<HTMLElement>(rowSelector));
       const index = rows.indexOf(this);
@@ -414,11 +414,11 @@ describe('projects section', () => {
 
   it('keeps the wide session list at the top when newer sessions load above it, as after startup', async () => {
     const { host, plugin, surface } = await createProjectSurface();
-    const sessionList = () => host.querySelector<HTMLElement>('.claudian-session-list-items')!;
+    const sessionList = () => host.querySelector<HTMLElement>('.dsh-session-list-items')!;
     // jsdom has no layout: stack every session row 40px tall in document order.
     const layout = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
       const list = sessionList();
-      const index = Array.from(list.querySelectorAll<HTMLElement>('.claudian-history-item, .claudian-session-group-header')).indexOf(this);
+      const index = Array.from(list.querySelectorAll<HTMLElement>('.dsh-history-item, .dsh-session-group-header')).indexOf(this);
       const top = this === list ? 0 : index * 40 - list.scrollTop;
       const height = this === list ? 400 : index < 0 ? 0 : 40;
       return { top, bottom: top + height, height, left: 0, right: 300, width: 300 } as DOMRect;
@@ -458,16 +458,16 @@ describe('projects section', () => {
     fireEvent.click(emptyToggle());
     await vi.mocked(plugin.mutateSettings).mock.results.at(-1)!.value;
 
-    fireEvent.click(host.querySelector('.claudian-session-archive-control')!);
+    fireEvent.click(host.querySelector('.dsh-session-archive-control')!);
     expect(view.queryByRole('region', { name: t('chat.projects.header') })).toBeNull();
-    fireEvent.click(host.querySelector('.claudian-session-archive-control')!);
+    fireEvent.click(host.querySelector('.dsh-session-archive-control')!);
     expect(within(region()).getByRole('button', { name: sectionName('Empty', 0) }).getAttribute('aria-expanded'))
       .toBe('true');
   });
 
   it('finds project members by search under their expanded project, then restores the collapsed projects', async () => {
     const { host, region, view } = await createProjectSurface();
-    fireEvent.click(host.querySelector('.claudian-session-search-control')!);
+    fireEvent.click(host.querySelector('.dsh-session-search-control')!);
     const searchBox = view.getByRole('searchbox', { name: 'Search sessions' });
 
     fireEvent.input(searchBox, { target: { value: 'member' } });
@@ -532,7 +532,7 @@ describe('projects section', () => {
     fireEvent.click(sessionsToggle());
     expect(sessionRow()).not.toBeNull();
     // The archive keeps its own section state.
-    fireEvent.click(host.querySelector('.claudian-session-archive-control')!);
+    fireEvent.click(host.querySelector('.dsh-session-archive-control')!);
     const archived = view.getByRole('region', { name: 'Archived' });
     expect(archived.hasAttribute('aria-label')).toBe(false);
     expect(within(archived).getByRole('button', { name: 'Archived' }).getAttribute('aria-expanded')).toBe('true');
@@ -541,7 +541,7 @@ describe('projects section', () => {
   it('shows matches in collapsed sections while searching, then restores the collapse', async () => {
     const { host, region, view } = await createProjectSurface();
     fireEvent.click(within(region()).getByRole('button', { name: t('chat.projects.header') }));
-    fireEvent.click(host.querySelector('.claudian-session-search-control')!);
+    fireEvent.click(host.querySelector('.dsh-session-search-control')!);
 
     fireEvent.input(view.getByRole('searchbox', { name: 'Search sessions' }), { target: { value: 'member' } });
     expect(within(region()).getByRole('button', { name: t('chat.projects.header') }).getAttribute('aria-expanded'))

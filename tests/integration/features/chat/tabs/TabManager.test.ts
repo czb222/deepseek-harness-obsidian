@@ -539,7 +539,7 @@ it('uses activity at completion and invalidates review after activation', async 
   const background = (await manager.createTab(null, undefined, { activate: false }))!;
   for (const tab of [active, background]) {
     vi.spyOn(tab.dom.messagesEl, 'getClientRects').mockImplementation(() => Object.assign(
-      tab.dom.contentEl.classList.contains('claudian-hidden') ? [] : [new DOMRect(0, 0, 100, 100)], { item: () => null },
+      tab.dom.contentEl.classList.contains('dsh-hidden') ? [] : [new DOMRect(0, 0, 100, 100)], { item: () => null },
     ));
   }
   const reportActive = active.captureReviewableSettlement!('completed');
@@ -573,7 +573,7 @@ it('rejects a duplicate explicit tab ID without disturbing its reserved runtime'
   const first = await firstCreation;
   expect(manager.getAllTabs()).toEqual([first]);
   expect(manager.getActiveTab()).toBe(first);
-  expect(root.querySelectorAll('.claudian-tab-content')).toHaveLength(1);
+  expect(root.querySelectorAll('.dsh-tab-content')).toHaveLength(1);
 });
 
 it('reactivates the previous tab when deactivation fails during admission', async () => {
@@ -584,8 +584,8 @@ it('reactivates the previous tab when deactivation fails during admission', asyn
   await expect(manager.createTab(null, 'failed-tab')).rejects.toBe(error);
   expect(manager.getAllTabs()).toEqual([initial]);
   expect(manager.getActiveTab()).toBe(initial);
-  expect(initial.dom.contentEl.classList.contains('claudian-hidden')).toBe(false);
-  expect(root.querySelectorAll('.claudian-tab-content')).toHaveLength(1);
+  expect(initial.dom.contentEl.classList.contains('dsh-hidden')).toBe(false);
+  expect(root.querySelectorAll('.dsh-tab-content')).toHaveLength(1);
 });
 
 it.each(['before', 'after'] as const)('attributes admission failure to its request with another switch queued %s it', async placement => {
@@ -608,7 +608,7 @@ it.each(['before', 'after'] as const)('attributes admission failure to its reque
   expect(await rejected).toBe(error);
   expect(manager.getTab('failed-tab')).toBeNull();
   expect(manager.getActiveTab()?.id).toBe('initial-tab');
-  expect(root.querySelectorAll('.claudian-tab-content')).toHaveLength(2);
+  expect(root.querySelectorAll('.dsh-tab-content')).toHaveLength(2);
 });
 
 it('fences overlapping closes before repeating teardown or callbacks', async () => {
@@ -645,7 +645,7 @@ it('installs one live replacement when different tabs close concurrently', async
   expect(manager.getActiveTab()?.conversationId).toBeNull();
   expect(first.dom.contentEl.isConnected).toBe(false);
   expect(second.dom.contentEl.isConnected).toBe(false);
-  expect(root.querySelectorAll('.claudian-tab-content')).toHaveLength(1);
+  expect(root.querySelectorAll('.dsh-tab-content')).toHaveLength(1);
 });
 
 it('retains one original when concurrent-close replacement assembly fails', async () => {
@@ -820,7 +820,7 @@ it('drains in-flight conversation navigation before sealing shutdown state', asy
   await Promise.all([navigation, drain]);
   expect(tab.conversationId).toBeNull();
   expect(manager.getAllTabs()).toEqual([tab]);
-  expect(root.querySelectorAll('.claudian-tab-content')).toHaveLength(1);
+  expect(root.querySelectorAll('.dsh-tab-content')).toHaveLength(1);
   manager.sealShutdownSnapshot();
 });
 
@@ -960,7 +960,7 @@ it('restores identities cold in order and activates once, preserving inactive mo
   expect(getConversationSummary).toHaveBeenCalledWith('conversation-1');
   expect(manager.getTab('restored-1')).toBeNull();
   expect(manager.getAllTabs()).toHaveLength(1);
-  expect(root.querySelectorAll('.claudian-tab-content')).toHaveLength(1);
+  expect(root.querySelectorAll('.dsh-tab-content')).toHaveLength(1);
   expect(manager.getActiveTab()).toMatchObject({ id: 'restored-2', draftModel: 'codex:gpt-5' });
   expect(onActiveTabChanged).toHaveBeenCalledTimes(1);
   await Promise.all([manager.switchToTab('restored-1'), manager.switchToTab('restored-1')]);
@@ -982,12 +982,12 @@ it('restores a usable tab when the selected saved runtime cannot be assembled', 
 });
 
 it.each([false, true])('drops a duplicate cross-view restore before assembly (owner inactive: %s)', async inactive => {
-  const { ClaudianViews } = await import('@/composition/ClaudianViews');
+  const { DshViews } = await import('@/composition/DshViews');
   const plugin = await createPlugin();
   const first = await createManager(plugin);
   const second = await createManager(plugin);
   vi.spyOn(plugin.app.workspace, 'getLeavesOfType').mockReturnValue([first, second].map(({ view }) => Object.assign(view.leaf, { view })));
-  const views = new ClaudianViews(plugin.app.workspace, () => 'right-sidebar');
+  const views = new DshViews(plugin.app.workspace, () => 'right-sidebar');
   vi.spyOn(plugin, 'findConversationAcrossViews').mockImplementation(id => views.findConversationAcrossViews(id));
   await Promise.all([
     first.manager.restoreState({ openTabs: [
@@ -1041,7 +1041,7 @@ it('joins a restored assembly continuation during shutdown without losing its id
   const shutdown = manager.drainForShutdownSnapshot();
   await Promise.all([switching, shutdown]);
   expect(manager.getTab('two')).toBeNull();
-  expect(root.querySelectorAll('.claudian-tab-content')).toHaveLength(1);
+  expect(root.querySelectorAll('.dsh-tab-content')).toHaveLength(1);
   expect(manager.getPersistedState().openTabs.map(tab => tab.tabId)).toEqual(['one', 'two']);
   expect(manager.getPersistedState().activeTabId).toBe('one');
 });
@@ -1068,12 +1068,12 @@ it.each(['close', 'delete'] as const)('discards a restored assembly continuation
   else await manager.resetConversationTabs('two');
   await switching;
   expect(manager.getTab('two')).toBeNull();
-  expect(root.querySelectorAll('.claudian-tab-content')).toHaveLength(1);
+  expect(root.querySelectorAll('.dsh-tab-content')).toHaveLength(1);
   expect(manager.getActiveTabId()).toBe('one');
   expect(manager.getTabIdentities().find(tab => tab.id === 'two')?.conversationId).toBe(operation === 'close' ? undefined : null);
 });
 
-it('reloads an open tab whose native history changed outside Claudian while another tab was shown', async () => {
+it('reloads an open tab whose native history changed outside DeepSeek Harness while another tab was shown', async () => {
   const at = testDate().getTime();
   const native = { revision: 'before', messages: [{ id: 'cached', role: 'assistant' as const, content: 'Cached reply', timestamp: at }] };
   const plugin = await createPlugin({

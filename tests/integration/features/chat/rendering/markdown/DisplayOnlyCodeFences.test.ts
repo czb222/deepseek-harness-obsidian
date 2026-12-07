@@ -9,16 +9,16 @@ import { restoreDisplayOnlyCodeFences } from '@/features/chat/rendering/markdown
     vi.mocked(loadPrism).mockResolvedValueOnce({ highlightElement });
     const container = document.createElement('div');
     const code = container.createEl('code', {
-      cls: 'language-claudian-display-only-fence-0 extra-class',
+      cls: 'language-dsh-display-only-fence-0 extra-class',
       text: 'const value = 1;',
     });
 
     await restoreDisplayOnlyCodeFences(container, [{
-      placeholderLanguage: 'claudian-display-only-fence-0',
+      placeholderLanguage: 'dsh-display-only-fence-0',
       originalLanguage: 'typescript',
     }]);
 
-    expect(code.hasClass('language-claudian-display-only-fence-0')).toBe(false);
+    expect(code.hasClass('language-dsh-display-only-fence-0')).toBe(false);
     expect(code.hasClass('language-typescript')).toBe(true);
     expect(code.hasClass('extra-class')).toBe(true);
     expect(highlightElement).toHaveBeenCalledWith(code);
@@ -32,7 +32,7 @@ import { restoreDisplayOnlyCodeFences } from '@/features/chat/rendering/markdown
     });
     vi.mocked(loadPrism).mockResolvedValueOnce({ highlightElement });
     const container = document.createElement('div');
-    const placeholderClass = 'language-claudian-display-only-fence-0';
+    const placeholderClass = 'language-dsh-display-only-fence-0';
     const pre = container.createEl('pre', { cls: placeholderClass });
     const code = pre.createEl('code', {
       cls: placeholderClass,
@@ -41,7 +41,7 @@ import { restoreDisplayOnlyCodeFences } from '@/features/chat/rendering/markdown
     const copyButton = pre.createEl('button', { cls: 'copy-code-button' });
 
     await restoreDisplayOnlyCodeFences(container, [{
-      placeholderLanguage: 'claudian-display-only-fence-0',
+      placeholderLanguage: 'dsh-display-only-fence-0',
       originalLanguage: 'typescript',
     }]);
 
@@ -55,12 +55,12 @@ import { restoreDisplayOnlyCodeFences } from '@/features/chat/rendering/markdown
     vi.mocked(loadPrism).mockRejectedValueOnce(new Error('Prism unavailable'));
     const container = document.createElement('div');
     const code = container.createEl('code', {
-      cls: 'language-claudian-display-only-fence-0',
+      cls: 'language-dsh-display-only-fence-0',
       text: 'TABLE file.name',
     });
 
     await expect(restoreDisplayOnlyCodeFences(container, [{
-      placeholderLanguage: 'claudian-display-only-fence-0',
+      placeholderLanguage: 'dsh-display-only-fence-0',
       originalLanguage: 'dataview',
     }])).resolves.toBeUndefined();
 

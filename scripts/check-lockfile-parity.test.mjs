@@ -11,7 +11,7 @@ const script = path.join(process.cwd(), 'scripts/check-lockfile-parity.mjs');
 
 const packageLock = {
   packages: {
-    '': { name: 'claudian', version: '1.0.0' },
+    '': { name: 'dsh', version: '1.0.0' },
     'node_modules/express': { version: '5.2.1' },
     'node_modules/content-disposition': { version: '2.0.1' },
     'node_modules/eslint-plugin-react/node_modules/minimatch': { version: '11.0.3' },
@@ -56,7 +56,7 @@ test('a package missing from one lockfile is reported', () => {
 });
 
 test('the CLI fails with a regeneration hint on drift and passes when synced', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'claudian-lockfile-parity-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-lockfile-parity-'));
   try {
     fs.writeFileSync(path.join(root, 'package-lock.json'), JSON.stringify(packageLock));
     fs.writeFileSync(path.join(root, 'bun.lock'), JSON.stringify(bunLock));

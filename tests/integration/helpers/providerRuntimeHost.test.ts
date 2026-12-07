@@ -5,7 +5,7 @@ import { createChatFeatureHost } from '@test/helpers/features/chat/ChatFeatureHo
 import { createProviderHostFixture } from '@test/helpers/providerRuntimeHost';
 
 import { ChatModelSelectionCoordinator } from '@/app/settings/ChatModelSelectionCoordinator';
-import { CLAUDIAN_SETTINGS_PATH } from '@/core/bootstrap/storagePaths';
+import { DSH_OBSIDIAN_SETTINGS_PATH } from '@/core/bootstrap/storagePaths';
 
 it('publishes chat mutations through an existing feature fixture settings owner', async () => {
   const published = vi.fn();
@@ -15,7 +15,7 @@ it('publishes chat mutations through an existing feature fixture settings owner'
   expect(fixture.coordinator.getCommittedSettings().locale).toBe('fr');
   expect(fixture.providerHost.settings.locale).toBe('fr');
   expect(published).toHaveBeenCalledTimes(1);
-  expect(JSON.parse(await fixture.vault.read(CLAUDIAN_SETTINGS_PATH)).locale).toBe('fr');
+  expect(JSON.parse(await fixture.vault.read(DSH_OBSIDIAN_SETTINGS_PATH)).locale).toBe('fr');
 });
 
 it('preserves assertion diagnostics while unsupported chat capabilities still throw on access', async () => {
@@ -52,13 +52,13 @@ it('shares one durable settings transaction between the feature, provider and ru
   expect(runtime.config.enabled).toBe(false);
   expect(fixture.host.getCommittedSettings()).toBe(fixture.providerHost.settings);
   expect(fixture.host.storage.getAdapter()).toBe(fixture.vault.files);
-  expect(JSON.parse(await fixture.vault.read(CLAUDIAN_SETTINGS_PATH)).providerConfigs.codex.enabled).toBe(false);
+  expect(JSON.parse(await fixture.vault.read(DSH_OBSIDIAN_SETTINGS_PATH)).providerConfigs.codex.enabled).toBe(false);
   publish.mockRejectedValueOnce(new Error('Publication failed'));
   await expect(runtime.updateConfig(config => { config.enabled = true; return true; }))
     .rejects.toMatchObject({ committed: true, phase: 'post-commit', cause: new Error('Publication failed') });
   expect(runtime.config.enabled).toBe(true);
   expect(publish.mock.calls.at(-1)?.[1].providerConfigs.codex.enabled).toBe(false);
-  expect(JSON.parse(await fixture.vault.read(CLAUDIAN_SETTINGS_PATH)).providerConfigs.codex.enabled).toBe(true);
+  expect(JSON.parse(await fixture.vault.read(DSH_OBSIDIAN_SETTINGS_PATH)).providerConfigs.codex.enabled).toBe(true);
   await fixture.host.notifyAgentSkillsChanged();
   expect(fixture.host.getAgentSkillResourceGeneration()).toBe(1);
 });
@@ -72,7 +72,7 @@ it('rejects failed persistence without publishing runtime state and disposes own
   const runtime = fixture.host.getRuntimeHost('codex');
   await expect(runtime.updateConfig(config => { config.enabled = false; return true; })).rejects.toThrow('Disk unavailable');
   expect(runtime.config.enabled).toBe(true);
-  expect(await fixture.vault.exists(CLAUDIAN_SETTINGS_PATH)).toBe(false);
+  expect(await fixture.vault.exists(DSH_OBSIDIAN_SETTINGS_PATH)).toBe(false);
   await expect(fixture.host.getResolvedProviderCliPath('codex')).resolves.toBeNull();
   const first = fixture.dispose();
   expect(fixture.dispose()).toBe(first);

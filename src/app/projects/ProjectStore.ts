@@ -1,11 +1,19 @@
-import { isValidSessionMetadataId, PROJECTS_PATH } from '@/core/bootstrap/storagePaths';
+import {
+  isValidSessionMetadataId,
+  PROJECTS_PATH,
+} from '@/core/bootstrap/storagePaths';
 import { normalizeProjectMemoryPath } from '@/core/path/ProjectMemoryPath';
 import type { VaultFileAdapter } from '@/core/storage/VaultFileAdapter';
 import type { ProjectRecord } from '@/core/types';
 
 export type ProjectFileAdapter = Pick<
   VaultFileAdapter,
-  'ensureManagedFolder' | 'listManagedFolderEntries' | 'readManagedFile' | 'removeManagedFile' | 'verifyManagedPath' | 'writeManagedFile'
+  | 'ensureManagedFolder'
+  | 'listManagedFolderEntries'
+  | 'readManagedFile'
+  | 'removeManagedFile'
+  | 'verifyManagedPath'
+  | 'writeManagedFile'
 >;
 
 export interface ProjectStoreLoadResult {
@@ -17,7 +25,7 @@ export interface ProjectStoreLoadResult {
 const RECORD_SUFFIX = '.json';
 
 /**
- * One JSON file per project (`.claudian/projects/<id>.json`), so synced devices never contend
+ * One JSON file per project (`.dsh-obsidian/projects/<id>.json`), so synced devices never contend
  * over a shared last-writer-wins file. Only records this store decoded are ever written.
  */
 export class ProjectStore {

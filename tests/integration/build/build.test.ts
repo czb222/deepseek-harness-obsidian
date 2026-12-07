@@ -5,7 +5,7 @@ import path from 'node:path';
 
 describe('build script', () => {
   it('leaves prefix-only Node modules to the runtime when the build host omits them from builtinModules', async () => {
-    const root = await mkdtemp(path.join(tmpdir(), 'claudian-node-builtins-'));
+    const root = await mkdtemp(path.join(tmpdir(), 'dsh-node-builtins-'));
     try {
       await mkdir(path.join(root, 'src'));
       await Promise.all(['package.json', 'package-lock.json', 'bun.lock'].map(file => (
@@ -46,7 +46,7 @@ describe('build script', () => {
   it('forwards arguments without evaluating them as shell commands', async () => {
     if (process.platform === 'win32') return;
 
-    const root = await mkdtemp(path.join(tmpdir(), 'claudian-build-script-'));
+    const root = await mkdtemp(path.join(tmpdir(), 'dsh-build-script-'));
     try {
       const scriptsDirectory = path.join(root, 'scripts');
       const binaryDirectory = path.join(root, 'bin');

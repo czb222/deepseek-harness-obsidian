@@ -149,13 +149,13 @@ describe('Windows PowerShell interop', () => {
   beforeEach(() => { native.reply = undefined; vi.mocked(spawn).mockReset().mockImplementation(native.spawn); });
 
   it('answers the relay readiness probe only when WSLENV forwards its mode to Windows', async () => {
-    expect(await probe({ CLAUDIAN_SESSION_TOOL_MODE: 'probe', WSLENV: 'CLAUDIAN_SESSION_TOOL_MODE' })).toBe('claudian-relay-ready\r\n');
-    expect(await probe({ CLAUDIAN_SESSION_TOOL_MODE: 'probe' })).toBeNull();
+    expect(await probe({ DSH_OBSIDIAN_SESSION_TOOL_MODE: 'probe', WSLENV: 'DSH_OBSIDIAN_SESSION_TOOL_MODE' })).toBe('dsh-obsidian-relay-ready\r\n');
+    expect(await probe({ DSH_OBSIDIAN_SESSION_TOOL_MODE: 'probe' })).toBeNull();
   });
 
   it('fails like a distro with interop disabled', async () => {
     native.interop = false;
-    expect(await probe({ CLAUDIAN_SESSION_TOOL_MODE: 'probe', WSLENV: 'CLAUDIAN_SESSION_TOOL_MODE' })).toBeNull();
+    expect(await probe({ DSH_OBSIDIAN_SESSION_TOOL_MODE: 'probe', WSLENV: 'DSH_OBSIDIAN_SESSION_TOOL_MODE' })).toBeNull();
   });
 
   it('rejects PowerShell programs it does not model', () => {
@@ -174,7 +174,7 @@ it('reports WSLENV-imported values over the distro environment, with HOME from t
   };
   expect(await read({ HOME: '/home/host', TOKEN: 'host', KEPT: 'host', WSLENV: 'TOKEN:KEPT/w' }))
     .toBe('x\0/home/distro\0x\0host\0x\0distro\0');
-  // The real launch spec adds the CLAUDIAN_WSL_HOME copy that survives WSL init.
+  // The real launch spec adds the DSH_WSL_HOME copy that survives WSL init.
   expect(await read({ HOME: '/home/host', WSLENV: 'HOME' })).toBe('x\0/home/host\0x\0distro\0x\0distro\0');
 });
 
@@ -241,7 +241,7 @@ describe.skipIf(path.sep === '\\')('external executable projection', () => {
       args: ['-e', 'process.stdout.write(JSON.stringify({ cwd: process.cwd(), home: process.env.HOME, list: process.env.LIST }))'],
       hostCwd: '\\\\wsl$\\Ubuntu' + cwd.replaceAll('/', '\\'), env,
     });
-    if (omitPrivateHome) delete spec.env.CLAUDIAN_WSL_HOME;
+    if (omitPrivateHome) delete spec.env.DSH_WSL_HOME;
     const output = await runProcessProbe({ ...spec, cwd: spec.spawnCwd }, 5_000);
     expect(output).not.toBeNull();
     return { result: JSON.parse(output!), cwd: await fs.realpath(cwd) };

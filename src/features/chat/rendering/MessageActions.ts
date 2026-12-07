@@ -98,7 +98,7 @@ export class MessageActions {
     toolbar.empty();
     for (const child of Array.from(contentEl.children)) {
       if (getResponseElementKind(child as HTMLElement) === 'text') {
-        child.querySelector('.claudian-text-copy-btn')?.remove();
+        child.querySelector('.dsh-text-copy-btn')?.remove();
       }
     }
     if (answer?.trim()) this.addTextCopyButton(toolbar, answer);
@@ -110,7 +110,7 @@ export class MessageActions {
       const rate = (stats.outputTokens / (stats.durationMs / 1000)).toFixed(1);
       // Obsidian renders aria-label as its tooltip; a title would duplicate it.
       toolbar.createSpan({
-        cls: 'claudian-response-throughput', text: `${rate} tok/s`,
+        cls: 'dsh-response-throughput', text: `${rate} tok/s`,
         attr: { 'aria-label': `${stats.outputTokens.toLocaleString()} tokens · ${formatTurnDuration(stats.durationMs)}` },
       });
     }
@@ -121,12 +121,12 @@ export class MessageActions {
     if (timestampMs === undefined) return;
     msgEl.setAttribute('data-message-timestamp', String(timestampMs));
     const toolbar = this.#getOrCreateToolbar(msgEl);
-    toolbar.querySelector<HTMLElement>('.claudian-message-timestamp')?.remove();
+    toolbar.querySelector<HTMLElement>('.dsh-message-timestamp')?.remove();
     if (this.plugin.settings?.showMessageTimestamps !== true) {
       return;
     }
 
-    const timestampEl = toolbar.createDiv({ cls: 'claudian-message-timestamp' });
+    const timestampEl = toolbar.createDiv({ cls: 'dsh-message-timestamp' });
     const timestamp = new Date(timestampMs);
     const label = timestamp.toLocaleTimeString(undefined, {
       hour: '2-digit',
@@ -155,7 +155,7 @@ export class MessageActions {
   /** Adds a copy button that copies `markdown` and briefly shows "Copied!". */
   addTextCopyButton(textEl: HTMLElement, markdown: string): void {
     const copyBtn = textEl.createEl('button', {
-      cls: 'claudian-text-copy-btn',
+      cls: 'dsh-text-copy-btn',
       attr: {
         'aria-label': t('chat.copyMessage'),
         type: 'button',
@@ -172,7 +172,7 @@ export class MessageActions {
       || !findRewindContext(allMessages, index).hasResponse) return;
     const msgEl = this.#pendingLiveMessages.get(msg.id);
     if (!msgEl) return;
-    if (this.callbacks.rewind && !msgEl.querySelector('.claudian-message-rewind-btn')) {
+    if (this.callbacks.rewind && !msgEl.querySelector('.dsh-message-rewind-btn')) {
       this.#addRewindButton(msgEl, msg.id);
     }
     this.#pendingLiveMessages.delete(msg.id);
@@ -235,11 +235,11 @@ export class MessageActions {
     const branchActions = this.callbacks.branches;
     if (!branchActions || !this.getCapabilities().supportsConversationBranches
       || message.role !== 'user' || (!message.treeBranches && !pendingNativeIdentity)) return;
-    element.querySelectorAll('[data-branch-action], .claudian-branch-position, .claudian-branch-marker').forEach(child => child.remove());
-    element.classList.remove('claudian-message-branched');
+    element.querySelectorAll('[data-branch-action], .dsh-branch-position, .dsh-branch-marker').forEach(child => child.remove());
+    element.classList.remove('dsh-message-branched');
     const toolbar = this.#getOrCreateToolbar(element);
     if (element === this.messagesEl.querySelector('[data-role="user"]') && !this.hasEarlierMessages()) return;
-    const anchor = toolbar.querySelector('.claudian-user-msg-copy-btn, .claudian-message-timestamp');
+    const anchor = toolbar.querySelector('.dsh-user-msg-copy-btn, .dsh-message-timestamp');
     const addButton = (label: string, icon: string, target?: string, unavailable = false, reason = '') => {
       const button = toolbar.createEl('button', {
         attr: { type: 'button', 'aria-label': label, 'data-branch-action': 'true', 'data-branch-unavailable': String(unavailable), 'data-branch-unavailable-reason': reason },
@@ -256,13 +256,13 @@ export class MessageActions {
     const branches = message.treeBranches ?? [];
     const index = message.userMessageId ? branches.indexOf(message.userMessageId) : -1;
     if (branches.length > 1 && index >= 0) {
-      element.classList.add('claudian-message-branched');
-      const marker = element.querySelector('.claudian-message-content')?.createSpan({
-        cls: 'claudian-branch-marker', attr: { 'aria-hidden': 'true' },
+      element.classList.add('dsh-message-branched');
+      const marker = element.querySelector('.dsh-message-content')?.createSpan({
+        cls: 'dsh-branch-marker', attr: { 'aria-hidden': 'true' },
       });
       if (marker) setIcon(marker, 'git-branch');
       addButton('Previous branch', 'chevron-left', branches[index - 1], index === 0, 'No previous branch.');
-      const position = toolbar.createSpan({ cls: 'claudian-branch-position', text: `${index + 1}/${branches.length}`,
+      const position = toolbar.createSpan({ cls: 'dsh-branch-position', text: `${index + 1}/${branches.length}`,
         attr: { 'aria-label': `Branch ${index + 1} of ${branches.length}` } });
       toolbar.insertBefore(position, anchor);
       addButton('Next branch', 'chevron-right', branches[index + 1], index === branches.length - 1, 'No next branch.');
@@ -272,15 +272,15 @@ export class MessageActions {
   }
 
   #getOrCreateToolbar(msgEl: HTMLElement): HTMLElement {
-    const existing = Array.from(msgEl.children).find(child => child.classList.contains('claudian-user-msg-actions')) as HTMLElement | undefined;
+    const existing = Array.from(msgEl.children).find(child => child.classList.contains('dsh-user-msg-actions')) as HTMLElement | undefined;
     if (existing) return existing;
-    return msgEl.createDiv({ cls: 'claudian-user-msg-actions claudian-message-actions' });
+    return msgEl.createDiv({ cls: 'dsh-user-msg-actions dsh-message-actions' });
   }
 
   #addUserCopyButton(msgEl: HTMLElement, content: string): void {
     const toolbar = this.#getOrCreateToolbar(msgEl);
     const copyBtn = toolbar.createEl('button', {
-      cls: 'claudian-user-msg-copy-btn',
+      cls: 'dsh-user-msg-copy-btn',
       attr: { type: 'button' },
     });
     setIcon(copyBtn, 'copy');
@@ -292,7 +292,7 @@ export class MessageActions {
     if (!this.getCapabilities().supportsRewind) return;
     const toolbar = this.#getOrCreateToolbar(msgEl);
     const btn = toolbar.createEl('button', {
-      cls: 'claudian-message-rewind-btn',
+      cls: 'dsh-message-rewind-btn',
       attr: { type: 'button' },
     });
     if (toolbar.firstChild !== btn) toolbar.insertBefore(btn, toolbar.firstChild);
@@ -345,7 +345,7 @@ export class MessageActions {
     if (!this.getCapabilities().supportsFork) return;
     const toolbar = this.#getOrCreateToolbar(msgEl);
     const btn = toolbar.createEl('button', {
-      cls: 'claudian-message-fork-btn',
+      cls: 'dsh-message-fork-btn',
       attr: { type: 'button' },
     });
     setIcon(btn, 'git-fork');

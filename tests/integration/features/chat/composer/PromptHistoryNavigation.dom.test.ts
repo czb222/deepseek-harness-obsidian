@@ -11,7 +11,7 @@ import { axe } from '@test/helpers/accessibility';
 import { claudeCatalogFixture } from '@test/helpers/claudeModels';
 import { createFeatureHostFixture } from '@test/helpers/FeatureHostFixture';
 import { createChatFeatureHost } from '@test/helpers/features/chat/ChatFeatureHostFixture';
-import { createClaudianView } from '@test/helpers/features/chat/ClaudianViewHarness';
+import { createDshChatView } from '@test/helpers/features/chat/DshChatViewHarness';
 import { createProjectsFake } from '@test/helpers/features/chat/ProjectsFake';
 import { createSessionRuntimePool } from '@test/helpers/features/chat/SessionRuntimePoolHarness';
 import { FakeSideBackend } from '@test/helpers/features/chat/SideChatSessionHarness';
@@ -24,7 +24,7 @@ import type { ProviderCommandDiscoveryResult } from '@/core/providers/commands/P
 import { ProviderCommandDiscoveryStore } from '@/core/providers/commands/ProviderCommandDiscoveryStore';
 import type { ProviderCommandEntry } from '@/core/providers/commands/ProviderCommandEntry';
 import { ProviderRegistry } from '@/core/providers/ProviderRegistry';
-import { type ChatMessage, type ClaudianSettings, type Conversation, isCanonicalUserMessage } from '@/core/types';
+import { type ChatMessage, type Conversation, type DshSettings, isCanonicalUserMessage } from '@/core/types';
 import type { ChatFeatureHost } from '@/features/chat/ChatFeatureHost';
 import { PromptHistoryNavigation } from '@/features/chat/composer/PromptHistoryNavigation';
 import { SessionMessagingService } from '@/features/chat/session-messaging/SessionMessagingService';
@@ -61,7 +61,7 @@ async function createView(provisional = false, options: { managed?: boolean; dra
     providerConfigs: { claude: {
       ...claudeCatalogFixture(['claude-sonnet-4-5'], ['low', 'high']), promptSuggestions: true,
     } },
-  } as unknown as ClaudianSettings;
+  } as unknown as DshSettings;
   const conversation = {
     id: 'conversation-1', providerId: 'claude', selectedModel: 'claude-sonnet-4-5',
     sessionId: 'main-session', messages: [], title: 'Existing conversation',
@@ -109,7 +109,7 @@ async function createView(provisional = false, options: { managed?: boolean; dra
     await tab.executionCoordinator.prepare();
   }
   vi.spyOn(tab.dom.messagesEl, 'getClientRects').mockImplementation(() =>
-    (tab.dom.contentEl.classList.contains('claudian-hidden') ? [] : [{}]) as unknown as DOMRectList);
+    (tab.dom.contentEl.classList.contains('dsh-hidden') ? [] : [{}]) as unknown as DOMRectList);
   activateTab(tab);
   tab.dom.inputEl.focus();
   return { get tab() { return manager?.getActiveTab() ?? tab; }, backend, saved, conversation, manager, plugin,
@@ -202,7 +202,7 @@ it.each([false, true])('restores history before the actual View Scope consumes E
     expect(view.tab.dom.inputEl.value).toBe(busy ? 'Running prompt' : 'Previous prompt');
     const native = view.backend.latest;
     const cancellations = native.cancelCalls;
-    const root = await createClaudianView({ host: view.plugin, containerEl: view.tab.dom.contentEl,
+    const root = await createDshChatView({ host: view.plugin, containerEl: view.tab.dom.contentEl,
       contentEl: view.tab.dom.contentEl, tabManager: { getActiveTab: () => view.tab } });
     root['wireEventHandlers']();
     assert(root.scope instanceof HostScope);
@@ -611,12 +611,12 @@ it('updates the actual Side draft preview on recall and draft restoration withou
   try {
     view.tab.state.messages = [user('side-preview', '/side Explore another approach')];
     key(view, 'ArrowUp');
-    expect(view.tab.dom.inputWrapper.classList.contains('claudian-input-side-chat-preview')).toBe(true);
+    expect(view.tab.dom.inputWrapper.classList.contains('dsh-input-side-chat-preview')).toBe(true);
     expect(view.tab.controllers.sideChatController.runtime).toBeNull();
     expect(view.backend.sessions).toHaveLength(1);
     key(view, 'ArrowDown');
     expect(view.tab.dom.inputEl.value).toBe('');
-    expect(view.tab.dom.inputWrapper.classList.contains('claudian-input-side-chat-preview')).toBe(false);
+    expect(view.tab.dom.inputWrapper.classList.contains('dsh-input-side-chat-preview')).toBe(false);
     expect(view.tab.controllers.sideChatController.runtime).toBeNull();
   } finally { await view.dispose(); }
 });

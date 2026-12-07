@@ -1,4 +1,4 @@
-const WELCOME_BRAND_NAME = 'Claudian';
+const WELCOME_BRAND_NAME = 'DeepSeek Harness';
 
 export function renderWelcomeContent(
   welcomeEl: HTMLElement,
@@ -6,25 +6,25 @@ export function renderWelcomeContent(
 ): void {
   welcomeEl.empty();
   welcomeEl.createDiv({
-    cls: 'claudian-welcome-brand claudian-welcome-text',
+    cls: 'dsh-welcome-brand dsh-welcome-text',
     text: WELCOME_BRAND_NAME,
   });
 
   if (greeting) {
     welcomeEl.createDiv({
-      cls: 'claudian-welcome-greeting claudian-welcome-text',
+      cls: 'dsh-welcome-greeting dsh-welcome-text',
       text: greeting,
     });
   }
 
-  welcomeEl.createDiv({ cls: 'claudian-welcome-linked-content' });
+  welcomeEl.createDiv({ cls: 'dsh-welcome-linked-content' });
 }
 
 export function createWelcomeElement(
   parentEl: HTMLElement,
   greeting?: string,
 ): HTMLElement {
-  const welcomeEl = parentEl.createDiv({ cls: 'claudian-welcome' });
+  const welcomeEl = parentEl.createDiv({ cls: 'dsh-welcome' });
   renderWelcomeContent(welcomeEl, greeting);
   return welcomeEl;
 }
@@ -52,7 +52,7 @@ export function pickWelcomeGreeting(name: string | undefined, now: Date, random:
 
   const timeGreetings = (): string[] => {
     if (hour >= 5 && hour < 12) {
-      return [personalize('Good morning'), 'Coffee and Claudian time?'];
+      return [personalize('Good morning'), 'Coffee and DeepSeek Harness time?'];
     } else if (hour >= 12 && hour < 18) {
       return [personalize('Good afternoon'), personalize('Hey there'), personalize("How's it going") + '?'];
     } else if (hour >= 18 && hour < 22) {

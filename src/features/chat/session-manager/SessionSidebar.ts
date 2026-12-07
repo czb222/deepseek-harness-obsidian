@@ -74,8 +74,8 @@ export class SessionSidebar {
   /** Builds the sidebar surface inside `sidebarEl`. */
   mount(sidebarEl: HTMLElement): void {
     this.sidebarEl = sidebarEl;
-    const trackEl = sidebarEl.createDiv({ cls: 'claudian-sidebar-surface-track' });
-    this.surfaceEl = trackEl.createDiv({ cls: 'claudian-session-surface' });
+    const trackEl = sidebarEl.createDiv({ cls: 'dsh-sidebar-surface-track' });
+    this.surfaceEl = trackEl.createDiv({ cls: 'dsh-session-surface' });
     this.syncThemeBackground();
     this.themeEvent = this.deps.plugin.app.workspace.on('css-change', () => this.syncThemeBackground());
   }
@@ -165,7 +165,7 @@ export class SessionSidebar {
     );
     const background = navigation?.ownerDocument.defaultView?.getComputedStyle(navigation)
       .getPropertyValue('--nav-item-background-active').trim() ?? '';
-    this.sidebarEl?.setCssProps({ '--claudian-session-background-active': background });
+    this.sidebarEl?.setCssProps({ '--dsh-session-background-active': background });
   }
 
   private renderList(container: HTMLElement, signal: AbortSignal): void {
@@ -238,18 +238,18 @@ export class SessionSidebar {
   }
 
   private buildHeaderActions(container: HTMLElement): void {
-    const header = container.querySelector<HTMLElement>('.claudian-session-list-header');
-    const list = container.querySelector<HTMLElement>('.claudian-history-list');
+    const header = container.querySelector<HTMLElement>('.dsh-session-list-header');
+    const list = container.querySelector<HTMLElement>('.dsh-history-list');
     if (!header || !list) return;
 
     const { shared } = this.deps;
     const isArchiveView = shared.isArchiveView();
-    const newControl = container.createDiv({ cls: 'claudian-session-new-control' });
+    const newControl = container.createDiv({ cls: 'dsh-session-new-control' });
     newControl.setAttribute('role', 'button');
     newControl.setAttribute('tabindex', '0');
-    const newIcon = newControl.createSpan({ cls: 'claudian-session-new-icon' });
+    const newIcon = newControl.createSpan({ cls: 'dsh-session-new-icon' });
     setIcon(newIcon, 'square-pen');
-    newControl.createSpan({ cls: 'claudian-session-new-label', text: 'New' });
+    newControl.createSpan({ cls: 'dsh-session-new-label', text: 'New' });
     const requestNew = (): void => {
       shared.setArchiveView(false);
       this.deps.requestNew();
@@ -266,12 +266,12 @@ export class SessionSidebar {
     if (this.isSearchActive) {
       this.buildSearchField(container, list);
     } else {
-      const searchControl = container.createDiv({ cls: 'claudian-session-search-control' });
+      const searchControl = container.createDiv({ cls: 'dsh-session-search-control' });
       searchControl.setAttribute('role', 'button');
       searchControl.setAttribute('tabindex', '0');
-      const searchIcon = searchControl.createSpan({ cls: 'claudian-session-nav-icon' });
+      const searchIcon = searchControl.createSpan({ cls: 'dsh-session-nav-icon' });
       setIcon(searchIcon, 'search');
-      searchControl.createSpan({ cls: 'claudian-session-nav-label', text: 'Search' });
+      searchControl.createSpan({ cls: 'dsh-session-nav-label', text: 'Search' });
       const activateSearch = (): void => this.activateSearch();
       searchControl.addEventListener('click', activateSearch);
       searchControl.addEventListener('keydown', (event) => {
@@ -282,13 +282,13 @@ export class SessionSidebar {
       container.insertBefore(searchControl, list);
     }
 
-    const archiveControl = container.createDiv({ cls: 'claudian-session-archive-control' });
+    const archiveControl = container.createDiv({ cls: 'dsh-session-archive-control' });
     archiveControl.setAttribute('role', 'button');
     archiveControl.setAttribute('tabindex', '0');
-    const archiveIcon = archiveControl.createSpan({ cls: 'claudian-session-nav-icon' });
+    const archiveIcon = archiveControl.createSpan({ cls: 'dsh-session-nav-icon' });
     setIcon(archiveIcon, isArchiveView ? 'arrow-left' : 'archive');
     archiveControl.createSpan({
-      cls: 'claudian-session-nav-label',
+      cls: 'dsh-session-nav-label',
       text: isArchiveView ? 'Sessions' : 'Archive',
     });
     const toggleArchiveView = (): void => shared.setArchiveView(!shared.isArchiveView());
@@ -301,7 +301,7 @@ export class SessionSidebar {
     container.insertBefore(archiveControl, list);
 
     this.groupToggleButtonEl = null;
-    const actions = header.createDiv({ cls: 'claudian-session-header-actions' });
+    const actions = header.createDiv({ cls: 'dsh-session-header-actions' });
     createSessionHeaderMenuAction(
       actions,
       'ellipsis',
@@ -322,12 +322,12 @@ export class SessionSidebar {
   }
 
   private buildSearchField(container: HTMLElement, list: HTMLElement): void {
-    const searchField = container.createDiv({ cls: 'claudian-session-search-field' });
-    const searchIcon = searchField.createSpan({ cls: 'claudian-session-nav-icon' });
+    const searchField = container.createDiv({ cls: 'dsh-session-search-field' });
+    const searchIcon = searchField.createSpan({ cls: 'dsh-session-nav-icon' });
     setIcon(searchIcon, 'search');
     const label = this.deps.shared.isArchiveView() ? 'Search archived sessions' : 'Search sessions';
     const searchInput = searchField.createEl('input', {
-      cls: 'claudian-session-search-input',
+      cls: 'dsh-session-search-input',
       attr: {
         type: 'search',
         autocomplete: 'off',
@@ -488,11 +488,11 @@ export class SessionSidebar {
   }
 
   private findScrollLists(): { pinnedList: HTMLElement | null; sessionList: HTMLElement | null } {
-    const list = this.sidebarEl?.querySelector<HTMLElement>('.claudian-history-list') ?? null;
-    const sessionList = list?.querySelector<HTMLElement>('.claudian-session-list-items') ?? list;
-    const pinnedSection = list?.querySelector<HTMLElement>('.claudian-history-section--pinned');
+    const list = this.sidebarEl?.querySelector<HTMLElement>('.dsh-history-list') ?? null;
+    const sessionList = list?.querySelector<HTMLElement>('.dsh-session-list-items') ?? list;
+    const pinnedSection = list?.querySelector<HTMLElement>('.dsh-history-section--pinned');
     const pinnedList = pinnedSection?.querySelector<HTMLElement>(
-      '.claudian-history-section-items',
+      '.dsh-history-section-items',
     ) ?? null;
     return { pinnedList, sessionList };
   }
@@ -567,7 +567,7 @@ export class SessionSidebar {
 
     const allCollapsed = this.areAllGroupsCollapsed();
     button.setAttribute('aria-label', allCollapsed ? 'Expand all groups' : 'Collapse all groups');
-    const icon = button.querySelector<HTMLElement>('.claudian-session-header-icon');
+    const icon = button.querySelector<HTMLElement>('.dsh-session-header-icon');
     if (icon) {
       renderSessionGroupToggleIcon(icon, allCollapsed ? 'expand' : 'collapse');
     }

@@ -63,7 +63,7 @@ describe('DeepSeekSettingsReconciler', () => {
   it('declares reload and preserves every conversation binding', () => {
     const conversation = conversationRecord('conversation', {
       messages: [], providerId: 'deepseek', sessionId: 'session-1',
-      providerState: { schemaVersion: 1, home: '/home', profile: 'web', preset: 'claudian' },
+      providerState: { schemaVersion: 1, home: '/home', profile: 'web', preset: 'dsh-chat' },
     });
     const settings: Record<string, unknown> = {
       providerConfigs: { deepseek: { environmentHash: 'stale', environmentVariables: 'DSH_HOME=/home' } },
@@ -73,7 +73,7 @@ describe('DeepSeekSettingsReconciler', () => {
     expect(deepseekSettingsReconciler.reconcileModelWithEnvironment(settings)).toEqual(changed);
     expect(conversation).toEqual(expect.objectContaining({
       sessionId: 'session-1',
-      providerState: { schemaVersion: 1, home: '/home', profile: 'web', preset: 'claudian' },
+      providerState: { schemaVersion: 1, home: '/home', profile: 'web', preset: 'dsh-chat' },
     }));
   });
 });

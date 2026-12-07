@@ -21,7 +21,7 @@ describe('Long conversation message styles', () => {
 
     document.body.classList.add(platformClass);
     const assistantMessage = document.createElement('div');
-    assistantMessage.className = 'claudian-message-assistant';
+    assistantMessage.className = 'dsh-message-assistant';
     document.body.appendChild(assistantMessage);
 
     return window.getComputedStyle(assistantMessage);
@@ -53,9 +53,9 @@ describe('User message list containment', () => {
     document.head.appendChild(style);
 
     const message = document.createElement('div');
-    message.className = 'claudian-message claudian-message-user';
+    message.className = 'dsh-message dsh-message-user';
     message.innerHTML = `
-      <div class="claudian-message-content">
+      <div class="dsh-message-content">
         <ol start="9"><li></li><li></li></ol>
       </div>
     `;
@@ -79,7 +79,7 @@ describe('Message table overflow', () => {
       + readFileSync(path.resolve('src/style/components/messages.css'), 'utf8');
     document.head.appendChild(style);
     const message = document.createElement('div');
-    message.className = 'claudian-message-content';
+    message.className = 'dsh-message-content';
     message.innerHTML = '<table><tr><th>Long header</th><td>Long value</td></tr></table>';
     document.body.appendChild(message);
 
@@ -107,7 +107,7 @@ describe('Message action row visibility', () => {
       return rules
         .filter(rule => rule.style?.getPropertyValue('opacity') === '1')
         .flatMap(rule => rule.selectorText.split(',').map(selector => selector.trim()))
-        .filter(selector => /\.claudian-message-actions(:[\w-]+)?$/.test(selector));
+        .filter(selector => /\.dsh-message-actions(:[\w-]+)?$/.test(selector));
     } finally {
       style.remove();
     }
@@ -116,12 +116,12 @@ describe('Message action row visibility', () => {
   it('reveals the row on hover, and on focus only from its own controls', () => {
     const selectors = revealSelectors();
 
-    expect(selectors).toContain('.claudian-message:hover > .claudian-message-actions');
-    expect(selectors).toContain('.claudian-message-images:hover > .claudian-message-actions');
-    expect(selectors).toContain('.claudian-message-actions:focus-within');
+    expect(selectors).toContain('.dsh-message:hover > .dsh-message-actions');
+    expect(selectors).toContain('.dsh-message-images:hover > .dsh-message-actions');
+    expect(selectors).toContain('.dsh-message-actions:focus-within');
     // Focus on a collapsible header elsewhere in the turn must not reveal the row.
     expect(selectors.filter(selector => /:focus/.test(selector)
-      && !selector.startsWith('.claudian-message-actions:focus'))).toEqual([]);
+      && !selector.startsWith('.dsh-message-actions:focus'))).toEqual([]);
     expect(selectors.filter(selector => !/:hover|:focus/.test(selector))).toEqual([]);
   });
 
@@ -130,9 +130,9 @@ describe('Message action row visibility', () => {
     style.textContent = readFileSync(path.resolve('src/style/components/messages.css'), 'utf8');
     document.head.appendChild(style);
     const message = document.createElement('div');
-    message.className = kind === 'images' ? 'claudian-message-images' : `claudian-message claudian-message-${kind}`;
+    message.className = kind === 'images' ? 'dsh-message-images' : `dsh-message dsh-message-${kind}`;
     const actions = document.createElement('div');
-    actions.className = 'claudian-message-actions claudian-user-msg-actions';
+    actions.className = 'dsh-message-actions dsh-user-msg-actions';
     actions.innerHTML = '<button type="button">Copy message</button>';
     message.appendChild(actions);
     document.body.appendChild(message);
@@ -150,20 +150,20 @@ describe('Message action row visibility', () => {
 describe('Message text size', () => {
   // Chat prose follows Obsidian's note text size, like its font family (#2052).
   it.each([
-    ['user', 'claudian-message-user'],
-    ['assistant', 'claudian-message-assistant'],
+    ['user', 'dsh-message-user'],
+    ['assistant', 'dsh-message-assistant'],
   ])('uses the note text size for %s message content', (_role, roleClass) => {
     const style = document.createElement('style');
     style.textContent = readFileSync(path.resolve('src/style/components/messages.css'), 'utf8');
     document.head.appendChild(style);
 
     const message = document.createElement('div');
-    message.className = `claudian-message ${roleClass}`;
-    message.innerHTML = '<div class="claudian-message-content"><div class="claudian-text-block"><p></p></div></div>';
+    message.className = `dsh-message ${roleClass}`;
+    message.innerHTML = '<div class="dsh-message-content"><div class="dsh-text-block"><p></p></div></div>';
     document.body.appendChild(message);
 
     try {
-      const content = message.querySelector<HTMLElement>('.claudian-message-content')!;
+      const content = message.querySelector<HTMLElement>('.dsh-message-content')!;
       expect(window.getComputedStyle(content).getPropertyValue('font-size')).toBe('var(--font-text-size)');
     } finally {
       message.remove();

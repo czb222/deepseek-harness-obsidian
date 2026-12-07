@@ -8,7 +8,7 @@ import declarations from './testDeclarations.cjs';
 
 const { readTestDeclarations } = declarations;
 const fixture = () => {
-  const root = mkdtempSync(path.join(tmpdir(), 'claudian-test-declarations-'));
+  const root = mkdtempSync(path.join(tmpdir(), 'dsh-test-declarations-'));
   const write = (file, source) => {
     mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
     writeFileSync(path.join(root, file), source);

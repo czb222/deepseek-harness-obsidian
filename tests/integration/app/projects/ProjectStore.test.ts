@@ -9,11 +9,11 @@ import { ProjectStore } from '@/app/projects/ProjectStore';
 import { PROJECTS_PATH } from '@/core/bootstrap/storagePaths';
 import { VaultFileAdapter } from '@/core/storage/VaultFileAdapter';
 
-it('loads valid projects beside dangling record links without following or deleting them', async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'claudian-project-list-'));
+async function createProjectFiles(root: string): Promise<VaultFileAdapter> {
   const resolve = (relative: string) => path.join(root, ...relative.split('/'));
   const adapter = {
     getBasePath: () => root,
+    exists: async (relative: string) => fs.access(resolve(relative)).then(() => true, () => false),
     read: (relative: string) => fs.readFile(resolve(relative), 'utf8'),
     // The desktop host stats entries through symlinks; one dangling link rejects a normal list.
     list: async (relative: string) => {
@@ -27,7 +27,13 @@ it('loads valid projects beside dangling record links without following or delet
       };
     },
   };
-  const files = new VaultFileAdapter({ vault: { adapter } } as unknown as App);
+  return new VaultFileAdapter({ vault: { adapter } } as unknown as App);
+}
+
+it('loads valid projects beside dangling record links without following or deleting them', async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-project-list-'));
+  const resolve = (relative: string) => path.join(root, ...relative.split('/'));
+  const files = await createProjectFiles(root);
   const record = {
     id: 'valid-project', name: 'Release', instructions: 'Ship it',
     memoryPath: 'Release/MEMORY.md', isPinned: false, isArchived: false, createdAt: testDate().getTime(),
@@ -36,7 +42,14 @@ it('loads valid projects beside dangling record links without following or delet
   try {
     await fs.mkdir(resolve(PROJECTS_PATH), { recursive: true });
     await fs.writeFile(resolve(`${PROJECTS_PATH}/${record.id}.json`), JSON.stringify(record));
-    await fs.symlink(resolve('missing-project.json'), resolve(brokenLink), 'file');
+    try {
+      await fs.symlink(resolve('missing-project.json'), resolve(brokenLink), 'file');
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'EPERM') {
+        return;
+      }
+      throw error;
+    }
 
     const loaded = await new ProjectStore(files).load();
     expect(loaded).toEqual({ records: [record], invalidCount: 1 });

@@ -30,7 +30,7 @@ beforeEach(async () => {
   renderer = new MessageRenderer(plugin, new Component(), host);
   state = new ChatState();
   message = { id: 'reply', role: 'assistant', content: '', timestamp: testDate().getTime() };
-  state.currentContentEl = renderer.addMessage(message).querySelector<HTMLElement>('.claudian-message-content')!;
+  state.currentContentEl = renderer.addMessage(message).querySelector<HTMLElement>('.dsh-message-content')!;
   subagents = new SubagentManager(() => undefined);
   stream = new StreamController({ plugin, state, renderer, subagentManager: subagents,
     getMessagesEl: () => host, updateQueueIndicator: () => undefined });

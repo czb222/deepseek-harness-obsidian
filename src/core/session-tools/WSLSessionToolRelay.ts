@@ -43,26 +43,26 @@ export async function createWSLSessionToolRelay(options: {
   // EncodedCommand supplies commands rather than a .ps1 file; Restricted file
   // execution policy does not require changing any machine/user policy.
   const args = ['-NoLogo', '-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(SESSION_TOOL_RELAY_COMMAND, 'utf16le').toString('base64')];
-  const keys = ['CLAUDIAN_SESSION_TOOL_URL', 'CLAUDIAN_SESSION_TOOL_ROUTE', 'CLAUDIAN_SESSION_TOOL_MODE'];
+  const keys = ['DSH_OBSIDIAN_SESSION_TOOL_URL', 'DSH_OBSIDIAN_SESSION_TOOL_ROUTE', 'DSH_OBSIDIAN_SESSION_TOOL_MODE'];
   const declarations = (options.env.WSLENV ?? '').split(':').filter(entry => entry && !keys.includes(entry.split('/')[0]));
   const wslenv = [...declarations, ...keys].join(':');
   // Probe the same compiled relay, with no route credentials, across interop.
   const probe = buildTargetLaunchSpec({
     target, hostCwd: options.hostCwd, command, args,
-    env: { ...options.env, WSLENV: wslenv, CLAUDIAN_SESSION_TOOL_MODE: 'probe' },
-    forwardEnvironment: [{ key: 'CLAUDIAN_SESSION_TOOL_MODE' }],
+    env: { ...options.env, WSLENV: wslenv, DSH_OBSIDIAN_SESSION_TOOL_MODE: 'probe' },
+    forwardEnvironment: [{ key: 'DSH_OBSIDIAN_SESSION_TOOL_MODE' }],
   });
   const result = await runProcessProbe({ ...probe, cwd: probe.spawnCwd }, WSL_PROCESS_PROBE_TIMEOUT_MS);
-  if (result?.trim() !== 'claudian-relay-ready') {
+  if (result?.trim() !== 'dsh-obsidian-relay-ready') {
     throw new Error('WSL interop could not run Windows PowerShell for session tools. Enable [interop] enabled=true in /etc/wsl.conf, restart WSL, and allow Windows PowerShell under your application policy.');
   }
   return {
     command, args,
     env: {
       WSLENV: wslenv,
-      CLAUDIAN_SESSION_TOOL_URL: route.url,
-      CLAUDIAN_SESSION_TOOL_ROUTE: route.routeId,
-      CLAUDIAN_SESSION_TOOL_MODE: mode,
+      DSH_OBSIDIAN_SESSION_TOOL_URL: route.url,
+      DSH_OBSIDIAN_SESSION_TOOL_ROUTE: route.routeId,
+      DSH_OBSIDIAN_SESSION_TOOL_MODE: mode,
     },
   };
 }

@@ -85,7 +85,7 @@ describe('SelectionController', () => {
     expect(within(trayEl).getByRole('button', { name: 'Remove 1 line selected' })).toBeDefined();
 
     controller.showHighlight();
-    expect(editorView.dom.querySelector('.claudian-selection-highlight')?.textContent).toBe('selected text');
+    expect(editorView.dom.querySelector('.dsh-selection-highlight')?.textContent).toBe('selected text');
     expect(highlighting.showSelectionHighlight).toHaveBeenCalledWith(editorView, 0, 13);
   });
 
@@ -383,8 +383,8 @@ describe('SelectionController preview ranges', () => {
     expect(highlights.size).toBe(0);
     document.getSelection()!.setBaseAndExtent(source, 20, source, 31);
     controller.showHighlight();
-    expect(highlights.get('claudian-selection')!.ranges[0].toString()).toBe('reading selection');
-    expect(document.body.classList.contains('claudian-selection-highlight-active')).toBe(true);
+    expect(highlights.get('dsh-selection')!.ranges[0].toString()).toBe('reading selection');
+    expect(document.body.classList.contains('dsh-selection-highlight-active')).toBe(true);
   });
 
   it.each(['input', 'sidebar'])('preserves the preview selection and highlight while %s has focus', target => {
@@ -395,20 +395,20 @@ describe('SelectionController preview ranges', () => {
     vi.mocked(app.workspace.getActiveViewOfType).mockReturnValue(null);
     controller.poll();
     expect(controller.getContext()?.selectedText).toBe('reading selection');
-    expect(highlights.get('claudian-selection')!.ranges[0].toString()).toBe('reading selection');
+    expect(highlights.get('dsh-selection')!.ranges[0].toString()).toBe('reading selection');
   });
 
   it('clears selection, the tray and the highlight when deselected outside the chat', () => {
     select(source);
     input.focus();
-    expect(highlights.has('claudian-selection')).toBe(true);
+    expect(highlights.has('dsh-selection')).toBe(true);
     input.blur();
     document.getSelection()!.removeAllRanges();
     controller.poll();
     expect(controller.getContext()).toBeNull();
     expect(within(trayEl).queryByRole('button')).toBeNull();
-    expect(highlights.has('claudian-selection')).toBe(false);
-    expect(document.body.classList.contains('claudian-selection-highlight-active')).toBe(false);
+    expect(highlights.has('dsh-selection')).toBe(false);
+    expect(document.body.classList.contains('dsh-selection-highlight-active')).toBe(false);
   });
 
   it('refreshes the saved range when the same text is reselected elsewhere', () => {
@@ -416,7 +416,7 @@ describe('SelectionController preview ranges', () => {
     select(source, 0, 6);
     select(source, 7, 13);
     input.focus();
-    const range = highlights.get('claudian-selection')!.ranges[0];
+    const range = highlights.get('dsh-selection')!.ranges[0];
     expect(range.startContainer).toBe(source);
     expect(range.startOffset).toBe(7);
     expect(range.endOffset).toBe(13);
@@ -454,20 +454,20 @@ describe('SelectionController preview ranges', () => {
       expect(controller.getContext()).toEqual({
         notePath: 'notes/reading.md', mode: 'selection', selectedText: 'reading selection', lineCount: 1,
       });
-      expect(highlights.get('claudian-selection')!.ranges[0].toString()).toBe('reading selection');
-      expect(cm.dom.querySelector('.claudian-selection-highlight')).toBeNull();
+      expect(highlights.get('dsh-selection')!.ranges[0].toString()).toBe('reading selection');
+      expect(cm.dom.querySelector('.dsh-selection-highlight')).toBeNull();
     } finally { cm.destroy(); }
   });
 
   it('drops a removed preview rather than retaining its range and highlight', () => {
     select(source);
     input.focus();
-    expect(highlights.has('claudian-selection')).toBe(true);
+    expect(highlights.has('dsh-selection')).toBe(true);
     view.containerEl.remove();
     input.blur();
     vi.mocked(app.workspace.getActiveViewOfType).mockReturnValue(null);
     controller.poll();
     expect(controller.getContext()).toBeNull();
-    expect(highlights.has('claudian-selection')).toBe(false);
+    expect(highlights.has('dsh-selection')).toBe(false);
   });
 });

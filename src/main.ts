@@ -12,7 +12,7 @@ import { Notice, Plugin } from 'obsidian';
 import type { NativeSessionArchiveSync } from './app/conversations/NativeSessionArchiveSync';
 import type { SessionMetadataLoader } from './app/conversations/SessionMetadataLoader';
 import type { ProjectService } from './app/projects/ProjectService';
-import { createDefaultClaudianSettings } from './app/settings/defaultSettings';
+import { createDefaultDshSettings } from './app/settings/defaultSettings';
 import { EnvironmentSettingsService } from './app/settings/EnvironmentSettingsService';
 import { ProviderChatOptionsReconciler } from './app/settings/ProviderChatOptionsReconciler';
 import { migrateSelectedModelMetadata } from './app/settings/SelectedModelMetadataMigration';
@@ -20,9 +20,9 @@ import type { SettingsCoordinator } from './app/settings/SettingsCoordinator';
 import { startApplication } from './app/startup/ApplicationStartup';
 import type { SharedStorageService } from './app/storage/SharedStorageService';
 import { AgentSkillResources } from './composition/AgentSkillResources';
-import { ClaudianChatFeatureHost, ClaudianFeatureHost } from './composition/ClaudianFeatureHosts';
-import { ClaudianProviderHost } from './composition/ClaudianProviderHost';
-import { ClaudianViews } from './composition/ClaudianViews';
+import { DshChatFeatureHost, DshFeatureHost } from './composition/DshFeatureHosts';
+import { DshProviderHost } from './composition/DshProviderHost';
+import { DshViews } from './composition/DshViews';
 import { ProviderExecutionLifecycleRegistry } from './core/execution';
 import { resolveLoginShellPath } from './core/process/loginShellPath';
 import { ProviderRegistry } from './core/providers/ProviderRegistry';
@@ -30,17 +30,17 @@ import { ProviderSettingsCoordinator } from './core/providers/ProviderSettingsCo
 import { ProviderWorkspaceRegistry } from './core/providers/ProviderWorkspaceRegistry';
 import type { ProviderId } from './core/providers/types';
 import { LoopbackSessionToolServer } from './core/session-tools/LoopbackSessionToolServer';
-import type { ClaudianSettings } from './core/types';
-import { VIEW_TYPE_CLAUDIAN } from './core/types';
-import { ClaudianView } from './features/chat/ClaudianView';
+import type { DshSettings } from './core/types';
+import { VIEW_TYPE_DSH_CHAT } from './core/types';
 import { ConversationLifecycle } from './features/chat/conversation/ConversationLifecycle';
 import { InactiveSessionArchiver } from './features/chat/conversation/InactiveSessionArchiver';
+import { DshChatView } from './features/chat/DshChatView';
 import {
-  CLAUDIAN_TURN_ENDED_EVENT,
-  type ClaudianAPI,
-  type ClaudianTurnEndedEvent,
-  createClaudianAPI,
-} from './features/chat/session-messaging/ClaudianAPI';
+  createDshAPI,
+  DSH_TURN_ENDED_EVENT,
+  type DshAPI,
+  type DshTurnEndedEvent,
+} from './features/chat/session-messaging/DshAPI';
 import { SessionMessagingService } from './features/chat/session-messaging/SessionMessagingService';
 import { createChatSessionRuntime } from './features/chat/sessions/createChatSessionRuntime';
 import { SessionRuntimePool } from './features/chat/sessions/SessionRuntimePool';
@@ -52,21 +52,21 @@ import { VaultContentEvents } from './features/chat/workspace/VaultContentEvents
 import { ZenModeController } from './features/chat/zen/ZenModeController';
 import { createInlineEditCommand } from './features/inline-edit/inlineEditCommand';
 import { InlineEditSessionOwner } from './features/inline-edit/InlineEditSessionOwner';
-import { ClaudianSettingTab } from './features/settings/ClaudianSettings';
+import { DshSettingTab } from './features/settings/DshSettingsTab';
 import { getBuiltInProviderDefaultConfigs } from './providers/defaultProviderConfigs';
 
-export default class ClaudianPlugin extends Plugin {
+export default class DshPlugin extends Plugin {
   readonly executionLifecycleRegistry = new ProviderExecutionLifecycleRegistry();
-  providerHost!: ClaudianProviderHost;
-  private featureHost!: ClaudianFeatureHost;
-  private chatHost!: ClaudianChatFeatureHost;
+  providerHost!: DshProviderHost;
+  private featureHost!: DshFeatureHost;
+  private chatHost!: DshChatFeatureHost;
   private sessionRuntimes!: SessionRuntimePool;
   private sessionMessaging!: SessionMessagingService;
-  /** Experimental API for other plugins; see `ClaudianAPI`. */
-  api!: ClaudianAPI;
+  /** Experimental API for other plugins; see `DshAPI`. */
+  api!: DshAPI;
   /** Live committed settings, following Obsidian's plugin convention. */
-  settings!: Readonly<ClaudianSettings>;
-  private settingsCoordinator!: SettingsCoordinator<ClaudianSettings>;
+  settings!: Readonly<DshSettings>;
+  private settingsCoordinator!: SettingsCoordinator<DshSettings>;
   private storage!: SharedStorageService;
   private sessionMetadata!: SessionMetadataLoader;
   private nativeSessionArchives!: NativeSessionArchiveSync;
@@ -75,8 +75,8 @@ export default class ClaudianPlugin extends Plugin {
   private inactiveSessionArchiver!: InactiveSessionArchiver;
   private conversationLifecycle!: ConversationLifecycle;
   private vaultContentEvents!: VaultContentEvents;
-  private settingsTab: ClaudianSettingTab | null = null;
-  private readonly views = new ClaudianViews(
+  private settingsTab: DshSettingTab | null = null;
+  private readonly views = new DshViews(
     this.app.workspace,
     () => this.settings.chatViewPlacement,
   );
@@ -113,8 +113,8 @@ export default class ClaudianPlugin extends Plugin {
       // Provider workspace services are initialized lazily on first use.
 
       this.registerView(
-        VIEW_TYPE_CLAUDIAN,
-        (leaf) => new ClaudianView(leaf, this.chatHost)
+        VIEW_TYPE_DSH_CHAT,
+        (leaf) => new DshChatView(leaf, this.chatHost)
       );
       registerFileMenu({
         app: this.app,
@@ -124,7 +124,7 @@ export default class ClaudianPlugin extends Plugin {
       });
       this.vaultContentEvents.register(eventRef => this.registerEvent(eventRef));
 
-      this.addRibbonIcon('bot', 'Open Claudian', () => {
+      this.addRibbonIcon('bot', 'Open chat', () => {
         void this.views.activateView();
       });
 
@@ -159,7 +159,7 @@ export default class ClaudianPlugin extends Plugin {
         },
       });
 
-      this.settingsTab = new ClaudianSettingTab(this.app, this, this.featureHost);
+      this.settingsTab = new DshSettingTab(this.app, this, this.featureHost);
       this.addSettingTab(this.settingsTab);
       this.sessionMetadata.scheduleRemainingLoad();
       this.app.workspace.onLayoutReady(() => {
@@ -206,7 +206,7 @@ export default class ClaudianPlugin extends Plugin {
   private async loadApplication(): Promise<void> {
     const domains = await startApplication({
       plugin: this,
-      defaultSettings: createDefaultClaudianSettings(getBuiltInProviderDefaultConfigs()),
+      defaultSettings: createDefaultDshSettings(getBuiltInProviderDefaultConfigs()),
       providers: ProviderRegistry,
       providerSettings: ProviderSettingsCoordinator,
       executionLifecycle: this.executionLifecycleRegistry,
@@ -254,7 +254,7 @@ export default class ClaudianPlugin extends Plugin {
         await Promise.all(providerIds.map(notifyProviderChatOptionsChanged));
       },
     });
-    this.providerHost = new ClaudianProviderHost({
+    this.providerHost = new DshProviderHost({
       app: this.app,
       manifest: this.manifest,
       executionLifecycleRegistry: this.executionLifecycleRegistry,
@@ -275,7 +275,7 @@ export default class ClaudianPlugin extends Plugin {
       views: this.views,
       notifyProviderChatOptionsChanged,
     };
-    this.featureHost = new ClaudianFeatureHost(featureDomains);
+    this.featureHost = new DshFeatureHost(featureDomains);
     this.sessionRuntimes = new SessionRuntimePool({
       createRuntime: identity => createChatSessionRuntime(this.chatHost, identity),
       releaseHistory: (id, canRelease) => domains.conversationRepository.releaseHistory(id, canRelease),
@@ -284,7 +284,7 @@ export default class ClaudianPlugin extends Plugin {
       retainedDetachedSessions: 3,
       onChanged: () => this.chatViews.notifyConversationListChanged(),
       onSessionSettled: sessionId => {
-        this.app.workspace.trigger(CLAUDIAN_TURN_ENDED_EVENT, { sessionId } satisfies ClaudianTurnEndedEvent);
+        this.app.workspace.trigger(DSH_TURN_ENDED_EVENT, { sessionId } satisfies DshTurnEndedEvent);
       },
       onError: () => { new Notice('Session state could not be saved. It remains in memory.'); },
     });
@@ -293,7 +293,7 @@ export default class ClaudianPlugin extends Plugin {
       getActiveConversationId: () => this.views.getInputFocusView(this.zenMode.getActiveLeaf())?.getActiveTab()?.conversationId ?? null,
       refreshModelControls: providerId => this.chatViews.refreshModelSelector(providerId),
     });
-    this.api = createClaudianAPI(this.sessionMessaging);
+    this.api = createDshAPI(this.sessionMessaging);
     this.conversationLifecycle = new ConversationLifecycle({
       conversations: domains.conversations,
       projects: domains.projects,
@@ -306,7 +306,7 @@ export default class ClaudianPlugin extends Plugin {
       conversations: domains.conversations,
       notifyConversationListChanged: () => this.chatViews.notifyConversationListChanged(),
     });
-    this.chatHost = new ClaudianChatFeatureHost({
+    this.chatHost = new DshChatFeatureHost({
       ...featureDomains,
       sessionRuntimes: this.sessionRuntimes,
       sessionMessaging: this.sessionMessaging,

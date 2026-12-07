@@ -92,7 +92,7 @@ describe('DualPaneLayout', () => {
     harness.initialize();
 
     expect(harness.layout.isWide).toBe(true);
-    expect(harness.containerEl.hasClass('claudian-wide-session-layout')).toBe(true);
+    expect(harness.containerEl.hasClass('dsh-wide-session-layout')).toBe(true);
     expect(harness.hooks.onWideChanged).toHaveBeenCalledTimes(1);
     expect(harness.hooks.onEnterWide).toHaveBeenCalledTimes(1);
     expect(harness.hooks.renderSidebar).not.toHaveBeenCalled();
@@ -134,7 +134,7 @@ describe('DualPaneLayout', () => {
     observeWidths(harness);
 
     expect(harness.layout.isWide).toBe(false);
-    expect(harness.containerEl.hasClass('claudian-wide-session-layout')).toBe(false);
+    expect(harness.containerEl.hasClass('dsh-wide-session-layout')).toBe(false);
     expect(harness.hooks.renderSidebar).not.toHaveBeenCalled();
   });
 
@@ -145,8 +145,8 @@ describe('DualPaneLayout', () => {
     });
     harness.initialize();
 
-    expect(harness.containerEl.hasClass('claudian-session-sidebar-left')).toBe(true);
-    expect(harness.containerEl.hasClass('claudian-wide-session-layout')).toBe(true);
+    expect(harness.containerEl.hasClass('dsh-session-sidebar-left')).toBe(true);
+    expect(harness.containerEl.hasClass('dsh-wide-session-layout')).toBe(true);
   });
 
   it('keeps dual-mode controls in place until provisional cleanup finishes', async () => {
@@ -161,14 +161,14 @@ describe('DualPaneLayout', () => {
     observer.resize(599);
 
     expect(harness.layout.isWide).toBe(true);
-    expect(harness.containerEl.hasClass('claudian-wide-session-layout')).toBe(true);
+    expect(harness.containerEl.hasClass('dsh-wide-session-layout')).toBe(true);
     expect(harness.calls).toEqual(['leave-wide', 'discard']);
 
     cleanup.resolve();
     await flushPromises();
 
     expect(harness.layout.isWide).toBe(false);
-    expect(harness.containerEl.hasClass('claudian-wide-session-layout')).toBe(false);
+    expect(harness.containerEl.hasClass('dsh-wide-session-layout')).toBe(false);
     expect(harness.calls).toEqual(['leave-wide', 'discard', 'wide-changed']);
   });
 
@@ -181,7 +181,7 @@ describe('DualPaneLayout', () => {
 
     expect(harness.hooks.releaseViewerSlot).not.toHaveBeenCalled();
     expect(harness.layout.isWide).toBe(true);
-    expect(harness.containerEl.hasClass('claudian-wide-session-layout')).toBe(true);
+    expect(harness.containerEl.hasClass('dsh-wide-session-layout')).toBe(true);
   });
 
   it('reports one failure when overlapping compact transitions share a failed preview cleanup', async () => {
@@ -219,7 +219,7 @@ describe('DualPaneLayout', () => {
     cleanup.resolve();
     await flushPromises();
 
-    expect(harness.containerEl.hasClass('claudian-wide-session-layout')).toBe(true);
+    expect(harness.containerEl.hasClass('dsh-wide-session-layout')).toBe(true);
     expect(harness.layout.isWide).toBe(true);
     expect(harness.hooks.renderSidebar).toHaveBeenCalledTimes(1);
   });
@@ -248,14 +248,14 @@ describe('DualPaneLayout', () => {
     fireEvent(document, new MouseEvent('pointermove', { clientX: 450 }));
 
     expect(harness.containerEl.style.setProperty).toHaveBeenLastCalledWith(
-      '--claudian-session-sidebar-width',
+      '--dsh-session-sidebar-width',
       '290px',
     );
     expect(harness.resizerEl.getAttribute('aria-valuenow')).toBe('290');
-    expect(harness.containerEl.hasClass('claudian-resizing-session-sidebar')).toBe(true);
+    expect(harness.containerEl.hasClass('dsh-resizing-session-sidebar')).toBe(true);
 
     fireEvent.pointerUp(document);
-    expect(harness.containerEl.hasClass('claudian-resizing-session-sidebar')).toBe(false);
+    expect(harness.containerEl.hasClass('dsh-resizing-session-sidebar')).toBe(false);
     fireEvent(document, new MouseEvent('pointermove', { clientX: 400 }));
     expect(harness.resizerEl.getAttribute('aria-valuenow')).toBe('290');
   });
@@ -268,7 +268,7 @@ describe('DualPaneLayout', () => {
     fireEvent(document, new MouseEvent('pointermove', { clientX: 550 }));
 
     expect(harness.containerEl.style.setProperty).toHaveBeenLastCalledWith(
-      '--claudian-session-sidebar-width',
+      '--dsh-session-sidebar-width',
       '290px',
     );
   });
@@ -285,7 +285,7 @@ describe('DualPaneLayout', () => {
 
     expect(preventDefault).toHaveBeenCalled();
     expect(harness.containerEl.style.setProperty).toHaveBeenLastCalledWith(
-      '--claudian-session-sidebar-width',
+      '--dsh-session-sidebar-width',
       '375px',
     );
     expect(harness.resizerEl.getAttribute('aria-valuemax')).toBe('375');

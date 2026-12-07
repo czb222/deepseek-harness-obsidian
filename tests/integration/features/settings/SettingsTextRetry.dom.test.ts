@@ -11,8 +11,8 @@ import { testDate } from '@test/helpers/testClock';
 import { fireEvent, waitFor, within } from '@testing-library/dom';
 import { Notice } from 'obsidian';
 
-import type { ClaudianSettings } from '@/core/types';
-import { ClaudianSettingTab } from '@/features/settings/ClaudianSettings';
+import type { DshSettings } from '@/core/types';
+import { DshSettingTab } from '@/features/settings/DshSettingsTab';
 import { t } from '@/i18n/i18n';
 
 afterEach(() => { document.body.replaceChildren(); vi.clearAllMocks(); });
@@ -28,7 +28,7 @@ it('retries an unchanged user-name draft on the next blur after a rejected save'
     beforePersist: persist,
   });
   const runProviderExecutionTransition = vi.spyOn(host.providerHost, 'runProviderExecutionTransition');
-  const tab = new ClaudianSettingTab(host.app, createObsidianPlugin(host.app), host);
+  const tab = new DshSettingTab(host.app, createObsidianPlugin(host.app), host);
   const container = document.body.createDiv();
   tab['renderGeneralTab'](container);
   const row = within(container).getByRole('textbox', { name: t('settings.userName.name') }).closest<HTMLElement>('.setting-item')!;
@@ -64,7 +64,7 @@ it.each([false, true])('shows the newest text draft when settings reopen before 
     beforePersist: async () => { if (++writes === 1) { started(); await gate; } },
   });
   await storage.save(settings);
-  const tab = new ClaudianSettingTab(host.app, createObsidianPlugin(host.app), host);
+  const tab = new DshSettingTab(host.app, createObsidianPlugin(host.app), host);
   const first = document.body.createDiv();
   let cleanup = tab['renderSettings'](first);
   const userName = (container: HTMLElement) => within(container).getByRole<HTMLInputElement>('textbox', { name: t('settings.userName.name') });
@@ -113,7 +113,7 @@ it.each([
     beforePersist: draft => { saved = JSON.stringify(draft); },
     providerOverrides: { runProviderExecutionTransition: execution.registry.runTransition.bind(execution.registry) },
   });
-  const tab = new ClaudianSettingTab(host.app, createObsidianPlugin(host.app), host);
+  const tab = new DshSettingTab(host.app, createObsidianPlugin(host.app), host);
   const container = document.body.createDiv();
   tab['renderGeneralTab'](container);
   const row = within(container).getByRole('textbox', { name: t(label) }).closest<HTMLElement>('.setting-item')!;
@@ -187,7 +187,7 @@ it.each([
 
 it('does not restart or replay a prompt edit after publication of its durable commit fails', async () => {
   let saved = '';
-  const persist = vi.fn(async (draft: ClaudianSettings) => { saved = JSON.stringify(draft); });
+  const persist = vi.fn(async (draft: DshSettings) => { saved = JSON.stringify(draft); });
   const execution = createHarness();
   const transition = vi.spyOn(execution.registry, 'runTransition');
   const { settings, host } = await createFeatureHostFixture({
@@ -195,7 +195,7 @@ it('does not restart or replay a prompt edit after publication of its durable co
     beforePersist: persist, afterPublish: () => { throw new Error('View unavailable'); },
     providerOverrides: { runProviderExecutionTransition: execution.registry.runTransition.bind(execution.registry) },
   });
-  const tab = new ClaudianSettingTab(host.app, createObsidianPlugin(host.app), host);
+  const tab = new DshSettingTab(host.app, createObsidianPlugin(host.app), host);
   const container = document.body.createDiv();
   tab['renderGeneralTab'](container);
   const input = within(container).getByRole('textbox', { name: t('settings.userName.name') });

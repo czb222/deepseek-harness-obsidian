@@ -199,7 +199,7 @@ describe('ThinkingIndicator', () => {
   });
 
   it('keeps an explicit status across hide and resume until it ends', () => {
-    indicator.show('Compacting...', 'claudian-thinking--compact');
+    indicator.show('Compacting...', 'dsh-thinking--compact');
     vi.advanceTimersByTime(500);
     expect(state.waitingStatus).toBe('Compacting...');
 

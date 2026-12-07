@@ -16,15 +16,15 @@ export class EffortSelector {
     this.callbacks = callbacks;
     this.part = modelSelector.attachPart(
       'reasoning',
-      'claudian-toolbar-chip-secondary claudian-thinking-current',
+      'dsh-toolbar-chip-secondary dsh-thinking-current',
       () => this.updateDisplay(),
     );
-    this.part.sectionEl.addClass('claudian-thinking-selector');
+    this.part.sectionEl.addClass('dsh-thinking-selector');
     this.updateDisplay();
   }
 
   #hide(): void {
-    this.part.chipEl.addClass('claudian-hidden');
+    this.part.chipEl.addClass('dsh-hidden');
     this.part.showSection(false);
     this.part.sectionEl.empty();
     this.part.describe(null);
@@ -53,7 +53,7 @@ export class EffortSelector {
     const currentLabel = options.find(option => option.value === current)?.label
       ?? (current ? formatReasoningValueLabel(current) : 'Default');
 
-    this.part.chipEl.removeClass('claudian-hidden');
+    this.part.chipEl.removeClass('dsh-hidden');
     this.part.chipEl.setText(currentLabel);
     this.part.describe(`effort ${currentLabel}`);
     this.part.showSection(true);
@@ -66,9 +66,9 @@ export class EffortSelector {
     const sectionEl = this.part.sectionEl;
     sectionEl.empty();
     const headingId = nextToolbarId('heading');
-    sectionEl.createDiv({ cls: 'claudian-toolbar-popover-heading', text: 'Thinking', attr: { id: headingId } });
+    sectionEl.createDiv({ cls: 'dsh-toolbar-popover-heading', text: 'Thinking', attr: { id: headingId } });
     const listEl = sectionEl.createDiv({
-      cls: 'claudian-thinking-levels',
+      cls: 'dsh-thinking-levels',
       attr: { role: 'listbox', 'aria-labelledby': headingId },
     });
     // The list is one tab stop: the current level, else the default, else the top level.
@@ -85,7 +85,7 @@ export class EffortSelector {
         checked: selected,
         tabbable: option.value === tabStop,
         label: option.label,
-        cls: `claudian-thinking-level${selected ? ' selected' : ''}`,
+        cls: `dsh-thinking-level${selected ? ' selected' : ''}`,
         onSelect: () => {
           runToolbarAction(async () => {
             await this.callbacks.onEffortLevelChange(option.value);
@@ -96,7 +96,7 @@ export class EffortSelector {
       // The level's description is announced, not shown: no text under the level and no hover tooltip.
       if (option.description) itemEl.setAttribute('aria-description', option.description);
 
-      const barsEl = itemEl.createSpan({ cls: 'claudian-thinking-strength', attr: { 'aria-hidden': 'true' } });
+      const barsEl = itemEl.createSpan({ cls: 'dsh-thinking-strength', attr: { 'aria-hidden': 'true' } });
       const filled = Math.max(1, Math.round(((index + 1) / options.length) * STRENGTH_BARS));
       for (let bar = 0; bar < STRENGTH_BARS; bar++) {
         barsEl.createSpan({ cls: bar < filled ? 'is-filled' : '' });

@@ -45,7 +45,7 @@ export interface ProviderCapabilities {
   reasoningControl: 'effort' | 'none';
 }
 
-export const DEFAULT_CHAT_PROVIDER_ID = 'claude' as const satisfies ProviderId;
+export const DEFAULT_CHAT_PROVIDER_ID = 'deepseek' as const satisfies ProviderId;
 
 /**
  * Chat-facing provider registration.
@@ -504,7 +504,7 @@ export interface ProviderConversationHistoryService {
   ): Promise<ProviderHistoryUpdate>;
   /**
    * An opaque token that changes whenever the conversation's live native history changes, including
-   * writes by processes other than Claudian. Callers only compare tokens for equality. Returns null when
+   * writes by processes other than DeepSeek Harness. Callers only compare tokens for equality. Returns null when
    * the history cannot be observed cheaply (no live native session, unreadable store, or a store that is
    * not running), and must never start provider processes or create sessions to answer.
    */

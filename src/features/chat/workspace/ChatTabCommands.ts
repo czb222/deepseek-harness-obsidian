@@ -1,6 +1,6 @@
 import type { Command, Workspace } from 'obsidian';
 
-import { VIEW_TYPE_CLAUDIAN } from '@/core/types';
+import { VIEW_TYPE_DSH_CHAT } from '@/core/types';
 import type { ChatViewHost } from '@/features/chat/ChatFeatureHost';
 
 export interface ChatTabCommandsDeps {
@@ -18,7 +18,7 @@ export function createChatTabCommands(deps: ChatTabCommandsDeps): Command[] {
   const canCreateNewTab = (): boolean => {
     if (views.getView()?.getTabManager()) return true;
     // A mounted leaf whose view has not initialized its tabs cannot take the command yet.
-    return deps.workspace.getLeavesOfType(VIEW_TYPE_CLAUDIAN).length === 0;
+    return deps.workspace.getLeavesOfType(VIEW_TYPE_DSH_CHAT).length === 0;
   };
 
   const startNew = async (): Promise<void> => {

@@ -76,7 +76,7 @@ describe('NavigationController', () => {
       controller.initialize();
 
       expect(messagesEl.getAttribute('tabindex')).toBe('0');
-      expect(messagesEl.hasClass('claudian-messages-focusable')).toBe(true);
+      expect(messagesEl.hasClass('dsh-messages-focusable')).toBe(true);
       expect(addMessagesListener).toHaveBeenCalledWith('keydown', expect.any(Function));
       expect(addDocumentListener).toHaveBeenCalledWith('keyup', expect.any(Function));
       expect(addInputListener).toHaveBeenCalledWith('keydown', expect.any(Function), { capture: true });
@@ -298,7 +298,7 @@ describe('NavigationController', () => {
         tagName: 'INPUT',
         classList: {
           contains: (className: string) => (
-            className === 'claudian-linked-content-picker-search'
+            className === 'dsh-linked-content-picker-search'
           ),
         },
       };

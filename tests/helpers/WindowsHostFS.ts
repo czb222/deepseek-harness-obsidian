@@ -48,7 +48,7 @@ export function createWindowsHostFS(
   if ((options.hostPlatform ?? (HOST_IS_WINDOWS ? 'win32' : 'posix')) === 'win32') {
     throw new Error('WindowsHostFS models Windows paths on POSIX hosts; skip this suite on Windows, where they are real');
   }
-  const root = fs.realpathSync(fs.mkdtempSync(path.join(tmpdir(), 'claudian-windows-host-')));
+  const root = fs.realpathSync(fs.mkdtempSync(path.join(tmpdir(), 'dsh-windows-host-')));
   const native = [root, options.hostTmpDir ?? tmpdir()].map(normalizeSeparators).map(value => value.toLowerCase());
   const isNative = (value: string) => {
     const lower = normalizeSeparators(value).toLowerCase();

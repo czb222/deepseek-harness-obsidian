@@ -15,7 +15,7 @@ const scopes = {
   sessions: 'src/features/chat/sessions/SessionRuntimePool.ts',
   settings: 'src/app/settings/SettingsCoordinator.ts',
 };
-const localStorageArg = `--localstorage-file=${path.join(tmpdir(), 'claudian-mutation-localstorage')}`;
+const localStorageArg = `--localstorage-file=${path.join(tmpdir(), 'dsh-mutation-localstorage')}`;
 const slash = file => file.split(path.sep).join('/');
 const hash = value => createHash('sha256').update(value).digest('hex').slice(0, 16);
 

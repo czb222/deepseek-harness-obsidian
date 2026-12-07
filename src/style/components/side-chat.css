@@ -1,27 +1,27 @@
 /* Side chat panel and its shared border with the composer */
 
-.claudian-side-chat {
+.dsh-side-chat {
   display: flex;
   flex-direction: column;
   min-height: 0;
 }
 
-.claudian-input-nav-content > .claudian-side-chat-chip-slot {
+.dsh-input-nav-content > .dsh-side-chat-chip-slot {
   flex: 1 1 auto;
   min-width: 0;
   margin-inline-end: 8px;
 }
 
-.claudian-side-chat-chip-slot:empty {
+.dsh-side-chat-chip-slot:empty {
   display: none;
 }
 
-.claudian-input-nav-content .claudian-side-chat-status {
+.dsh-input-nav-content .dsh-side-chat-status {
   margin-bottom: 0;
 }
 
 /* Collapsed: a compact chip leaves the main composer visually independent. */
-.claudian-side-chat-status {
+.dsh-side-chat-status {
   display: flex;
   align-items: center;
   align-self: flex-start;
@@ -30,7 +30,7 @@
   margin: 0 0 4px 0;
 }
 
-.claudian-side-chat-status button.claudian-side-chat-status-toggle {
+.dsh-side-chat-status button.dsh-side-chat-status-toggle {
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -46,65 +46,65 @@
   box-shadow: none;
   color: var(--text-muted);
   font: inherit;
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--dsh-font-px));
   text-align: start;
   cursor: pointer;
 }
 
-.claudian-side-chat-status button.claudian-side-chat-status-toggle:is(:hover, :focus-visible, :active) {
+.dsh-side-chat-status button.dsh-side-chat-status-toggle:is(:hover, :focus-visible, :active) {
   border: 0;
   background: transparent;
   box-shadow: none;
   color: var(--text-normal);
 }
 
-.claudian-side-chat-status-icon {
+.dsh-side-chat-status-icon {
   display: inline-flex;
   flex: 0 0 auto;
-  color: var(--claudian-side-chat);
+  color: var(--dsh-side-chat);
 }
 
-.claudian-side-chat-status-icon svg {
+.dsh-side-chat-status-icon svg {
   width: 14px;
   height: 14px;
   color: currentcolor;
 }
 
-.claudian-side-chat-status-text {
+.dsh-side-chat-status-text {
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
-.claudian-side-chat[data-side-chat-status="working"] .claudian-side-chat-status-icon svg,
-.claudian-side-chat[data-side-chat-status="preparing"] .claudian-side-chat-status-icon svg {
-  animation: claudian-spin 1.2s linear infinite;
+.dsh-side-chat[data-side-chat-status="working"] .dsh-side-chat-status-icon svg,
+.dsh-side-chat[data-side-chat-status="preparing"] .dsh-side-chat-status-icon svg {
+  animation: dsh-spin 1.2s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .claudian-side-chat[data-side-chat-status="working"] .claudian-side-chat-status-icon svg,
-  .claudian-side-chat[data-side-chat-status="preparing"] .claudian-side-chat-status-icon svg {
+  .dsh-side-chat[data-side-chat-status="working"] .dsh-side-chat-status-icon svg,
+  .dsh-side-chat[data-side-chat-status="preparing"] .dsh-side-chat-status-icon svg {
     animation: none;
   }
 }
 
-.claudian-side-chat:not(.claudian-side-chat--expanded) + .claudian-input-container {
+.dsh-side-chat:not(.dsh-side-chat--expanded) + .dsh-input-container {
   padding-top: 0;
 }
 
 /* Expanded: one outer border wraps the panel and the composer together. */
-.claudian-input-composer.claudian-side-chat-expanded {
-  border: 1px solid var(--claudian-side-chat);
+.dsh-input-composer.dsh-side-chat-expanded {
+  border: 1px solid var(--dsh-side-chat);
   border-radius: 6px;
   padding: 8px;
 }
 
-.claudian-input-composer.claudian-side-chat-expanded > .claudian-input-container {
+.dsh-input-composer.dsh-side-chat-expanded > .dsh-input-container {
   padding-top: 8px;
 }
 
-.claudian-side-chat-panel {
+.dsh-side-chat-panel {
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -112,26 +112,26 @@
 }
 
 /* Full height: the view's active composer takes the main transcript's space; navigation stays. */
-.claudian-chat-panel--side-chat-full-height > .claudian-tab-content-container {
+.dsh-chat-panel--side-chat-full-height > .dsh-tab-content-container {
   display: none;
 }
 
-.claudian-chat-panel--side-chat-full-height > .claudian-input-footer,
-.claudian-chat-panel--side-chat-full-height > .claudian-input-footer > .claudian-active-input-slot,
-.claudian-chat-panel--side-chat-full-height .claudian-active-input-slot > .claudian-input-composer {
+.dsh-chat-panel--side-chat-full-height > .dsh-input-footer,
+.dsh-chat-panel--side-chat-full-height > .dsh-input-footer > .dsh-active-input-slot,
+.dsh-chat-panel--side-chat-full-height .dsh-active-input-slot > .dsh-input-composer {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
   min-height: 0;
 }
 
-.claudian-active-input-slot .claudian-side-chat--full-height,
-.claudian-active-input-slot .claudian-side-chat--full-height > .claudian-side-chat-panel {
+.dsh-active-input-slot .dsh-side-chat--full-height,
+.dsh-active-input-slot .dsh-side-chat--full-height > .dsh-side-chat-panel {
   flex: 1 1 auto;
   max-height: none;
 }
 
-.claudian-side-chat-header {
+.dsh-side-chat-header {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -139,18 +139,18 @@
   border-bottom: 1px solid var(--background-modifier-border);
 }
 
-.claudian-side-chat-title {
+.dsh-side-chat-title {
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
   margin: 0;
-  font-size: calc(13 * var(--claudian-font-px));
+  font-size: calc(13 * var(--dsh-font-px));
   font-weight: var(--font-semibold);
   color: var(--text-normal);
 }
 
-.claudian-side-chat-actions {
+.dsh-side-chat-actions {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -158,7 +158,7 @@
   flex-shrink: 0;
 }
 
-.claudian-side-chat-actions button.claudian-side-chat-icon-button {
+.dsh-side-chat-actions button.dsh-side-chat-icon-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -170,18 +170,18 @@
   box-shadow: none;
   color: var(--text-muted);
   font: inherit;
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--dsh-font-px));
   cursor: pointer;
 }
 
-.claudian-side-chat-actions button.claudian-side-chat-icon-button:is(:hover, :focus-visible, :active) {
+.dsh-side-chat-actions button.dsh-side-chat-icon-button:is(:hover, :focus-visible, :active) {
   border: 0;
   background: transparent;
   box-shadow: none;
   color: var(--text-normal);
 }
 
-.claudian-side-chat-actions button.claudian-side-chat-icon-button[disabled] {
+.dsh-side-chat-actions button.dsh-side-chat-icon-button[disabled] {
   border: 0;
   background: transparent;
   box-shadow: none;
@@ -189,13 +189,13 @@
   cursor: default;
 }
 
-.claudian-side-chat-actions button.claudian-side-chat-icon-button svg {
+.dsh-side-chat-actions button.dsh-side-chat-icon-button svg {
   width: 14px;
   height: 14px;
   color: currentcolor;
 }
 
-.claudian-side-chat-messages {
+.dsh-side-chat-messages {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
@@ -205,16 +205,16 @@
   padding: 8px 0;
 }
 
-.claudian-side-chat-prompts:empty {
+.dsh-side-chat-prompts:empty {
   display: none;
 }
 
 /* An active side question or permission uses the shared composer's space. */
-.claudian-input-composer.claudian-side-chat-prompt > .claudian-input-container {
+.dsh-input-composer.dsh-side-chat-prompt > .dsh-input-container {
   display: none;
 }
 
 /* The floating zen composer has no view height to fill. */
-.claudian-zen-composer .claudian-side-chat-actions button.claudian-side-chat-full-height {
+.dsh-zen-composer .dsh-side-chat-actions button.dsh-side-chat-full-height {
   display: none;
 }

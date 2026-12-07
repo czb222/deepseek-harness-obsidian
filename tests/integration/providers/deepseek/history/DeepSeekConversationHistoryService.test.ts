@@ -13,10 +13,10 @@ let deepseek: DeepSeekHost;
 let lifecycle: NativePeerLifecycle;
 let history: DeepSeekConversationHistoryService;
 const time = testDate().getTime();
-const state = { schemaVersion: 1, home: getDeepSeekHome(process.env, process.cwd()), profile: 'web', preset: 'claudian-code' };
+const state = { schemaVersion: 1, home: getDeepSeekHome(process.env, process.cwd()), profile: 'web', preset: 'dsh-chat-code' };
 const input = { sessionId: 'root', providerState: state, messages: [] };
 /** The session projection native serves, cut at its last committed record. */
-const projection = (asOfSeq: number) => ({ asOfSeq, values: { agentPreset: 'claudian-code', modelSelection: { lastUsed: { provider: 'native', model: 'old-model' }, next: { provider: 'native', model: 'new-model' } } } });
+const projection = (asOfSeq: number) => ({ asOfSeq, values: { agentPreset: 'dsh-chat-code', modelSelection: { lastUsed: { provider: 'native', model: 'old-model' }, next: { provider: 'native', model: 'new-model' } } } });
 // dsh 0.2.2 reads an image by its full log reference; 0.2.1 by its id.
 const IMAGE_REF = { attachmentId: 'image', mediaType: 'image/png', bytes: 5, width: 1, height: 1, name: 'pixel.png' };
 const wire = (seq: number, type: string, data: unknown, surfaceOp: unknown = 'append') => ({ type: 'event', event: { seq, type, time: time + seq, data, surfaceOp } });
@@ -79,7 +79,7 @@ it('hydrates a prototype-named custom tool with its original input, payload and 
 
 it('defers native forks to first execution and reads only the selected source prefix', async () => {
   const fork = history.buildForkProviderState('root', 'deepseek:seq:7', state);
-  expect(fork).toMatchObject({ preset: 'claudian-code', pendingFork: { sessionId: 'root', atSeq: 7 } });
+  expect(fork).toMatchObject({ preset: 'dsh-chat-code', pendingFork: { sessionId: 'root', atSeq: 7 } });
   const result = await history.hydrateConversationHistory({ ...input, sessionId: null, providerState: fork }, '/vault');
   expect(result.messages?.at(-1)?.assistantMessageId).toBe('deepseek:seq:7');
   expect(peer.calls.filter(c => c.method === 'session/page').every(c => nativeRequest(c.args).throughSeq === 7)).toBe(true);
@@ -356,8 +356,8 @@ it('hydrates a session-message sender and preserves neutral tool names without c
   records = [
     wire(0, 'turn/start', { turn: 0 }),
     wire(1, 'user/message', { source: { kind: 'user' }, content: [{ type: 'text', text: encodeSessionMessage({ from: 'Planner', sessionId: 'sender', text: 'Please review' }) }] }),
-    wire(2, 'tool/call', { callId: 'list', name: 'claudian_list_destinations', arguments: '{}' }),
-    wire(3, 'tool/call', { callId: 'send', name: 'claudian_send_message', arguments: '{"sessionId":"sender","text":"Reviewed"}' }),
+    wire(2, 'tool/call', { callId: 'list', name: 'dsh_list_destinations', arguments: '{}' }),
+    wire(3, 'tool/call', { callId: 'send', name: 'dsh_send_message', arguments: '{"sessionId":"sender","text":"Reviewed"}' }),
     wire(4, 'tool/call', { callId: 'native', name: 'send_message', arguments: '{"agent_id":"child","text":"Continue"}' }),
     wire(5, 'turn/end', { turn: 0, reason: { kind: 'completed' } }),
   ];
@@ -365,8 +365,8 @@ it('hydrates a session-message sender and preserves neutral tool names without c
   expect(result.messages?.[0].sessionMessage).toEqual({ from: 'Planner', sessionId: 'sender' });
   expect(extractUserDisplayContent(result.messages![0].content)).toBe('Please review');
   expect(result.messages?.[1].toolCalls).toMatchObject([
-    { name: 'claudian_list_destinations', providerPayload: { rawName: 'claudian_list_destinations' } },
-    { name: 'claudian_send_message', input: { sessionId: 'sender', text: 'Reviewed' }, providerPayload: { rawName: 'claudian_send_message' } },
+    { name: 'dsh_list_destinations', providerPayload: { rawName: 'dsh_list_destinations' } },
+    { name: 'dsh_send_message', input: { sessionId: 'sender', text: 'Reviewed' }, providerPayload: { rawName: 'dsh_send_message' } },
     { name: 'send_message', input: { target: 'child', text: 'Continue' } },
   ]);
 });

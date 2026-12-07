@@ -16,7 +16,7 @@ for (const { name, executable } of captureShells) {
     } finally { await fixture.dispose(); }
   });
 
-  it.skipIf(!executable)(`${name}-as-sh attributes a missing CLI diagnostic to claudian`, async () => {
+  it.skipIf(!executable)(`${name}-as-sh attributes a missing CLI diagnostic to dsh`, async () => {
     const fixture = await createWSLCaptureFixture(executable);
     try {
       await fixture.startup('');
@@ -26,7 +26,7 @@ for (const { name, executable } of captureShells) {
       // The shell prefixes its own diagnostics with the script's $0.
       const diagnostics = result.stderr.split('\n').filter(line => line.includes(missing));
       expect(diagnostics.length).toBeGreaterThan(0);
-      expect(diagnostics.filter(line => !line.startsWith('claudian: '))).toEqual([]);
+      expect(diagnostics.filter(line => !line.startsWith('dsh: '))).toEqual([]);
     } finally { await fixture.dispose(); }
   });
 }
