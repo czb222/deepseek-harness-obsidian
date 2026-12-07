@@ -1,6 +1,7 @@
 import type { TFile, ViewStateResult, WorkspaceLeaf } from 'obsidian';
 import { ItemView, Notice, Scope, setIcon } from 'obsidian';
 
+import { DEEPSEEK_WHALE_ICON_ID } from '@/core/icons/deepseekWhaleIcon';
 import { StartupProfiler } from '@/core/performance/StartupProfiler';
 import { getHiddenCommandSet } from '@/core/providers/commands/hiddenCommands';
 import { DEFAULT_CHAT_PROVIDER_ID, type ProviderId } from '@/core/providers/types';
@@ -157,7 +158,7 @@ export class DshChatView extends ItemView implements ZenModeSource {
   }
 
   getIcon(): string {
-    return 'bot';
+    return DEEPSEEK_WHALE_ICON_ID;
   }
 
   getState(): Record<string, unknown> {

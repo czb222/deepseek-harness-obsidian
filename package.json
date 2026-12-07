@@ -1,6 +1,6 @@
 {
     "name":  "deepseek-harness-obsidian",
-    "version":  "3.0.2",
+    "version":  "3.0.3",
     "description":  "Desktop AI agent for Obsidian vaults",
     "main":  "main.js",
     "engines":  {

@@ -672,6 +672,8 @@ export const loadPrism = vi.fn().mockResolvedValue({
   highlightElement: vi.fn(),
 });
 
+export const addIcon = vi.fn((_iconId: string, _svgContent: string) => {});
+
 export const setIcon = vi.fn((_element: HTMLElement, _iconId: string) => {});
 
 /** A sample of Obsidian's registered icon ids; real hosts list every Lucide icon with its `lucide-` prefix. */

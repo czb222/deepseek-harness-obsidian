@@ -7,7 +7,7 @@ import './providers';
 
 StartupProfiler.finishModuleEvaluation();
 
-import { Notice, Plugin } from 'obsidian';
+import { addIcon, Notice, Plugin } from 'obsidian';
 
 import type { NativeSessionArchiveSync } from './app/conversations/NativeSessionArchiveSync';
 import type { SessionMetadataLoader } from './app/conversations/SessionMetadataLoader';
@@ -24,6 +24,7 @@ import { DshChatFeatureHost, DshFeatureHost } from './composition/DshFeatureHost
 import { DshProviderHost } from './composition/DshProviderHost';
 import { DshViews } from './composition/DshViews';
 import { ProviderExecutionLifecycleRegistry } from './core/execution';
+import { DEEPSEEK_WHALE_ICON_ID, DEEPSEEK_WHALE_ICON_SVG } from './core/icons/deepseekWhaleIcon';
 import { resolveLoginShellPath } from './core/process/loginShellPath';
 import { ProviderRegistry } from './core/providers/ProviderRegistry';
 import { ProviderSettingsCoordinator } from './core/providers/ProviderSettingsCoordinator';
@@ -108,6 +109,7 @@ export default class DshPlugin extends Plugin {
   async onload() {
     StartupProfiler.startOnload();
     try {
+      addIcon(DEEPSEEK_WHALE_ICON_ID, DEEPSEEK_WHALE_ICON_SVG);
       await StartupProfiler.runAsync('settings-load', () => this.loadApplication());
       this.zenMode.start();
       // Provider workspace services are initialized lazily on first use.
@@ -124,7 +126,7 @@ export default class DshPlugin extends Plugin {
       });
       this.vaultContentEvents.register(eventRef => this.registerEvent(eventRef));
 
-      this.addRibbonIcon('bot', 'Open chat', () => {
+      this.addRibbonIcon(DEEPSEEK_WHALE_ICON_ID, 'Open chat', () => {
         void this.views.activateView();
       });
 
